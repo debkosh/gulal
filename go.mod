@@ -1,3 +1,3 @@
-module github.com/sudiptadeb/gulal
+module github.com/debkosh/gulal
 
 go 1.22
