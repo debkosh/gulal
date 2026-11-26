@@ -44,7 +44,7 @@ gulal.distinct(8);                       // eight as different as this place all
 ```
 
 ```go
-import "github.com/sudiptadeb/gulal"
+import "github.com/debkosh/gulal"
 
 g := gulal.New(gulal.Options{Scheme: "light", Background: "#ffffff", Accent: "#0faaaa"})
 
@@ -58,7 +58,7 @@ card.Harmony().Triadic
 
 ```sh
 npm install @debkosh/gulal
-go get github.com/sudiptadeb/gulal
+go get github.com/debkosh/gulal
 ```
 
 ## The environment

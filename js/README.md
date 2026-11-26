@@ -13,5 +13,5 @@ gulal.swatch('#5b2a86').ink;             // '#ffffff'
 gulal.random(5);                         // five colours kept apart
 ```
 
-The full README, spec and playground: https://github.com/sudiptadeb/gulal ·
+The full README, spec and playground: https://github.com/debkosh/gulal ·
 https://debkosh.com/gulal

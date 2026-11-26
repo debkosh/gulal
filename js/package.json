@@ -22,7 +22,7 @@
   "keywords": ["color", "colour", "palette", "oklch", "apca", "contrast", "deterministic", "seeded", "harmony"],
   "license": "MIT",
   "author": "Sudipta Deb",
-  "repository": { "type": "git", "url": "git+https://github.com/sudiptadeb/gulal.git", "directory": "js" },
+  "repository": { "type": "git", "url": "git+https://github.com/debkosh/gulal.git", "directory": "js" },
   "homepage": "https://debkosh.com/gulal",
   "engines": { "node": ">=18" },
   "devDependencies": {
