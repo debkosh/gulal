@@ -54,13 +54,11 @@ func newSwatch(r *resolved, bg rgb8, around *rgb8, inks []rgb8) *Swatch {
 
 	// border: its hue, away from what is around it (or toward the ink's side), until it shows
 	bc := math.Min(C*1.1, 0.37)
-	aL := L
-	if around != nil {
-		aL, _, _ = lch(*around)
-	}
 	down := s.light
-	if around != nil && math.Abs(aL-L) > 0.02 {
-		down = aL > L
+	if around != nil {
+		if aL, _, _ := lch(*around); math.Abs(aL-L) > 0.02 {
+			down = aL > L
+		}
 	}
 	step, bstep := 0.12, 0.005
 	if down {
