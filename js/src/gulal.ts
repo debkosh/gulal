@@ -681,10 +681,6 @@ export class Colour {
     this.replay = replay;
   }
 
-  private ctx(): Ctx {
-    return { score: measureOf(this.r.measure), prefersUp: this.r.pageDark };
-  }
-
   /** The colour as a solid fill: its hex. */
   get hex(): Hex {
     if (this.cache.hex) return this.cache.hex;
@@ -696,15 +692,16 @@ export class Colour {
       if (Math.abs(L0 - r.pageL) < 0.15) L0 = r.pageL >= 0.5 ? r.pageL - 0.15 : r.pageL + 0.15;
     }
     L0 += this.shift;
+    const score = measureOf(r.measure);
     const fill = rgb(L0, this.chroma, this.hue);
-    const ink = best(r.inks.length ? r.inks : [WHITE, NEAR_BLACK], fill, this.ctx().score);
+    const ink = best(r.inks.length ? r.inks : [WHITE, NEAR_BLACK], fill, score);
     const level = r.text;
     let out = fill;
-    if (this.ctx().score(ink, fill) < level) {
+    if (score(ink, fill) < level) {
       // move the fill away from its ink until the ink reads
       const inkUp = lch(ink)[0] > L0;
       const end = inkUp ? 0 : 1;
-      const reads = (L: number) => this.ctx().score(ink, rgb(L, this.chroma, this.hue)) >= level;
+      const reads = (L: number) => score(ink, rgb(L, this.chroma, this.hue)) >= level;
       if (reads(end)) {
         let lo = L0, hi = end;
         for (let i = 0; i < 20; i++) {
@@ -763,7 +760,7 @@ export class Colour {
   /** Its hue, made to read at `level` on the environment's background, from a start by its lightness. */
   private onPage(lightL: number, darkL: number, level: number): Hex {
     const C = Math.min(Math.max(this.chroma * 1.3, 0.06), 0.15);
-    return hexOf(reach(this.r.pageDark ? darkL : lightL, C, this.hue, this.r.page ?? WHITE, level, this.ctx()));
+    return hexOf(reach(this.r.pageDark ? darkL : lightL, C, this.hue, this.r.page ?? WHITE, level, { score: measureOf(this.r.measure), prefersUp: this.r.pageDark }));
   }
 
   toString(): Hex {
