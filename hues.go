@@ -139,31 +139,20 @@ func isHue(x string) (float64, bool) {
 	return f, err == nil
 }
 
-// hueOf is the hue an avoid entry names, ok false for a colour with too little chroma.
-func hueOf(x string) (float64, bool, error) {
-	if f, ok := isHue(x); ok {
-		return wrap(f), true, nil
-	}
-	c, err := parse(x)
-	if err != nil {
-		return 0, false, err
-	}
-	_, C, H := lch(c)
-	if C < 0.02 {
-		return 0, false, nil
-	}
-	return H, true, nil
-}
-
+// huesOf is the hues an avoid list names, skipping colours with too little chroma.
 func huesOf(list []string) ([]float64, error) {
 	var out []float64
-	for _, a := range list {
-		h, ok, err := hueOf(a)
+	for _, x := range list {
+		if f, ok := isHue(x); ok {
+			out = append(out, wrap(f))
+			continue
+		}
+		c, err := parse(x)
 		if err != nil {
 			return nil, err
 		}
-		if ok {
-			out = append(out, h)
+		if _, C, H := lch(c); C >= 0.02 {
+			out = append(out, H)
 		}
 	}
 	return out, nil
