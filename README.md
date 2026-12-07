@@ -1,4 +1,9 @@
-# gulal
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lockup-dark.svg">
+    <img src="docs/brand/lockup.svg" alt="gulal" height="56">
+  </picture>
+</h1>
 
 **Colours made for where they sit.**
 
