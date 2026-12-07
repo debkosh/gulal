@@ -739,8 +739,7 @@ export class Colour {
   get soft(): Swatch {
     if (this.cache.soft) return this.cache.soft;
     const page = this.page();
-    const pL = this.r.page ? this.r.pageL : 1, pC = this.r.page ? this.r.pageC : 0;
-    const dark = this.r.page ? this.r.pageDark : this.r.scheme === 'dark';
+    const { pageL: pL, pageC: pC, pageDark: dark } = this.r;
     const C = Math.max(this.chroma * (dark ? 0.55 : 0.45), 0.85 * pC);
     let L = pL < 0.45 ? Math.max(0.3, pL + 0.09) : pL < 0.8 ? (dark ? 0.3 : 0.93) : Math.min(0.93, pL - 0.05);
     const away = L > pL ? 0.005 : -0.005;
