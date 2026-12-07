@@ -88,7 +88,11 @@ func (c *Colour) fill() rgb8 {
 	if !reads(end) {
 		return rgb(end, c.chroma, c.hue)
 	}
-	lo, hi := L0, end
+	return rgb(bisect(L0, end, reads), c.chroma, c.hue)
+}
+
+// bisect narrows lo (does not read) and hi (reads) twenty times and returns hi.
+func bisect(lo, hi float64, reads func(float64) bool) float64 {
 	for i := 0; i < 20; i++ {
 		mid := (lo + hi) / 2
 		if reads(mid) {
@@ -97,7 +101,7 @@ func (c *Colour) fill() rgb8 {
 			lo = mid
 		}
 	}
-	return rgb(hi, c.chroma, c.hue)
+	return hi
 }
 
 // OKLCH is the fill's lightness, chroma and hue.
@@ -215,16 +219,7 @@ func reach(L0, C, H float64, against rgb8, level float64, x ctx) rgb8 {
 		if reads(from) {
 			return from, true
 		}
-		lo, hi := from, to // lo does not read, hi does
-		for i := 0; i < 20; i++ {
-			mid := (lo + hi) / 2
-			if reads(mid) {
-				hi = mid
-			} else {
-				lo = mid
-			}
-		}
-		return hi, true
+		return bisect(from, to, reads), true
 	}
 	up, okUp := side(math.Max(L0, bgL), 1)
 	down, okDown := side(math.Min(L0, bgL), 0)
