@@ -365,7 +365,11 @@ func (e *Env) fixedChroma() float64 { return e.chromaFor(0.5) }
 
 func (e *Env) drawn(bands []interval) *Colour {
 	set := allowed(bands, e.r.avoid, e.r.spread)
-	H := along(set, e.draw())
+	return e.drawnAt(along(set, e.draw()))
+}
+
+// drawnAt is a colour at hue H, leaned to the accent, with its chroma and lightness drawn.
+func (e *Env) drawnAt(H float64) *Colour {
 	C := e.drawnChroma()
 	L, free := e.freeL(e.draw)
 	return e.colour(e.lean(H), C, L, free)
@@ -415,10 +419,7 @@ func (e *Env) RandomN(n int, o RandomOptions) Palette {
 				H = farthest(set, append(append([]float64(nil), taken...), extra...))
 			}
 			taken = append(taken, H)
-			lh := e.lean(H)
-			C := e.drawnChroma()
-			L, free := e.freeL(e.draw)
-			out = append(out, e.colour(lh, C, L, free))
+			out = append(out, e.drawnAt(H))
 		}
 	}
 	args := []kv{{"n", strconv.Itoa(n)}, {"avoid", avoidReplay(o.Avoid)}, numArg("spread", o.Spread)}
