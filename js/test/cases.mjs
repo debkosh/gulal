@@ -24,11 +24,11 @@ export const cases = envs.map((e) => ({ env: { seed: 'vectors', ...e } }));
 const texts = ['news.example.com', 'recipes.example.net', 'tab-group:tg_81f2', 'café', '日本', ''];
 const backgrounds = ['#5b2a86', '#ffffff', '#000000', '#608a82', '#00ffcc', '#faa804', '#1c1d20', '#dcdee2'];
 
-export function swatchOut(s) {
+function swatchOut(s) {
   return { ...s.toJSON(), turn75: s.turn(75) };
 }
 
-export function colourOut(c) {
+function colourOut(c) {
   return { hex: c.hex, css: c.css, ink: c.ink, mark: c.mark, soft: swatchOut(c.soft), solid: swatchOut(c.solid), replay: c.replay ?? null };
 }
 
@@ -37,7 +37,7 @@ function paletteOut(p) {
 }
 
 /** Every call for one environment, in order (the stream depends on it). */
-export function steps() {
+function steps() {
   const s = [];
   for (const t of texts) s.push(['fromText', [t]]);
   s.push(['random', []], ['random', []], ['random', [5]], ['random', [4, { avoid: ['#3470d0'], spread: 30 }]], ['random', [3, { independent: true }]]);
