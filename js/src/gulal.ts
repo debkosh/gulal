@@ -419,8 +419,8 @@ export class Gulal {
   // ---- making colours
 
   /** The strength of a colour: the accent's, or drawn; never below the background's own. */
-  private chromaFor(u: number | undefined): number {
-    let C = this.r.chroma ?? 0.06 + (u ?? 0.5) * 0.09;
+  private chromaFor(u = 0.5): number {
+    let C = this.r.chroma ?? 0.06 + u * 0.09;
     if (this.r.page) C = Math.max(C, 0.9 * this.r.pageC);
     return Math.min(0.16, C);
   }
@@ -478,7 +478,7 @@ export class Gulal {
   fromText(text: string): Colour {
     const set = allowed(this.r.bands, this.r.avoid, this.r.spread);
     const H = along(set, unit(hash(text)));
-    const C = this.chromaFor(this.r.chroma === undefined ? unit(hash(text, 1)) : undefined);
+    const C = this.chromaFor(unit(hash(text, 1)));
     const L = this.r.page ? undefined : 0.45 + unit(hash(text, 2)) * 0.3;
     return this.colour(this.lean(H), C, L);
   }
@@ -503,7 +503,7 @@ export class Gulal {
       step = stepOf(arc);
     }
     const alternate = n > 1 && step < 18;
-    const C = this.chromaFor(this.r.chroma === undefined ? 0.5 : undefined);
+    const C = this.chromaFor();
     const out: Colour[] = [];
     for (let i = 0; i < n; i++) {
       const base = this.r.page ? undefined : 0.6;
@@ -525,7 +525,7 @@ export class Gulal {
     const first = inSet(set, wrap(s)) ? wrap(s) : farthest(set, extra.length ? extra : [wrap(s) + 180]);
     const taken: number[] = [first];
     for (let i = 1; i < n; i++) taken.push(farthest(set, [...taken, ...extra]));
-    const C = this.chromaFor(this.r.chroma === undefined ? 0.5 : undefined);
+    const C = this.chromaFor();
     const out = taken.map((H) => this.colour(H, C, this.r.page ? undefined : 0.6));
     const replay = drew ? this.replayOf('distinct', { n, from: options.from, avoid: avoidList(options.avoid), spread: options.spread }, at) : undefined;
     return Object.assign(out, { replay });
@@ -536,13 +536,13 @@ export class Gulal {
     const hues = existing.map((e) => hueOf(typeof e === 'string' ? e : e.hex)).filter((h): h is number => h !== undefined);
     const set = allowed(this.r.bands, this.r.avoid, this.r.spread);
     const H = hues.length ? farthest(set, [...hues, ...this.r.avoid]) : along(set, 0);
-    return this.colour(H, this.chromaFor(this.r.chroma === undefined ? 0.5 : undefined), this.r.page ? undefined : 0.6);
+    return this.colour(H, this.chromaFor(), this.r.page ? undefined : 0.6);
   }
 
   /** A colour at this hue, as distinct's and next's are made: for a hue kept from one of them. */
   hue(h: number): Colour {
     if (!Number.isFinite(h)) throw new Error(`gulal: not a hue: ${h}`);
-    return this.colour(wrap(h), this.chromaFor(this.r.chroma === undefined ? 0.5 : undefined), this.r.page ? undefined : 0.6);
+    return this.colour(wrap(h), this.chromaFor(), this.r.page ? undefined : 0.6);
   }
 
   /** A colour you already have, its hue kept, made at home in this environment. */
