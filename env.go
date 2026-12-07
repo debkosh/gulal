@@ -350,6 +350,9 @@ func (e *Env) colour(H, C, L float64, free bool) *Colour {
 	return &Colour{r: e.r, hue: H, chroma: C, free: L, hasFree: free}
 }
 
+// fixed is a colour at the fixed lightness the palettes share (drawn only when there is no page).
+func (e *Env) fixed(H, C float64) *Colour { return e.colour(H, C, 0.6, e.r.page == nil) }
+
 // drawnChroma draws a chroma only when the accent does not set one.
 func (e *Env) drawnChroma() float64 {
 	if e.r.hasC {
@@ -486,7 +489,7 @@ func (e *Env) Fluent(n int, o FluentOptions) Palette {
 	C := e.fixedChroma()
 	out := make([]*Colour, 0, n)
 	for i := 0; i < n; i++ {
-		c := e.colour(wrap(float64(float64(i)*step)+s), C, 0.6, e.r.page == nil)
+		c := e.fixed(wrap(float64(float64(i)*step)+s), C)
 		if alternate {
 			if i%2 == 0 {
 				c.shift = 0.06
@@ -529,7 +532,7 @@ func (e *Env) Distinct(n int, o DistinctOptions) Palette {
 	C := e.fixedChroma()
 	out := make([]*Colour, len(taken))
 	for i, H := range taken {
-		out[i] = e.colour(H, C, 0.6, e.r.page == nil)
+		out[i] = e.fixed(H, C)
 	}
 	p := Palette{Colours: out}
 	if drew {
@@ -558,7 +561,7 @@ func (e *Env) Next(existing []string) *Colour {
 	} else {
 		H = along(set, 0)
 	}
-	return e.colour(H, e.fixedChroma(), 0.6, e.r.page == nil)
+	return e.fixed(H, e.fixedChroma())
 }
 
 // Hue is a colour at hue h, as Distinct's and Next's are made: for a hue kept from one of
@@ -567,7 +570,7 @@ func (e *Env) Hue(h float64) *Colour {
 	if math.IsNaN(h) || math.IsInf(h, 0) {
 		return nil
 	}
-	return e.colour(wrap(h), e.fixedChroma(), 0.6, e.r.page == nil)
+	return e.fixed(wrap(h), e.fixedChroma())
 }
 
 // Adapt is a colour you already have, its hue kept, made at home in this environment. It
@@ -585,7 +588,7 @@ func (e *Env) Adapt(hex string) *Colour {
 	if e.r.page != nil {
 		C = math.Min(0.16, math.Max(C, 0.9*e.r.pageC))
 	}
-	return e.colour(e.lean(H0), C, 0.6, e.r.page == nil)
+	return e.fixed(e.lean(H0), C)
 }
 
 // Swatch is any background with its border and the inks that read on it. It returns nil when
