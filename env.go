@@ -368,6 +368,15 @@ func (e *Env) drawn(bands []interval) *Colour {
 	return e.colour(e.lean(H), C, L, free)
 }
 
+// allowedWith is the environment's hues with extra hues also kept clear, spread degrees either
+// side (0: the environment's spread).
+func (e *Env) allowedWith(extra []float64, spread float64) []interval {
+	if spread == 0 {
+		spread = e.r.spread
+	}
+	return allowed(allowed(e.r.bands, e.r.avoid, e.r.spread), extra, spread)
+}
+
 // Random is one colour from the environment's seed.
 func (e *Env) Random() *Colour {
 	e.mu.Lock()
@@ -387,11 +396,7 @@ func (e *Env) RandomN(n int, o RandomOptions) Palette {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	at := e.at
-	spread := o.Spread
-	if spread == 0 {
-		spread = e.r.spread
-	}
-	set := allowed(allowed(e.r.bands, e.r.avoid, e.r.spread), extra, spread)
+	set := e.allowedWith(extra, o.Spread)
 	out := make([]*Colour, 0, n)
 	if o.Independent {
 		for i := 0; i < n; i++ {
@@ -507,11 +512,7 @@ func (e *Env) Distinct(n int, o DistinctOptions) Palette {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	at := e.at
-	spread := o.Spread
-	if spread == 0 {
-		spread = e.r.spread
-	}
-	set := allowed(allowed(e.r.bands, e.r.avoid, e.r.spread), extra, spread)
+	set := e.allowedWith(extra, o.Spread)
 	s, drew := e.start(o.From, "zero")
 	var first float64
 	if inSet(set, wrap(s)) {
