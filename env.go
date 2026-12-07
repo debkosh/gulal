@@ -327,15 +327,10 @@ func (e *Env) lean(H float64) float64 {
 		return H
 	}
 	d := wrap(e.r.accentH - H)
-	diff := d
 	if d > 180 {
-		diff = 360 - d
+		return wrap(H - math.Min((360-d)/2, 15))
 	}
-	turn := math.Min(diff/2, 15)
-	if d > 180 {
-		return wrap(H + -turn)
-	}
-	return wrap(H + turn)
+	return wrap(H + math.Min(d/2, 15))
 }
 
 // freeL is a drawn lightness, used only when there is no page.
