@@ -168,31 +168,26 @@ func (c *Colour) makeSoft() *Swatch {
 	return newSwatch(r, fill, r.page, r.inks)
 }
 
-func (c *Colour) inkC() float64 {
-	return math.Min(math.Max(c.chroma*1.3, 0.06), 0.15)
+// onPage is the colour as it reads at level on the environment's background, starting from
+// lightness onLight or onDark by the page's scheme.
+func (c *Colour) onPage(onLight, onDark, level float64) string {
+	L0 := onLight
+	if c.r.pageDark {
+		L0 = onDark
+	}
+	C := math.Min(math.Max(c.chroma*1.3, 0.06), 0.15)
+	return hexOf(reach(L0, C, c.hue, c.page(), level, c.ctx()))
 }
 
 // Ink is the colour as ink on the environment's background.
 func (c *Colour) Ink() string {
-	c.inkOnce.Do(func() {
-		L0 := 0.8
-		if !c.r.pageDark {
-			L0 = 0.5
-		}
-		c.ink = hexOf(reach(L0, c.inkC(), c.hue, c.page(), c.r.text, c.ctx()))
-	})
+	c.inkOnce.Do(func() { c.ink = c.onPage(0.5, 0.8, c.r.text) })
 	return c.ink
 }
 
 // Mark is the colour as a dot or a line on the environment's background.
 func (c *Colour) Mark() string {
-	c.markOnce.Do(func() {
-		L0 := 0.66
-		if !c.r.pageDark {
-			L0 = 0.62
-		}
-		c.mark = hexOf(reach(L0, c.inkC(), c.hue, c.page(), levelsOf(c.r.measure).mark, c.ctx()))
-	})
+	c.markOnce.Do(func() { c.mark = c.onPage(0.62, 0.66, levelsOf(c.r.measure).mark) })
 	return c.mark
 }
 
