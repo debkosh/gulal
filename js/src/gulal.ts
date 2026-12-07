@@ -726,10 +726,6 @@ export class Colour {
     return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
   }
 
-  private page(): RGB8 {
-    return this.r.page ?? WHITE;
-  }
-
   /** The swatch on its solid fill. */
   get solid(): Swatch {
     return (this.cache.solid ??= new Swatch(this.r, parse(this.hex), this.r.page, this.r.inks));
@@ -738,7 +734,7 @@ export class Colour {
   /** The swatch on its soft tint, a step off the background. */
   get soft(): Swatch {
     if (this.cache.soft) return this.cache.soft;
-    const page = this.page();
+    const page = this.r.page ?? WHITE;
     const { pageL: pL, pageC: pC, pageDark: dark } = this.r;
     const C = Math.max(this.chroma * (dark ? 0.55 : 0.45), 0.85 * pC);
     let L = pL < 0.45 ? Math.max(0.3, pL + 0.09) : pL < 0.8 ? (dark ? 0.3 : 0.93) : Math.min(0.93, pL - 0.05);
@@ -754,18 +750,18 @@ export class Colour {
 
   /** Its colour as ink on the environment's background. */
   get ink(): Hex {
-    if (this.cache.ink) return this.cache.ink;
-    const page = this.page();
-    const light = !this.r.pageDark;
-    return (this.cache.ink = hexOf(reach(light ? 0.5 : 0.8, Math.min(Math.max(this.chroma * 1.3, 0.06), 0.15), this.hue, page, this.r.text, this.ctx())));
+    return (this.cache.ink ??= this.onPage(0.5, 0.8, this.r.text));
   }
 
   /** Its colour as a dot or a line on the environment's background. */
   get mark(): Hex {
-    if (this.cache.mark) return this.cache.mark;
-    const page = this.page();
-    const light = !this.r.pageDark;
-    return (this.cache.mark = hexOf(reach(light ? 0.62 : 0.66, Math.min(Math.max(this.chroma * 1.3, 0.06), 0.15), this.hue, page, LEVELS[this.r.measure].mark, this.ctx())));
+    return (this.cache.mark ??= this.onPage(0.62, 0.66, LEVELS[this.r.measure].mark));
+  }
+
+  /** Its hue, made to read at `level` on the environment's background, from a start by its lightness. */
+  private onPage(lightL: number, darkL: number, level: number): Hex {
+    const C = Math.min(Math.max(this.chroma * 1.3, 0.06), 0.15);
+    return hexOf(reach(this.r.pageDark ? darkL : lightL, C, this.hue, this.r.page ?? WHITE, level, this.ctx()));
   }
 
   toString(): Hex {
