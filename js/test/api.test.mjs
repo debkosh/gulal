@@ -21,7 +21,7 @@ assert.match(e.seed, /^[0-9a-f]{8}$/);
 // a picked colour reads on its swatch
 const s = gulal.swatch('#5b2a86');
 for (const k of ['ink', 'muted', 'tonal', 'complementary', 'accent']) assert.ok(gulal.contrast(s[k], s.background) >= 60, k);
-for (const [, list] of Object.entries(s.harmony)) for (const c of list) assert.ok(gulal.contrast(c, s.background) >= 60);
+for (const list of Object.values(s.harmony)) for (const c of list) assert.ok(gulal.contrast(c, s.background) >= 60);
 
 // the best of the given inks
 assert.equal(gulal.swatch('#ffffff', { inks: ['#eeeeee', '#14213d', '#333333'] }).ink, '#14213d');
