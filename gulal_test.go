@@ -52,9 +52,7 @@ func avoidList(raw []json.RawMessage) []string {
 			continue
 		}
 		var f float64
-		if err := json.Unmarshal(r, &f); err != nil {
-			panic(err)
-		}
+		mustArg(r, &f)
 		out = append(out, strconv.FormatFloat(f, 'f', -1, 64))
 	}
 	return out
@@ -62,9 +60,7 @@ func avoidList(raw []json.RawMessage) []string {
 
 func optionsOf(raw json.RawMessage) Options {
 	var v vecEnv
-	if err := json.Unmarshal(raw, &v); err != nil {
-		panic(err)
-	}
+	mustArg(raw, &v)
 	return Options{Seed: v.Seed, Scheme: v.Scheme, Background: v.Background, Accent: v.Accent, Contrast: v.Contrast, Text: v.Text,
 		Hues: v.Hues, Avoid: avoidList(v.Avoid), Spread: v.Spread, Inks: v.Inks}
 }
@@ -164,9 +160,7 @@ func generic(v any) any {
 		panic(err)
 	}
 	var out any
-	if err := json.Unmarshal(b, &out); err != nil {
-		panic(err)
-	}
+	mustArg(b, &out)
 	return out
 }
 
