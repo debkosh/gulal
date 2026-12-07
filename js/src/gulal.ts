@@ -448,9 +448,7 @@ export class Gulal {
       c.replay = this.replayOf('random', {}, at);
       return c;
     }
-    const spread = options.spread ?? this.r.spread;
-    const extra = (options.avoid ?? []).map(hueOf).filter((h): h is number => h !== undefined);
-    const set = allowed(allowed(this.r.bands, this.r.avoid, this.r.spread), extra, spread);
+    const { set, extra } = this.narrowed(options);
     const out: Colour[] = [];
     if (options.independent) {
       for (let i = 0; i < n; i++) out.push(this.drawn(set));
@@ -464,6 +462,12 @@ export class Gulal {
     }
     const replay = this.replayOf('random', { n, avoid: avoidList(options.avoid), spread: options.spread, independent: options.independent }, at);
     return Object.assign(out, { replay });
+  }
+
+  /** The allowed hues, less a call's own avoid list; and that list's hues. */
+  private narrowed(o: { avoid?: (Hex | number)[]; spread?: number }): { set: Interval[]; extra: number[] } {
+    const extra = (o.avoid ?? []).map(hueOf).filter((h): h is number => h !== undefined);
+    return { set: allowed(allowed(this.r.bands, this.r.avoid, this.r.spread), extra, o.spread ?? this.r.spread), extra };
   }
 
   private drawn(bands: Interval[]): Colour {
@@ -518,9 +522,7 @@ export class Gulal {
   /** The `n` most different colours in this environment, the same every time. */
   distinct(n: number, options: DistinctOptions = {}): Palette {
     const at = this.at;
-    const spread = options.spread ?? this.r.spread;
-    const extra = (options.avoid ?? []).map(hueOf).filter((h): h is number => h !== undefined);
-    const set = allowed(allowed(this.r.bands, this.r.avoid, this.r.spread), extra, spread);
+    const { set, extra } = this.narrowed(options);
     const { H: s, drew } = this.start(options.from, 'zero');
     const first = inSet(set, wrap(s)) ? wrap(s) : farthest(set, extra.length ? extra : [wrap(s) + 180]);
     const taken: number[] = [first];
