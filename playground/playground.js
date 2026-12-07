@@ -158,18 +158,15 @@ export function mount(el, lib) {
     const w = gulal.swatch(s.card);
     const lines = [['ink', w.ink], ['muted', w.muted], ['tonal', w.tonal], ['complementary', w.complementary]];
     if (w.accent) lines.push(['accent', w.accent]);
-    const h = w.harmony;
-    const rel = [];
-    for (const [k, list] of Object.entries(h)) list.forEach((c, i) => rel.push([`harmony.${k}[${i}]`, c]));
+    for (const [k, list] of Object.entries(w.harmony)) list.forEach((c, i) => lines.push([`harmony.${k}[${i}]`, c]));
     const lc = (c) => gulal.contrast(c, w.background).toFixed(0);
     $('gp-swatch-card').innerHTML = `<div class="card" style="background:${w.background};border-color:${w.border}">
       <div class="t" style="color:${w.ink}">A card on ${esc(w.background)}</div>
-      ${lines.map(([k, c]) => `<div class="ln" style="color:${c}">${k}<span>Lc ${lc(c)}</span></div>`).join('')}
-      ${rel.map(([k, c]) => `<div class="ln" style="color:${c}">${k}<span>Lc ${lc(c)}</span></div>`).join('')}</div>`;
+      ${lines.map(([k, c]) => `<div class="ln" style="color:${c}">${k}<span>Lc ${lc(c)}</span></div>`).join('')}</div>`;
     const row = (k, c, note) => `<tr><td><code>${k}</code></td><td><span class="chip" style="background:${c}"></span><code>${c}</code></td><td>${note}</td></tr>`;
     $('gp-swatch-table').innerHTML = `<table><tr><th>Key</th><th>Colour</th><th>Reads at</th></tr>
       ${row('background', w.background, 'given')}${row('border', w.border, 'shows on the background around it')}
-      ${lines.map(([k, c]) => row(k, c, 'Lc ' + lc(c))).join('')}${rel.map(([k, c]) => row(k, c, 'Lc ' + lc(c))).join('')}</table>`;
+      ${lines.map(([k, c]) => row(k, c, 'Lc ' + lc(c))).join('')}</table>`;
 
     // from text
     const hosts = s.hosts.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 24);
