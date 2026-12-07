@@ -51,14 +51,10 @@ func (c *Colour) String() string { return c.Hex() }
 
 func (c *Colour) fill() rgb8 {
 	r := c.r
-	var L0 float64
-	if c.hasFree || r.page == nil {
-		L0 = 0.6
-		if c.hasFree {
-			L0 = c.free
-		}
-	} else {
-		L0 = 0.6
+	L0 := 0.6
+	if c.hasFree {
+		L0 = c.free
+	} else if r.page != nil {
 		if r.pageDark {
 			L0 = 0.62
 		}
