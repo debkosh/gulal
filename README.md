@@ -114,6 +114,7 @@ of all hashed colours come out green or purple.
 | `next(existing)` | the one colour farthest from those in use |
 | `adapt(hex)` | a colour you have, its hue kept, made at home here |
 | `hue(h)` | the colour at a hue, as `distinct` and `next` make it: keep a pick as its hue, draw it again for another theme |
+| `scene(n, { picks })` | up to two chosen colours or hues first, exactly as given, and the rest in harmony with them; with none, `fluent(n)` |
 
 A palette is an array of colours. A colour has:
 

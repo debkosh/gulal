@@ -111,6 +111,7 @@ type callOpts struct {
 	Around      string            `json:"around"`
 	Inks        []string          `json:"inks"`
 	Up          bool              `json:"up"`
+	Picks       []json.RawMessage `json:"picks"`
 }
 
 func mustArg(raw json.RawMessage, v any) {
@@ -157,6 +158,8 @@ func call(g *Env, c vecCall) any {
 		mustArg(c.Args[1], &steps)
 		mustArg(c.Args[2], &o)
 		return g.Hue(h).Shade(steps, ShadeOptions{From: o.From, Up: o.Up})
+	case "scene":
+		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks)}))
 	case "contrast":
 		v, _ := strconv.ParseFloat(strconv.FormatFloat(g.Contrast(str(0), str(1)), 'f', 6, 64), 64)
 		return v
@@ -407,6 +410,9 @@ func TestBadInput(t *testing.T) {
 	}
 	if g.Hue(0).Shade(-1, ShadeOptions{}) != "" || g.Hue(0).Shade(1, ShadeOptions{From: "nope"}) != "" || Mix("#fff", "nope", 0.5) != "" || Mix("#fff", "#000", math.NaN()) != "" {
 		t.Error("shade or mix took bad input")
+	}
+	if len(g.Scene(5, SceneOptions{Picks: []string{"#fff", "#000", "#f00"}}).Colours) != 0 || len(g.Scene(5, SceneOptions{Picks: []string{"#zz"}}).Colours) != 0 || len(g.Scene(0, SceneOptions{}).Colours) != 0 {
+		t.Error("scene took bad input")
 	}
 	if !strings.HasPrefix(fmt.Sprint(Options{Accent: "x"}.Validate()), "gulal:") {
 		t.Error("Validate")

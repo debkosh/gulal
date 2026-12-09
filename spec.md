@@ -65,6 +65,7 @@ Resolved values:
 | `next(existing)` | a Colour | no |
 | `adapt(hex)` | a Colour | no |
 | `hue(h)` | a Colour | no |
+| `scene(n, { picks })` | a Palette of `n` | only with no picks |
 | `swatch(background, { around, inks })` | a Swatch | no |
 | `contrast(ink, background)` | a number | no |
 | `replay(string)` | a Colour or a Palette | — |
@@ -125,7 +126,30 @@ neither the allowed hues nor the avoided ones apply; `C` as fluent; `L` 0.6 with
 draws a hue kept from one of them in another environment, as a palette offered as
 suggestions keeps the user's pick as its hue and draws it again for each theme.
 
-### 3.9 A Colour
+### 3.9 scene(n)
+
+A palette for a scene from up to two picks, the rest made in harmony with them. With no
+picks it is `fluent(n)`: the same draws, colours and replay string. Otherwise nothing is
+drawn and there is no replay string.
+
+- **The picks** come first, in order (the first `n` of them if `n` is smaller). A colour
+  pick keeps its own `H` and `C` (§5.2), and its `hex` is the pick itself, not moved for
+  ink. A hue pick is `hue(h)`. In TypeScript a pick is a colour when it is a string and a
+  hue when it is a number; in Go a colour when it starts with `#`.
+- **The others** take `C` = the mean of the picks' `C`, and fills made as `hue()`'s are (no
+  lean, and allowed and avoided hues don't apply). For the `j`-th of them (j = 0, 1, …),
+  with `m = floor(j/2) + 1`:
+  - one pick at hue `a` (and `b = a`), or two picks `a`, `b` whose shorter signed turn
+    `d = wrap(b − a)` (minus 360 if over 180) is under `18 × (n − 1)` degrees in size:
+    around them, `b + m × s` for even `j` and `a − m × s` for odd `j`, where `s = −30`
+    when `d < 0`, else 30;
+  - two picks with `|d| ≥ 18 × (n − 1)`: between them, `a + d × (j + 1) / (n − 1)`, so
+    the picks and the others make one even arc.
+
+  Each hue is wrapped to [0, 360).
+- Refused: `n` below 1 or not a whole number, more than two picks, a bad colour or hue.
+
+### 3.10 A Colour
 
 | Field | What it is |
 |---|---|
@@ -320,7 +344,8 @@ and makes the call again. A string that does not start with `gulal1` is refused.
 The same methods, in Go's style: `New(Options) *Env` and `Env.RandomN`, `FromText`, `Fluent`,
 `Distinct`, `Next`, `Adapt`, `Hue`, `Swatch`, `Contrast`; `Replay(s) (Palette, error)`, where a
 single colour replays as a palette of one; `Colour.Shade(steps, ShadeOptions{From, Up})` and
-`Mix(a, b, t)`, which give "" for bad input. Go has no union types, so an avoid entry is a
+`Mix(a, b, t)`, which give "" for bad input; `Scene(n, SceneOptions{Picks})`, empty for bad
+input. Go has no union types, so an avoid entry is a
 colour when it starts with `#`, else a hue; zero values mean the defaults. Bad input gives
 nil (`New` when `Options.Validate()` fails, `Adapt`, `Next`, `Hue`, `Swatch`), NaN from `Contrast`,
 or an empty palette, never a panic.

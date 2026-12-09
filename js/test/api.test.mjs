@@ -53,4 +53,13 @@ assert.equal(mix('#9ec9e8', '#2f4f2f', 1), '#2f4f2f');
 assert.equal(mix('#9ec9e8', '#2f4f2f', 7), '#2f4f2f');
 assert.throws(() => mix('#fff', 'nope', 0.5));
 
+// scene: picks first, a colour pick exactly; no picks is fluent
+const sc = gulal.scene(5, { picks: ['#3f6b4a', 140] });
+assert.equal(sc.length, 5);
+assert.equal(sc[0].hex, '#3f6b4a');
+assert.equal(sc[1].hex, gulal.hue(140).hex);
+assert.deepEqual(env({ seed: 'f' }).scene(4).map(String), env({ seed: 'f' }).fluent(4).map(String));
+assert.throws(() => gulal.scene(5, { picks: ['#fff', '#000', '#f00'] }));
+assert.throws(() => gulal.scene(0));
+
 console.log('api: all checks pass');

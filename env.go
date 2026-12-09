@@ -69,6 +69,12 @@ type DistinctOptions struct {
 	Spread float64
 }
 
+// SceneOptions are the options of Env.Scene.
+type SceneOptions struct {
+	// Picks are up to two chosen colours ("#rrggbb") or hues (plain numbers such as "140").
+	Picks []string
+}
+
 // SwatchOptions are the options of Env.Swatch.
 type SwatchOptions struct {
 	Around string   // what the background sits on: the border shows against it
@@ -454,6 +460,70 @@ func (e *Env) start(from, fallback string) (float64, bool) {
 		return e.draw() * 360, true
 	}
 	return unit(hash(f, -1)) * 360, false
+}
+
+// Scene is n colours for a scene, made from up to two picks: the picks first (a colour pick
+// exactly), then the others in harmony with them. With no picks it is Fluent(n). It returns
+// an empty Palette for more than two picks, a bad pick or n below 1.
+func (e *Env) Scene(n int, o SceneOptions) Palette {
+	if n < 1 || len(o.Picks) > 2 {
+		return Palette{}
+	}
+	if len(o.Picks) == 0 {
+		return e.Fluent(n, FluentOptions{})
+	}
+	var made []*Colour
+	for _, p := range o.Picks {
+		if strings.HasPrefix(p, "#") {
+			v, err := parse(p)
+			if err != nil {
+				return Palette{}
+			}
+			_, C, H := lch(v)
+			c := e.colour(H, C, 0, false)
+			c.exact = hexOf(v)
+			made = append(made, c)
+			continue
+		}
+		h, err := strconv.ParseFloat(p, 64)
+		if err != nil || math.IsNaN(h) || math.IsInf(h, 0) {
+			return Palette{}
+		}
+		made = append(made, e.Hue(h))
+	}
+	sum := 0.0
+	for _, c := range made {
+		sum += c.chroma
+	}
+	C := sum / float64(len(made))
+	a, b := made[0].hue, made[len(made)-1].hue
+	d := wrap(b - a)
+	if d > 180 {
+		d -= 360
+	}
+	out := made
+	if len(out) > n {
+		out = out[:n]
+	}
+	between := len(made) == 2 && math.Abs(d) >= float64(18*(n-1))
+	s := 30.0
+	if d < 0 {
+		s = -30
+	}
+	for j := 0; len(out) < n; j++ {
+		m := float64(j/2 + 1)
+		var H float64
+		switch {
+		case between:
+			H = a + float64(d*float64(j+1))/float64(n-1)
+		case j%2 == 0:
+			H = b + float64(m*s)
+		default:
+			H = a - float64(m*s)
+		}
+		out = append(out, e.fixed(wrap(H), C))
+	}
+	return Palette{Colours: out}
 }
 
 // Fluent is n colours that sit well side by side: one strength and lightness, hues in even

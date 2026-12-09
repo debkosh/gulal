@@ -48,6 +48,11 @@ export interface DistinctOptions {
   avoid?: (Hex | number)[];
   spread?: number;
 }
+export interface SceneOptions {
+  /** Up to two chosen colours (hex) or hues (numbers); the others are made around them. */
+  picks?: (Hex | number)[];
+}
+
 export interface SwatchOptions {
   /** What the background sits on: the border shows against it. */
   around?: Hex;
@@ -526,6 +531,37 @@ export class Gulal {
     return Object.assign(out, { replay });
   }
 
+  /**
+   * `n` colours for a scene, made from up to two picks: the picks first (a hex pick exactly),
+   * then the others in harmony with them. With no picks, fluent(n).
+   */
+  scene(n: number, options: SceneOptions = {}): Palette {
+    const picks = options.picks ?? [];
+    if (!Number.isInteger(n) || n < 1) throw new Error(`gulal: not a number of colours: ${n}`);
+    if (picks.length > 2) throw new Error(`gulal: at most two picks: ${picks.length}`);
+    if (!picks.length) return this.fluent(n);
+    const made = picks.map((p) => {
+      if (typeof p === 'number') return this.hue(p);
+      const [, C, H] = lch(parse(p));
+      const c = this.colour(H, C, undefined);
+      c.exact = hexOf(parse(p));
+      return c;
+    });
+    const C = made.reduce((sum, c) => sum + c.chroma, 0) / made.length;
+    const a = made[0].hue, b = made[made.length - 1].hue;
+    let d = wrap(b - a);
+    if (d > 180) d -= 360;
+    const out = made.slice(0, n);
+    const between = made.length === 2 && Math.abs(d) >= 18 * (n - 1);
+    const s = d < 0 ? -30 : 30;
+    for (let j = 0; out.length < n; j++) {
+      const m = Math.floor(j / 2) + 1;
+      const H = between ? a + (d * (j + 1)) / (n - 1) : j % 2 === 0 ? b + m * s : a - m * s;
+      out.push(this.colour(wrap(H), C, this.r.page ? undefined : 0.6));
+    }
+    return Object.assign(out, { replay: undefined });
+  }
+
   /** The `n` most different colours in this environment, the same every time. */
   distinct(n: number, options: DistinctOptions = {}): Palette {
     const at = this.at;
@@ -674,6 +710,8 @@ export class Colour {
   replay?: string;
   /** @internal lightness offset for fluent palettes that alternate. */
   shift = 0;
+  /** @internal the fill, when it is a colour that was picked. */
+  exact?: Hex;
   private cache: { hex?: Hex; solid?: Swatch; soft?: Swatch; ink?: Hex; mark?: Hex } = {};
 
   /** @internal */
@@ -690,6 +728,7 @@ export class Colour {
 
   /** The colour as a solid fill: its hex. */
   get hex(): Hex {
+    if (this.exact) return this.exact;
     if (this.cache.hex) return this.cache.hex;
     const r = this.r;
     let L0: number;

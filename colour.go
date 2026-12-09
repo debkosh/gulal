@@ -18,6 +18,7 @@ type Colour struct {
 	free    float64 // the drawn lightness, when hasFree
 	hasFree bool
 	shift   float64 // lightness offset for fluent palettes that alternate
+	exact   string  // the fill, when it is a colour that was picked
 
 	hexOnce, solidOnce, softOnce, inkOnce, markOnce sync.Once
 	hex, ink, mark                                  string
@@ -42,7 +43,13 @@ func (c *Colour) page() rgb8 {
 
 // Hex is the colour as a solid fill.
 func (c *Colour) Hex() string {
-	c.hexOnce.Do(func() { c.hex = hexOf(c.fill()) })
+	c.hexOnce.Do(func() {
+		if c.exact != "" {
+			c.hex = c.exact
+		} else {
+			c.hex = hexOf(c.fill())
+		}
+	})
 	return c.hex
 }
 

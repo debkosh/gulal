@@ -51,6 +51,8 @@ function steps() {
     for (const from of [undefined, '#9ec9e8', '#0b1026', '#ffffff'])
       for (const up of [false, true])
         for (const n of [0, 0.5, 1, 2, 3.5, 6]) s.push(['shade', [h, n, { ...(from ? { from } : {}), ...(up ? { up } : {}) }]]);
+  for (const [n, picks] of [[5, ['#3f6b4a', '#a7c48a']], [5, ['#f5a623']], [5, ['#d93025', '#3470d0']], [5, ['#3470d0', '#d93025']], [4, [200, '#a7c48a']], [3, [-30.5]], [6, ['#ff0000', '#00ffff']], [5, ['#808080', '#3470d0']], [1, ['#f5a623', '#3470d0']], [5, []]])
+    s.push(['scene', [n, { picks }]]);
   return s;
 }
 
