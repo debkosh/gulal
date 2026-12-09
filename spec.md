@@ -128,9 +128,9 @@ suggestions keeps the user's pick as its hue and draws it again for each theme.
 
 ### 3.9 scene(n)
 
-A palette for a scene from up to two picks, the rest made in harmony with them. With no
-picks it is `fluent(n)`: the same draws, colours and replay string. Otherwise nothing is
-drawn and there is no replay string.
+`scene(n, { picks, shuffle })`: a palette for a scene from up to two picks, the rest made in
+harmony with them. With no picks it is `fluent(n)`: the same draws, colours and replay
+string. With picks and no `shuffle`, nothing is drawn and there is no replay string.
 
 - **The picks** come first, in order (the first `n` of them if `n` is smaller). A colour
   pick keeps its own `H` and `C` (§5.2), and its `hex` is the pick itself, not moved for
@@ -147,6 +147,12 @@ drawn and there is no replay string.
     the picks and the others make one even arc.
 
   Each hue is wrapped to [0, 360).
+- **shuffle** (with picks): exactly two draws, `u1` then `u2`, always both, so each call
+  gives the picks new companions. Around: `s = (20 + u1 × 25) × dir`, where `dir` is −1
+  when `d < 0`, else 1, and is negated when `u2 ≥ 0.5`. Between: each of the other
+  (non-pick) hues is `a + d × (j + 1) / (n − 1) + (u1 − 0.5) × (d / (n − 1))`, added in
+  that order, so they turn within their gaps and stay between the picks; `u2` is unused.
+  The palette carries a replay string, method `scene`, with `n`, `picks` and `shuffle=1`.
 - Refused: `n` below 1 or not a whole number, more than two picks, a bad colour or hue.
 
 ### 3.10 A Colour
@@ -332,7 +338,8 @@ The seed is any text. Each random result carries a replay string:
 gulal1;<method>;<call options>;<environment>;seed=<seed>;at=<draws before the call>
 ```
 
-Call options: `n`, `avoid`, `spread`, `independent=1`, `arc`, `from`. Environment:
+Call options: `n`, `avoid`, `spread`, `independent=1`, `arc`, `from`, `picks` (written as
+an avoid list), `shuffle=1`. Environment:
 `scheme`, `bg`, `accent`, `contrast`, `text`, `hues` (`a..b,a..b`), `eavoid`, `espread`, `inks`.
 Avoid lists are comma-separated, colours as `#rrggbb` and hues as plain numbers; an entry
 that starts with `#` is a colour. Absent values are left out. In values, only `%`, `;` and `=` are escaped, as `%`
@@ -344,8 +351,8 @@ and makes the call again. A string that does not start with `gulal1` is refused.
 The same methods, in Go's style: `New(Options) *Env` and `Env.RandomN`, `FromText`, `Fluent`,
 `Distinct`, `Next`, `Adapt`, `Hue`, `Swatch`, `Contrast`; `Replay(s) (Palette, error)`, where a
 single colour replays as a palette of one; `Colour.Shade(steps, ShadeOptions{From, Up})` and
-`Mix(a, b, t)`, which give "" for bad input; `Scene(n, SceneOptions{Picks})`, empty for bad
-input. Go has no union types, so an avoid entry is a
+`Mix(a, b, t)`, which give "" for bad input; `Scene(n, SceneOptions{Picks, Shuffle})`, empty
+for bad input. Go has no union types, so an avoid entry is a
 colour when it starts with `#`, else a hue; zero values mean the defaults. Bad input gives
 nil (`New` when `Options.Validate()` fails, `Adapt`, `Next`, `Hue`, `Swatch`), NaN from `Contrast`,
 or an empty palette, never a panic.

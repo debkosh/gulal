@@ -61,5 +61,11 @@ assert.equal(sc[1].hex, gulal.hue(140).hex);
 assert.deepEqual(env({ seed: 'f' }).scene(4).map(String), env({ seed: 'f' }).fluent(4).map(String));
 assert.throws(() => gulal.scene(5, { picks: ['#fff', '#000', '#f00'] }));
 assert.throws(() => gulal.scene(0));
+// shuffled: picks kept, others change call to call, a replay gives them again
+const sh = env({ seed: 'shuffle', scheme: 'dark' });
+const s1 = sh.scene(5, { picks: ['#3f6b4a', '#a7c48a'], shuffle: true }), s2 = sh.scene(5, { picks: ['#3f6b4a', '#a7c48a'], shuffle: true });
+assert.equal(s2[0].hex, '#3f6b4a');
+assert.notEqual(s1[2].hex, s2[2].hex);
+assert.deepEqual(replay(s2.replay).map(String), s2.map(String));
 
 console.log('api: all checks pass');

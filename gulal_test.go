@@ -112,6 +112,7 @@ type callOpts struct {
 	Inks        []string          `json:"inks"`
 	Up          bool              `json:"up"`
 	Picks       []json.RawMessage `json:"picks"`
+	Shuffle     bool              `json:"shuffle"`
 }
 
 func mustArg(raw json.RawMessage, v any) {
@@ -159,7 +160,7 @@ func call(g *Env, c vecCall) any {
 		mustArg(c.Args[2], &o)
 		return g.Hue(h).Shade(steps, ShadeOptions{From: o.From, Up: o.Up})
 	case "scene":
-		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks)}))
+		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle}))
 	case "contrast":
 		v, _ := strconv.ParseFloat(strconv.FormatFloat(g.Contrast(str(0), str(1)), 'f', 6, 64), 64)
 		return v
@@ -364,6 +365,25 @@ func TestReplay(t *testing.T) {
 	}
 	if _, err := Replay("gulal0;random;seed=x"); err == nil {
 		t.Fatal("a replay from another version was accepted")
+	}
+}
+
+// A shuffled scene keeps its picks, changes its others call to call, and replays.
+func TestSceneShuffle(t *testing.T) {
+	g := New(Options{Seed: "shuffle", Scheme: "dark"})
+	o := SceneOptions{Picks: []string{"#3f6b4a", "#a7c48a"}, Shuffle: true}
+	p, q := g.Scene(5, o), g.Scene(5, o)
+	if p.Colours[0].Hex() != "#3f6b4a" || q.Colours[1].Hex() != "#a7c48a" || p.Colours[2].Hex() == q.Colours[2].Hex() {
+		t.Fatalf("shuffle: %v %v", p.Colours[2], q.Colours[2])
+	}
+	r, err := Replay(q.Replay)
+	if err != nil || len(r.Colours) != 5 {
+		t.Fatal(err)
+	}
+	for i := range r.Colours {
+		if r.Colours[i].Hex() != q.Colours[i].Hex() {
+			t.Errorf("replay %d: %s, want %s", i, r.Colours[i].Hex(), q.Colours[i].Hex())
+		}
 	}
 }
 

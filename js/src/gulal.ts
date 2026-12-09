@@ -51,6 +51,8 @@ export interface DistinctOptions {
 export interface SceneOptions {
   /** Up to two chosen colours (hex) or hues (numbers); the others are made around them. */
   picks?: (Hex | number)[];
+  /** Draw the others' spacing from the seed, so each call gives new companions for the picks. */
+  shuffle?: boolean;
 }
 
 export interface SwatchOptions {
@@ -553,13 +555,20 @@ export class Gulal {
     if (d > 180) d -= 360;
     const out = made.slice(0, n);
     const between = made.length === 2 && Math.abs(d) >= 18 * (n - 1);
-    const s = d < 0 ? -30 : 30;
+    let s = d < 0 ? -30 : 30, shift = 0, replay: string | undefined;
+    if (options.shuffle) {
+      const at = this.at;
+      const u1 = this.draw(), u2 = this.draw();
+      if (between) shift = (u1 - 0.5) * (d / (n - 1));
+      else s = (20 + u1 * 25) * (d < 0 ? -1 : 1) * (u2 >= 0.5 ? -1 : 1);
+      replay = this.replayOf('scene', { n, picks: avoidList(picks), shuffle: true }, at);
+    }
     for (let j = 0; out.length < n; j++) {
       const m = Math.floor(j / 2) + 1;
-      const H = between ? a + (d * (j + 1)) / (n - 1) : j % 2 === 0 ? b + m * s : a - m * s;
+      const H = between ? a + (d * (j + 1)) / (n - 1) + shift : j % 2 === 0 ? b + m * s : a - m * s;
       out.push(this.colour(wrap(H), C, this.r.page ? undefined : 0.6));
     }
-    return Object.assign(out, { replay: undefined });
+    return Object.assign(out, { replay });
   }
 
   /** The `n` most different colours in this environment, the same every time. */
@@ -643,6 +652,7 @@ export class Gulal {
         : e.random(n, { avoid: list(kv.avoid) as (Hex | number)[] | undefined, spread: kv.spread ? Number(kv.spread) : undefined, independent: kv.independent === '1' });
     }
     if (method === 'fluent') return e.fluent(n ?? 1, { arc: kv.arc ? Number(kv.arc) : undefined, from: kv.from });
+    if (method === 'scene') return e.scene(n ?? 1, { picks: list(kv.picks), shuffle: kv.shuffle === '1' });
     if (method === 'distinct') return e.distinct(n ?? 1, { from: kv.from, avoid: list(kv.avoid) as (Hex | number)[] | undefined, spread: kv.spread ? Number(kv.spread) : undefined });
     throw new Error(`gulal: nothing to replay for ${method}`);
   }

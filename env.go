@@ -73,6 +73,8 @@ type DistinctOptions struct {
 type SceneOptions struct {
 	// Picks are up to two chosen colours ("#rrggbb") or hues (plain numbers such as "140").
 	Picks []string
+	// Shuffle draws the others' spacing from the seed, so each call gives new companions.
+	Shuffle bool
 }
 
 // SwatchOptions are the options of Env.Swatch.
@@ -506,16 +508,32 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 		out = out[:n]
 	}
 	between := len(made) == 2 && math.Abs(d) >= float64(18*(n-1))
-	s := 30.0
+	s, dir, shift, replay := 30.0, 1.0, 0.0, ""
 	if d < 0 {
-		s = -30
+		s, dir = -30, -1
+	}
+	if o.Shuffle {
+		e.mu.Lock()
+		at := e.at
+		u1 := e.draw()
+		u2 := e.draw()
+		if between {
+			shift = float64((u1 - 0.5) * (d / float64(n-1)))
+		} else {
+			if u2 >= 0.5 {
+				dir = -dir
+			}
+			s = float64((20 + float64(u1*25)) * dir)
+		}
+		replay = e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"picks", avoidReplay(o.Picks)}, {"shuffle", "1"}}, at)
+		e.mu.Unlock()
 	}
 	for j := 0; len(out) < n; j++ {
 		m := float64(j/2 + 1)
 		var H float64
 		switch {
 		case between:
-			H = a + float64(d*float64(j+1))/float64(n-1)
+			H = a + float64(d*float64(j+1))/float64(n-1) + shift
 		case j%2 == 0:
 			H = b + float64(m*s)
 		default:
@@ -523,7 +541,7 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 		}
 		out = append(out, e.fixed(wrap(H), C))
 	}
-	return Palette{Colours: out}
+	return Palette{Colours: out, Replay: replay}
 }
 
 // Fluent is n colours that sit well side by side: one strength and lightness, hues in even
@@ -801,6 +819,8 @@ func Replay(s string) (Palette, error) {
 			return Palette{}, err
 		}
 		return e.Fluent(n, FluentOptions{Arc: arc, From: kvs["from"]}), nil
+	case "scene":
+		return e.Scene(n, SceneOptions{Picks: list("picks"), Shuffle: kvs["shuffle"] == "1"}), nil
 	case "distinct":
 		return e.Distinct(n, DistinctOptions{From: kvs["from"], Avoid: xavoid, Spread: spread}), nil
 	}
