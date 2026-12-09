@@ -1,5 +1,5 @@
 // The calls the vectors hold, and how each result is written down.
-import { env } from '../dist/gulal.js';
+import { env, mix } from '../dist/gulal.js';
 
 const envs = [
   {},
@@ -46,10 +46,16 @@ function steps() {
   for (const b of backgrounds) s.push(['swatch', [b]]);
   s.push(['swatch', ['#5b2a86', { around: '#5b2a86' }]], ['swatch', ['#f6efe3', { inks: ['#14213d', '#fff4d6'] }]]);
   for (const [a, b] of [['#ffffff', '#5b2a86'], ['#1f1f1f', '#ffffff'], ['#777777', '#888888']]) s.push(['contrast', [a, b]]);
+  // shade: [hue, steps, options] is hue(h).shade(steps, options)
+  for (const h of [30, 140, 250])
+    for (const from of [undefined, '#9ec9e8', '#0b1026', '#ffffff'])
+      for (const up of [false, true])
+        for (const n of [0, 0.5, 1, 2, 3.5, 6]) s.push(['shade', [h, n, { ...(from ? { from } : {}), ...(up ? { up } : {}) }]]);
   return s;
 }
 
 export function call(g, name, args) {
+  if (name === 'shade') return g.hue(args[0]).shade(args[1], args[2]);
   const r = g[name](...args);
   if (name === 'contrast') return Number(r.toFixed(6));
   if (name === 'swatch') return swatchOut(r);
@@ -61,3 +67,8 @@ export function run(c) {
   const g = env(c.env);
   return steps().map(([name, args]) => ({ call: name, args, out: call(g, name, args) }));
 }
+
+// mix needs no environment: [a, b, t] for each.
+const pairs = [['#ff0000', '#0000ff'], ['#000000', '#ffffff'], ['#9ec9e8', '#2f4f2f'], ['#1c1d20', '#faa804'], ['#00ffcc', '#5b2a86'], ['#808080', '#808080']];
+export const mixes = pairs.flatMap(([a, b]) => [-0.5, 0, 0.25, 0.5, 0.75, 1, 1.5].map((t) => [a, b, t]));
+export const mixOut = (args) => mix(...args);

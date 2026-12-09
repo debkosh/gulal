@@ -55,6 +55,13 @@ export interface SwatchOptions {
   inks?: Hex[];
 }
 
+export interface ShadeOptions {
+  /** The colour it steps away from; the environment's page by default (white with none). */
+  from?: Hex;
+  /** Step lighter (a sun, a moon, stars) instead of darker (land below the sky). */
+  up?: boolean;
+}
+
 export interface Harmony {
   analogous: Hex[];
   complementary: Hex[];
@@ -763,6 +770,16 @@ export class Colour {
     return hexOf(reach(this.r.pageDark ? darkL : lightL, C, this.hue, this.r.page ?? WHITE, level, { score: measureOf(this.r.measure), prefersUp: this.r.pageDark }));
   }
 
+  /**
+   * Its hue and chroma, `steps` even lightness steps darker than `from` (or lighter, with
+   * `up`): a depth tone for layered scenes. Never reaches black or white; steps shrink and
+   * chroma eases near the ends.
+   */
+  shade(steps: number, options: ShadeOptions = {}): Hex {
+    const ref = options.from !== undefined ? parse(options.from) : this.r.page ?? WHITE;
+    return hexOf(shade(lch(ref)[0], steps, !!options.up, this.chroma, this.hue));
+  }
+
   toString(): Hex {
     return this.hex;
   }
@@ -770,6 +787,30 @@ export class Colour {
   toJSON() {
     return { hex: this.hex, replay: this.replay };
   }
+}
+
+// Depth tones (§5.12): a step is 0.06; it eases into the floor 0.1 from 0.3 and the ceiling 0.98 from 0.88.
+function shade(refL: number, steps: number, up: boolean, C: number, H: number): RGB8 {
+  if (!(steps >= 0) || !Number.isFinite(steps)) throw new Error(`gulal: not a number of steps: ${steps}`);
+  const t = up ? refL + steps * 0.06 : refL - steps * 0.06;
+  let L = t;
+  if (t < 0.3) L = 0.1 + 0.2 * Math.exp((t - 0.3) / 0.2);
+  else if (t > 0.88) L = 0.98 - 0.1 * Math.exp((0.88 - t) / 0.1);
+  return rgb(L, Math.min(C, 0.35 * Math.min(L, 1 - L)), H);
+}
+
+/** Two colours mixed in OKLab: `t` 0 is `a`, 1 is `b`. */
+export function mix(a: Hex, b: Hex, t: number): Hex {
+  const p = lch(parse(a)), q = lch(parse(b));
+  if (!Number.isFinite(t)) throw new Error(`gulal: not a mix amount: ${t}`);
+  t = Math.min(1, Math.max(0, t));
+  const pa = p[1] * Math.cos((p[2] * Math.PI) / 180), pb = p[1] * Math.sin((p[2] * Math.PI) / 180);
+  const qa = q[1] * Math.cos((q[2] * Math.PI) / 180), qb = q[1] * Math.sin((q[2] * Math.PI) / 180);
+  const L = p[0] + (q[0] - p[0]) * t, A = pa + (qa - pa) * t, B = pb + (qb - pb) * t;
+  const C = Math.sqrt(A * A + B * B);
+  let H = C < 1e-4 ? 0 : (Math.atan2(B, A) * 180) / Math.PI;
+  if (H < 0) H += 360;
+  return hexOf(rgb(L, C, H));
 }
 
 function best(inks: RGB8[], bg: RGB8, score: (a: RGB8, b: RGB8) => number): RGB8 {

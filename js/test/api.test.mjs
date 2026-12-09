@@ -1,6 +1,6 @@
 // What the API promises, beyond the vectors.
 import assert from 'node:assert/strict';
-import { env, replay } from '../dist/gulal.js';
+import { env, replay, mix } from '../dist/gulal.js';
 
 const gulal = env({ seed: 'api', scheme: 'light', accent: '#0faaaa' });
 
@@ -36,5 +36,21 @@ for (let i = 0; i < hues.length; i++) for (let j = i + 1; j < hues.length; j++) 
   const d = Math.abs(hues[i] - hues[j]);
   assert.ok(Math.min(d, 360 - d) > 25, 'kept apart');
 }
+
+// depth tones: six steps from the page or a sky are six distinct tones, never black or white
+for (const [scheme, from, up] of [['light', undefined, false], ['dark', undefined, false], ['dark', undefined, true], ['light', '#9ec9e8', true], ['dark', '#0b1026', false]]) {
+  const c = env({ seed: 'api', scheme }).hue(140);
+  const tones = [0, 1, 2, 3, 4, 5, 6].map((n) => c.shade(n, { from, up }));
+  assert.equal(new Set(tones).size, tones.length, `${scheme} ${from} ${up}: ${tones}`);
+  for (const t of tones) assert.ok(t !== '#000000' && t !== '#ffffff', t);
+}
+assert.throws(() => gulal.hue(0).shade(-1));
+assert.throws(() => gulal.hue(0).shade(1, { from: 'nope' }));
+
+// mix: the ends are the colours, t clamps
+assert.equal(mix('#9ec9e8', '#2f4f2f', 0), '#9ec9e8');
+assert.equal(mix('#9ec9e8', '#2f4f2f', 1), '#2f4f2f');
+assert.equal(mix('#9ec9e8', '#2f4f2f', 7), '#2f4f2f');
+assert.throws(() => mix('#fff', 'nope', 0.5));
 
 console.log('api: all checks pass');

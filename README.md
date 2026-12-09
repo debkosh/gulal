@@ -126,7 +126,12 @@ c.mark     // its colour as a dot or a line there
 c.oklch    // { l, c, h }
 c.css      // 'oklch(0.600 0.090 54.5)'
 c.replay   // for random ones: the call that makes it again
+c.shade(2) // its hue two even steps darker than the page; { from, up } for another start or lighter
 ```
+
+`shade` is for layered scenes: a sky, ridges going nearer, a moon above. One scene works on
+a light and a dark page, and its tones ease toward the ends without reaching black or white.
+`mix(a, b, t)`, imported on its own, mixes two colours in OKLab for gradients and haze.
 
 To colour one id two ways, put the use in the text: `fromText('tab-group:' + id)`. Seed from
 what never changes, an id rather than a name, or a rename changes the colour.

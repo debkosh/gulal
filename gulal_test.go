@@ -40,6 +40,10 @@ type vectors struct {
 		Env   json.RawMessage `json:"env"`
 		Calls []vecCall       `json:"calls"`
 	} `json:"cases"`
+	Mix []struct {
+		Args [3]json.RawMessage `json:"args"`
+		Out  string             `json:"out"`
+	} `json:"mix"`
 }
 
 // avoidList reads a JSON list of hex strings and numbers into Go's Avoid strings.
@@ -106,6 +110,7 @@ type callOpts struct {
 	From        string            `json:"from"`
 	Around      string            `json:"around"`
 	Inks        []string          `json:"inks"`
+	Up          bool              `json:"up"`
 }
 
 func mustArg(raw json.RawMessage, v any) {
@@ -117,7 +122,7 @@ func mustArg(raw json.RawMessage, v any) {
 // call makes one recorded call on g and serialises its result as cases.mjs does.
 func call(g *Env, c vecCall) any {
 	var o callOpts
-	if len(c.Args) > 1 && c.Call != "contrast" {
+	if len(c.Args) > 1 && c.Call != "contrast" && c.Call != "shade" {
 		mustArg(c.Args[1], &o)
 	}
 	str := func(i int) string { var s string; mustArg(c.Args[i], &s); return s }
@@ -146,6 +151,12 @@ func call(g *Env, c vecCall) any {
 		return colourOut(g.Hue(h))
 	case "swatch":
 		return swatchOut(g.Swatch(str(0), SwatchOptions{Around: o.Around, Inks: o.Inks}))
+	case "shade":
+		var h, steps float64
+		mustArg(c.Args[0], &h)
+		mustArg(c.Args[1], &steps)
+		mustArg(c.Args[2], &o)
+		return g.Hue(h).Shade(steps, ShadeOptions{From: o.From, Up: o.Up})
 	case "contrast":
 		v, _ := strconv.ParseFloat(strconv.FormatFloat(g.Contrast(str(0), str(1)), 'f', 6, 64), 64)
 		return v
@@ -252,6 +263,18 @@ func TestVectors(t *testing.T) {
 					t.Errorf("differs: env %s, call %d %s(%s)\n  at out%s", c.Env, n, s.Call, args, d)
 				}
 			}
+		}
+	}
+	for _, m := range v.Mix {
+		n++
+		var a, b string
+		var x float64
+		mustArg(m.Args[0], &a)
+		mustArg(m.Args[1], &b)
+		mustArg(m.Args[2], &x)
+		if got := Mix(a, b, x); got != m.Out {
+			bad++
+			t.Errorf("differs: mix(%s, %s, %v): want %s, got %s", a, b, x, m.Out, got)
 		}
 	}
 	if bad > 0 {
@@ -382,8 +405,32 @@ func TestBadInput(t *testing.T) {
 	if !math.IsNaN(g.Contrast("#fff", "nope")) {
 		t.Error("contrast of a bad colour")
 	}
+	if g.Hue(0).Shade(-1, ShadeOptions{}) != "" || g.Hue(0).Shade(1, ShadeOptions{From: "nope"}) != "" || Mix("#fff", "nope", 0.5) != "" || Mix("#fff", "#000", math.NaN()) != "" {
+		t.Error("shade or mix took bad input")
+	}
 	if !strings.HasPrefix(fmt.Sprint(Options{Accent: "x"}.Validate()), "gulal:") {
 		t.Error("Validate")
+	}
+}
+
+// Depth tones: six steps from the page or a sky are six distinct tones, never black or white.
+func TestShadeDistinct(t *testing.T) {
+	for _, k := range []struct {
+		scheme, from string
+		up           bool
+	}{{"light", "", false}, {"dark", "", false}, {"dark", "", true}, {"light", "#9ec9e8", true}, {"dark", "#0b1026", false}} {
+		c := New(Options{Seed: "api", Scheme: k.scheme}).Hue(140)
+		seen := map[string]bool{}
+		for n := 0; n <= 6; n++ {
+			h := c.Shade(float64(n), ShadeOptions{From: k.from, Up: k.up})
+			if seen[h] || h == "#000000" || h == "#ffffff" {
+				t.Errorf("%v: step %d gives %s again or an end", k, n, h)
+			}
+			seen[h] = true
+		}
+	}
+	if Mix("#9ec9e8", "#2f4f2f", 0) != "#9ec9e8" || Mix("#9ec9e8", "#2f4f2f", 7) != "#2f4f2f" {
+		t.Error("mix ends")
 	}
 }
 

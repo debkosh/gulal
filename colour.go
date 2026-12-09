@@ -267,3 +267,74 @@ func toFixed(x float64, d int) string {
 	}
 	return s
 }
+
+// ShadeOptions are Shade's: the colour it steps away from, and which way.
+type ShadeOptions struct {
+	// From is the reference colour; "" means the environment's page (white with none).
+	From string
+	// Up steps lighter (a sun, a moon, stars) instead of darker (land below the sky).
+	Up bool
+}
+
+// Shade is the colour's hue and chroma, steps even lightness steps darker than From (or
+// lighter, with Up): a depth tone for layered scenes. It never reaches black or white; steps
+// shrink and chroma eases near the ends. It returns "" when From is not a colour or steps is
+// negative or not a number.
+func (c *Colour) Shade(steps float64, o ShadeOptions) string {
+	ref := c.page()
+	if o.From != "" {
+		v, err := parse(o.From)
+		if err != nil {
+			return ""
+		}
+		ref = v
+	}
+	if !(steps >= 0) || math.IsInf(steps, 0) {
+		return ""
+	}
+	refL, _, _ := lch(ref)
+	return hexOf(shade(refL, steps, o.Up, c.chroma, c.hue))
+}
+
+func shade(refL, steps float64, up bool, C, H float64) rgb8 {
+	// spec §5.12: a step is 0.06; it eases into the floor 0.1 from 0.3 and the ceiling 0.98 from 0.88
+	t := refL - float64(steps*0.06)
+	if up {
+		t = refL + float64(steps*0.06)
+	}
+	L := t
+	if t < 0.3 {
+		L = 0.1 + float64(0.2*math.Exp((t-0.3)/0.2))
+	} else if t > 0.88 {
+		L = 0.98 - float64(0.1*math.Exp((0.88-t)/0.1))
+	}
+	return rgb(L, math.Min(C, float64(0.35*math.Min(L, 1-L))), H)
+}
+
+// Mix is two colours mixed in OKLab: t 0 is a, 1 is b, clamped to that. It returns "" when a
+// or b is not a colour or t is not a number.
+func Mix(a, b string, t float64) string {
+	x, err1 := parse(a)
+	y, err2 := parse(b)
+	if err1 != nil || err2 != nil || math.IsNaN(t) || math.IsInf(t, 0) {
+		return ""
+	}
+	t = math.Min(1, math.Max(0, t))
+	pL, pC, pH := lch(x)
+	qL, qC, qH := lch(y)
+	pr, qr := float64(pH*math.Pi)/180, float64(qH*math.Pi)/180
+	pa, pb := float64(pC*math.Cos(pr)), float64(pC*math.Sin(pr))
+	qa, qb := float64(qC*math.Cos(qr)), float64(qC*math.Sin(qr))
+	L := pL + float64((qL-pL)*t)
+	A := pa + float64((qa-pa)*t)
+	B := pb + float64((qb-pb)*t)
+	C := math.Sqrt(float64(A*A) + float64(B*B))
+	H := 0.0
+	if C >= 1e-4 {
+		H = float64(math.Atan2(B, A)*180) / math.Pi
+		if H < 0 {
+			H += 360
+		}
+	}
+	return hexOf(rgb(L, C, H))
+}

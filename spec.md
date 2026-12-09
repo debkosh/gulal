@@ -68,6 +68,7 @@ Resolved values:
 | `swatch(background, { around, inks })` | a Swatch | no |
 | `contrast(ink, background)` | a number | no |
 | `replay(string)` | a Colour or a Palette | — |
+| `mix(a, b, t)` (no environment) | a hex | no |
 
 A **Palette** is an array of Colours with a `replay` string when it was drawn at random.
 
@@ -135,6 +136,7 @@ suggestions keeps the user's pick as its hue and draws it again for each theme.
 | `mark` | the same at the mark level, from 0.62 (light) or 0.66 (dark) |
 | `oklch`, `css` | the OKLCH of `hex`; `css` is `oklch(L C H)` to 3, 3 and 1 decimals |
 | `replay` | for random ones |
+| `shade(steps, { from, up })` | a depth tone (§5.12): its hue and chroma, `steps` even lightness steps darker than `from` (lighter with `up`); `from` defaults to the page, white with none |
 
 ## 4. Swatches
 
@@ -255,6 +257,34 @@ SplitMix32 over the hash of the seed: the `k`-th draw (k = 1, 2, …) is
 `unit(fmix(hash(seed) + k × 0x9e3779b9 mod 2^32))`, where `fmix` is murmur3's finaliser as in
 §5.1. An environment counts its draws; each random call takes the next ones.
 
+### 5.12 Depth tones (`shade`)
+
+For layered scenes (a sky, then ridges going nearer; a sun or stars above it), one definition
+for both schemes. `refL` is the lightness of `from` (default the page, white with none).
+`steps` is a number ≥ 0, fractions allowed; anything else is refused.
+
+```
+t = up ? refL + steps × 0.06 : refL − steps × 0.06
+L = t < 0.3  ? 0.1 + 0.2 × exp((t − 0.3) / 0.2)
+  : t > 0.88 ? 0.98 − 0.1 × exp((0.88 − t) / 0.1)
+  : t
+C' = min(C, 0.35 × min(L, 1 − L))
+```
+
+then `rgb(L, C', H)` as §5.2, with the colour's own `H` and `C` (not its fill's). The steps
+are even in the middle and ease into a floor of 0.1 and a ceiling of 0.98 that they never
+reach, so tones never crush to black or white: seven steps (0 to 6) from either scheme's page
+or a sky stay distinct in 8 bits. The dark end eases over 0.2 because 8-bit sRGB has few
+levels there. Inside an easing band, 0 steps is not exactly `refL`. The constants are
+written as they are computed: compare `t` with 0.3 and 0.88, not with sums.
+
+### 5.13 Mix (`mix`)
+
+`mix(a, b, t)`: `t` is clamped to [0, 1] (0 is `a`, 1 is `b`). Both colours to `L, a, b`
+(`a, b` from their `C, H` as in §5.3), each mixed as `p + (q − p) × t`, back to `C =
+sqrt(a² + b²)` and `H = atan2(b, a)` in degrees in [0, 360) (0 when `C < 1e-4`), then
+`rgb(L, C, H)` as §5.2. Not a colour, or `t` not a number, is refused.
+
 ## 6. Contrast
 
 | Use | APCA (default) | WCAG 2 |
@@ -289,7 +319,8 @@ and makes the call again. A string that does not start with `gulal1` is refused.
 
 The same methods, in Go's style: `New(Options) *Env` and `Env.RandomN`, `FromText`, `Fluent`,
 `Distinct`, `Next`, `Adapt`, `Hue`, `Swatch`, `Contrast`; `Replay(s) (Palette, error)`, where a
-single colour replays as a palette of one. Go has no union types, so an avoid entry is a
+single colour replays as a palette of one; `Colour.Shade(steps, ShadeOptions{From, Up})` and
+`Mix(a, b, t)`, which give "" for bad input. Go has no union types, so an avoid entry is a
 colour when it starts with `#`, else a hue; zero values mean the defaults. Bad input gives
 nil (`New` when `Options.Validate()` fails, `Adapt`, `Next`, `Hue`, `Swatch`), NaN from `Contrast`,
 or an empty palette, never a panic.
