@@ -4,6 +4,10 @@ This is the contract. The Go package and the TypeScript package implement it, an
 `vectors/vectors.json` pins it: for the same inputs both give the same hex strings, bit for
 bit. Where this page and the vectors disagree, the vectors win and this page is fixed.
 
+Each case is one environment and its calls run in order on it: every call that draws,
+`sceneShade` and a no-picks `scene` included, moves the one stream on, so a port replays
+the calls in order on one environment rather than each on a fresh one.
+
 Contents: 1 the model · 2 the environment · 3 making colours · 4 swatches · 5 algorithms ·
 6 contrast · 7 the seed and replay · 8 the Go package · 9 versions.
 
