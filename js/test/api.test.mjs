@@ -68,4 +68,8 @@ assert.equal(s2[0].hex, '#3f6b4a');
 assert.notEqual(s1[2].hex, s2[2].hex);
 assert.deepEqual(replay(s2.replay).map(String), s2.map(String));
 
+// radiant: a replay gives it again; shade keeps more strength than calm
+const rad = env({ seed: 'radiant', scheme: 'dark' }).scene(5, { radiant: true });
+assert.deepEqual(replay(rad.replay).map(String), rad.map(String));
+
 console.log('api: all checks pass');

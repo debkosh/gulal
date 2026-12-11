@@ -113,6 +113,7 @@ type callOpts struct {
 	Up          bool              `json:"up"`
 	Picks       []json.RawMessage `json:"picks"`
 	Shuffle     bool              `json:"shuffle"`
+	Radiant     bool              `json:"radiant"`
 }
 
 func mustArg(raw json.RawMessage, v any) {
@@ -124,7 +125,7 @@ func mustArg(raw json.RawMessage, v any) {
 // call makes one recorded call on g and serialises its result as cases.mjs does.
 func call(g *Env, c vecCall) any {
 	var o callOpts
-	if len(c.Args) > 1 && c.Call != "contrast" && c.Call != "shade" {
+	if len(c.Args) > 1 && c.Call != "contrast" && c.Call != "shade" && c.Call != "sceneShade" {
 		mustArg(c.Args[1], &o)
 	}
 	str := func(i int) string { var s string; mustArg(c.Args[i], &s); return s }
@@ -160,7 +161,17 @@ func call(g *Env, c vecCall) any {
 		mustArg(c.Args[2], &o)
 		return g.Hue(h).Shade(steps, ShadeOptions{From: o.From, Up: o.Up})
 	case "scene":
-		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle}))
+		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle, Radiant: o.Radiant}))
+	case "sceneShade":
+		var so callOpts
+		var i int
+		var steps float64
+		mustArg(c.Args[1], &o)
+		mustArg(c.Args[2], &i)
+		mustArg(c.Args[3], &steps)
+		mustArg(c.Args[4], &so)
+		p := g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle, Radiant: o.Radiant})
+		return p.Colours[i].Shade(steps, ShadeOptions{From: so.From, Up: so.Up})
 	case "contrast":
 		v, _ := strconv.ParseFloat(strconv.FormatFloat(g.Contrast(str(0), str(1)), 'f', 6, 64), 64)
 		return v
@@ -385,6 +396,33 @@ func TestSceneShuffle(t *testing.T) {
 			t.Errorf("replay %d: %s, want %s", i, r.Colours[i].Hex(), q.Colours[i].Hex())
 		}
 	}
+}
+
+// Radiant: chroma 0.24 companions, shade keeps more strength than calm, and a replay.
+func TestRadiant(t *testing.T) {
+	g := New(Options{Seed: "radiant", Scheme: "dark"})
+	vivid := g.Scene(5, SceneOptions{Picks: []string{"#3f6b4a"}, Radiant: true})
+	if vivid.Colours[1].chroma != 0.24 {
+		t.Errorf("companion chroma %v", vivid.Colours[1].chroma)
+	}
+	// a companion's shade passes the calm cap of 0.35 × min(L, 1 − L)
+	L, C, _ := lch(mustParse(vivid.Colours[1].Shade(2, ShadeOptions{})))
+	if C <= 0.35*math.Min(L, 1-L)+0.005 {
+		t.Errorf("radiant shade chroma %v at L %v held to the calm cap", C, L)
+	}
+	p := g.Scene(5, SceneOptions{Radiant: true})
+	r, err := Replay(p.Replay)
+	if err != nil || r.Colours[3].Hex() != p.Colours[3].Hex() {
+		t.Fatalf("replay %v %v", err, p.Replay)
+	}
+}
+
+func mustParse(h string) rgb8 {
+	v, err := parse(h)
+	if err != nil {
+		panic(err)
+	}
+	return v
 }
 
 func TestPickedSeed(t *testing.T) {

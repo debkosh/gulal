@@ -55,11 +55,20 @@ function steps() {
     s.push(['scene', [n, { picks }]]);
   for (const [n, picks] of [[5, ['#3f6b4a', '#a7c48a']], [5, ['#3f6b4a', '#a7c48a']], [5, ['#3f6b4a', '#a7c48a']], [5, ['#f5a623']], [5, ['#f5a623']], [5, ['#d93025', '#3470d0']], [5, ['#d93025', '#3470d0']], [4, [200]], [5, []]])
     s.push(['scene', [n, { picks, shuffle: true }]]);
+  // radiant
+  for (const [n, o] of [[5, {}], [4, {}], [5, { picks: ['#3f6b4a'] }], [5, { picks: ['#3f6b4a', '#a7c48a'] }], [5, { picks: [200] }], [5, { picks: ['#f5a623'], shuffle: true }], [5, { picks: ['#f5a623'], shuffle: true }], [5, { picks: ['#d93025', '#3470d0'], shuffle: true }], [5, { shuffle: true }]])
+    s.push(['scene', [n, { ...o, radiant: true }]]);
+  // sceneShade: [n, scene options, index, steps, shade options] is scene(n, o)[index].shade(steps, so)
+  for (const o of [{ picks: ['#3f6b4a'], radiant: true }, { picks: ['#3f6b4a'] }, { radiant: true }])
+    for (const i of [0, 1, 3])
+      for (const [n, so] of [[0, {}], [1, {}], [2.5, {}], [5, {}], [1, { from: '#0b1026' }], [3, { from: '#0b1026', up: true }], [2, { from: '#9ec9e8' }]])
+        s.push(['sceneShade', [5, o, i, n, so]]);
   return s;
 }
 
 export function call(g, name, args) {
   if (name === 'shade') return g.hue(args[0]).shade(args[1], args[2]);
+  if (name === 'sceneShade') return g.scene(args[0], args[1])[args[2]].shade(args[3], args[4]);
   const r = g[name](...args);
   if (name === 'contrast') return Number(r.toFixed(6));
   if (name === 'swatch') return swatchOut(r);

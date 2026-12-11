@@ -128,7 +128,7 @@ suggestions keeps the user's pick as its hue and draws it again for each theme.
 
 ### 3.9 scene(n)
 
-`scene(n, { picks, shuffle })`: a palette for a scene from up to two picks, the rest made in
+`scene(n, { picks, shuffle, radiant })`: a palette for a scene from up to two picks, the rest made in
 harmony with them. With no picks it is `fluent(n)`: the same draws, colours and replay
 string. With picks and no `shuffle`, nothing is drawn and there is no replay string.
 
@@ -153,6 +153,19 @@ string. With picks and no `shuffle`, nothing is drawn and there is no replay str
   (non-pick) hues is `a + d × (j + 1) / (n − 1) + (u1 − 0.5) × (d / (n − 1))`, added in
   that order, so they turn within their gaps and stay between the picks; `u2` is unused.
   The palette carries a replay string, method `scene`, with `n`, `picks` and `shuffle=1`.
+- **radiant**: the vivid mood; the rules above are the calm one. Every colour of a radiant
+  palette, picks included, is radiant: its `shade` caps chroma at `0.6 × min(L, 1 − L)`
+  instead of 0.35 (§5.12). The companions take `C = 0.24` and fills made as `hue()`'s;
+  colour picks stay exact and hue picks are `hue(h)`, as in calm.
+  - No picks: always seeded, `shuffle` or not. `start = draw × 360`, `step = 360 / n`; hue
+    `i` is `start + i × step`, wrapped, taken in the order evens then odds (0, 2, 4, 1, 3
+    for `n = 5`), so neighbours contrast. Replay string with `n` and `radiant=1`.
+  - Picks: each companion in turn is the farthest hue on the whole wheel (§5.7) from the
+    picks' hues and the companions taken so far.
+  - Picks with `shuffle`: two draws, `u1` then `u2`. A phantom hue `wrap(a + u1 × 360)`
+    (`a` the first pick's hue) also counts in the farthest search but is not returned;
+    `u2` is unused. Replay string with `n`, `picks`, `shuffle=1` and `radiant=1`.
+  - Picks without `shuffle`: no draws, no replay string.
 - Refused: `n` below 1 or not a whole number, more than two picks, a bad colour or hue.
 
 ### 3.10 A Colour
@@ -298,7 +311,7 @@ t = up ? refL + steps × 0.06 : refL − steps × 0.06
 L = t < 0.3  ? 0.1 + 0.2 × exp((t − 0.3) / 0.2)
   : t > 0.88 ? 0.98 − 0.1 × exp((0.88 − t) / 0.1)
   : t
-C' = min(C, 0.35 × min(L, 1 − L))
+C' = min(C, k × min(L, 1 − L))      k = 0.6 for a radiant colour (§3.9), else 0.35
 ```
 
 then `rgb(L, C', H)` as §5.2, with the colour's own `H` and `C` (not its fill's). The steps
@@ -339,7 +352,7 @@ gulal1;<method>;<call options>;<environment>;seed=<seed>;at=<draws before the ca
 ```
 
 Call options: `n`, `avoid`, `spread`, `independent=1`, `arc`, `from`, `picks` (written as
-an avoid list), `shuffle=1`. Environment:
+an avoid list), `shuffle=1`, `radiant=1`. Environment:
 `scheme`, `bg`, `accent`, `contrast`, `text`, `hues` (`a..b,a..b`), `eavoid`, `espread`, `inks`.
 Avoid lists are comma-separated, colours as `#rrggbb` and hues as plain numbers; an entry
 that starts with `#` is a colour. Absent values are left out. In values, only `%`, `;` and `=` are escaped, as `%`
@@ -351,7 +364,7 @@ and makes the call again. A string that does not start with `gulal1` is refused.
 The same methods, in Go's style: `New(Options) *Env` and `Env.RandomN`, `FromText`, `Fluent`,
 `Distinct`, `Next`, `Adapt`, `Hue`, `Swatch`, `Contrast`; `Replay(s) (Palette, error)`, where a
 single colour replays as a palette of one; `Colour.Shade(steps, ShadeOptions{From, Up})` and
-`Mix(a, b, t)`, which give "" for bad input; `Scene(n, SceneOptions{Picks, Shuffle})`, empty
+`Mix(a, b, t)`, which give "" for bad input; `Scene(n, SceneOptions{Picks, Shuffle, Radiant})`, empty
 for bad input. Go has no union types, so an avoid entry is a
 colour when it starts with `#`, else a hue; zero values mean the defaults. Bad input gives
 nil (`New` when `Options.Validate()` fails, `Adapt`, `Next`, `Hue`, `Swatch`), NaN from `Contrast`,

@@ -75,6 +75,9 @@ type SceneOptions struct {
 	Picks []string
 	// Shuffle draws the others' spacing from the seed, so each call gives new companions.
 	Shuffle bool
+	// Radiant makes vivid companions round the whole wheel at chroma 0.24; Shade keeps their
+	// strength.
+	Radiant bool
 }
 
 // SwatchOptions are the options of Env.Swatch.
@@ -471,7 +474,7 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 	if n < 1 || len(o.Picks) > 2 {
 		return Palette{}
 	}
-	if len(o.Picks) == 0 {
+	if len(o.Picks) == 0 && !o.Radiant {
 		return e.Fluent(n, FluentOptions{})
 	}
 	var made []*Colour
@@ -492,6 +495,9 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 			return Palette{}
 		}
 		made = append(made, e.Hue(h))
+	}
+	if o.Radiant {
+		return e.radiant(n, o.Picks, made, o.Shuffle)
 	}
 	sum := 0.0
 	for _, c := range made {
@@ -540,6 +546,54 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 			H = a - float64(m*s)
 		}
 		out = append(out, e.fixed(wrap(H), C))
+	}
+	return Palette{Colours: out, Replay: replay}
+}
+
+// radiant is Scene's radiant palette (spec §3.9): companions round the whole wheel at chroma
+// 0.24.
+func (e *Env) radiant(n int, picks []string, made []*Colour, shuffle bool) Palette {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	at := e.at
+	var out []*Colour
+	replay := ""
+	if len(made) == 0 {
+		start, step := e.draw()*360, 360/float64(n)
+		var order []int
+		for i := 0; i < n; i += 2 {
+			order = append(order, i)
+		}
+		for i := 1; i < n; i += 2 {
+			order = append(order, i)
+		}
+		for _, i := range order {
+			out = append(out, e.fixed(wrap(start+float64(float64(i)*step)), 0.24))
+		}
+		replay = e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"radiant", "1"}}, at)
+	} else {
+		var taken, phantom []float64
+		for _, c := range made {
+			taken = append(taken, c.hue)
+		}
+		if shuffle {
+			phantom = append(phantom, wrap(taken[0]+float64(e.draw()*360)))
+			e.draw()
+			replay = e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"picks", avoidReplay(picks)}, {"shuffle", "1"}, {"radiant", "1"}}, at)
+		}
+		out = made
+		if len(out) > n {
+			out = out[:n]
+		}
+		wheel := bandsOf(nil)
+		for len(out) < n {
+			H := farthest(wheel, append(append([]float64{}, taken...), phantom...))
+			taken = append(taken, H)
+			out = append(out, e.fixed(H, 0.24))
+		}
+	}
+	for _, c := range out {
+		c.vivid = true
 	}
 	return Palette{Colours: out, Replay: replay}
 }
@@ -820,7 +874,7 @@ func Replay(s string) (Palette, error) {
 		}
 		return e.Fluent(n, FluentOptions{Arc: arc, From: kvs["from"]}), nil
 	case "scene":
-		return e.Scene(n, SceneOptions{Picks: list("picks"), Shuffle: kvs["shuffle"] == "1"}), nil
+		return e.Scene(n, SceneOptions{Picks: list("picks"), Shuffle: kvs["shuffle"] == "1", Radiant: kvs["radiant"] == "1"}), nil
 	case "distinct":
 		return e.Distinct(n, DistinctOptions{From: kvs["from"], Avoid: xavoid, Spread: spread}), nil
 	}
