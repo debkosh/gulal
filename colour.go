@@ -17,9 +17,9 @@ type Colour struct {
 	chroma  float64
 	free    float64 // the drawn lightness, when hasFree
 	hasFree bool
-	shift   float64 // lightness offset for fluent palettes that alternate
-	exact   string  // the fill, when it is a colour that was picked
-	vivid   bool    // a radiant scene's colour: Shade keeps more of its chroma
+	shift   float64    // lightness offset for fluent palettes that alternate
+	exact   string     // the fill, when it is a colour that was picked
+	shadeK  [2]float64 // Shade's chroma cap min(k[0]·L, k[1]·(1 − L)): 0.35 calm, 0.6 radiant, 0.2 dark soft
 
 	hexOnce, solidOnce, softOnce, inkOnce, markOnce sync.Once
 	hex, ink, mark                                  string
@@ -301,14 +301,10 @@ func (c *Colour) Shade(steps float64, o ShadeOptions) string {
 		return ""
 	}
 	refL, _, _ := lch(ref)
-	k := 0.35
-	if c.vivid {
-		k = 0.6
-	}
-	return hexOf(shade(refL, steps, o.Up, c.chroma, c.hue, k))
+	return hexOf(shade(refL, steps, o.Up, c.chroma, c.hue, c.shadeK))
 }
 
-func shade(refL, steps float64, up bool, C, H, k float64) rgb8 {
+func shade(refL, steps float64, up bool, C, H float64, k [2]float64) rgb8 {
 	// spec §5.12: a step is 0.06; it eases into the floor 0.1 from 0.3 and the ceiling 0.98 from 0.88
 	t := refL - float64(steps*0.06)
 	if up {
@@ -320,7 +316,7 @@ func shade(refL, steps float64, up bool, C, H, k float64) rgb8 {
 	} else if t > 0.88 {
 		L = 0.98 - float64(0.1*math.Exp((0.88-t)/0.1))
 	}
-	return rgb(L, math.Min(C, float64(k*math.Min(L, 1-L))), H)
+	return rgb(L, math.Min(C, math.Min(float64(k[0]*L), float64(k[1]*(1-L)))), H)
 }
 
 // Mix is two colours mixed in OKLab: t 0 is a, 1 is b, clamped to that. It returns "" when a

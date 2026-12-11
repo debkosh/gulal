@@ -114,6 +114,7 @@ type callOpts struct {
 	Picks       []json.RawMessage `json:"picks"`
 	Shuffle     bool              `json:"shuffle"`
 	Radiant     bool              `json:"radiant"`
+	Soft        bool              `json:"soft"`
 }
 
 func mustArg(raw json.RawMessage, v any) {
@@ -161,7 +162,7 @@ func call(g *Env, c vecCall) any {
 		mustArg(c.Args[2], &o)
 		return g.Hue(h).Shade(steps, ShadeOptions{From: o.From, Up: o.Up})
 	case "scene":
-		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle, Radiant: o.Radiant}))
+		return paletteOut(g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle, Radiant: o.Radiant, Soft: o.Soft}))
 	case "sceneShade":
 		var so callOpts
 		var i int
@@ -170,7 +171,7 @@ func call(g *Env, c vecCall) any {
 		mustArg(c.Args[2], &i)
 		mustArg(c.Args[3], &steps)
 		mustArg(c.Args[4], &so)
-		p := g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle, Radiant: o.Radiant})
+		p := g.Scene(num(0), SceneOptions{Picks: avoidList(o.Picks), Shuffle: o.Shuffle, Radiant: o.Radiant, Soft: o.Soft})
 		return p.Colours[i].Shade(steps, ShadeOptions{From: so.From, Up: so.Up})
 	case "contrast":
 		v, _ := strconv.ParseFloat(strconv.FormatFloat(g.Contrast(str(0), str(1)), 'f', 6, 64), 64)
@@ -423,6 +424,31 @@ func mustParse(h string) rgb8 {
 		panic(err)
 	}
 	return v
+}
+
+// Soft: out of the olive band, airy fills, slate rather than brown at the dark end, a replay.
+func TestSoft(t *testing.T) {
+	g := New(Options{Seed: "soft", Scheme: "dark"})
+	for k := 0; k < 20; k++ {
+		for _, c := range g.Scene(5, SceneOptions{Soft: true}).Colours {
+			if c.hue > 75 && c.hue < 125 {
+				t.Fatalf("soft hue %v in the olive band", c.hue)
+			}
+		}
+	}
+	red := g.Scene(1, SceneOptions{Picks: []string{"#c0392b"}, Soft: true}).Colours[0]
+	L, C, _ := lch(mustParse(red.Shade(1, ShadeOptions{})))
+	if C > 0.2*L+0.01 {
+		t.Errorf("soft night shade chroma %v at L %v", C, L)
+	}
+	p := g.Scene(5, SceneOptions{Soft: true})
+	r, err := Replay(p.Replay)
+	if err != nil || r.Colours[4].Hex() != p.Colours[4].Hex() {
+		t.Fatalf("replay %v %v", err, p.Replay)
+	}
+	if len(g.Scene(5, SceneOptions{Soft: true, Radiant: true}).Colours) != 0 {
+		t.Error("soft and radiant together")
+	}
 }
 
 func TestPickedSeed(t *testing.T) {

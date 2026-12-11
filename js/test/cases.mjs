@@ -63,6 +63,13 @@ function steps() {
     for (const i of [0, 1, 3])
       for (const [n, so] of [[0, {}], [1, {}], [2.5, {}], [5, {}], [1, { from: '#0b1026' }], [3, { from: '#0b1026', up: true }], [2, { from: '#9ec9e8' }]])
         s.push(['sceneShade', [5, o, i, n, so]]);
+  // soft
+  for (const [n, o] of [[5, {}], [3, {}], [5, { picks: ['#3f6b4a'] }], [5, { picks: [60] }], [5, { picks: ['#3f6b4a', '#a7c48a'] }], [5, { picks: ['#d93025', '#3470d0'] }], [5, { picks: ['#f5a623'], shuffle: true }], [5, { picks: ['#3f6b4a', '#a7c48a'], shuffle: true }], [1, { picks: ['#c0392b'] }]])
+    s.push(['scene', [n, { ...o, soft: true }]]);
+  for (const o of [{ picks: ['#c0392b'], soft: true }, { picks: [100], soft: true }, { soft: true }])
+    for (const i of [0, 1, 3])
+      for (const [n, so] of [[0, {}], [2, {}], [5, {}], [1, { from: '#0b1026' }], [3, { from: '#0b1026', up: true }], [2, { from: '#9ec9e8' }]])
+        s.push(['sceneShade', [5, o, i, n, so]]);
   return s;
 }
 

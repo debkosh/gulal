@@ -55,6 +55,8 @@ export interface SceneOptions {
   shuffle?: boolean;
   /** Vivid: companions round the whole wheel at chroma 0.24, and shade keeps their strength. */
   radiant?: boolean;
+  /** Soft and airy: chroma 0.07, hues kept out of the muddy olive band, shades that grey rather than brown. */
+  soft?: boolean;
 }
 
 export interface SwatchOptions {
@@ -288,6 +290,9 @@ function allowed(bands: Interval[], avoid: number[], spread: number): Interval[]
   const total = set.reduce((n, [x, y]) => n + y - x, 0);
   return total > 0 ? set : bands;
 }
+
+/** The wheel less the band where soft colours go olive and mustard. */
+const SOFT_HUES: Interval[] = [[0, 75], [125, 360]];
 
 function along(set: Interval[], u: number): number {
   const total = set.reduce((n, [x, y]) => n + y - x, 0);
@@ -543,6 +548,8 @@ export class Gulal {
     const picks = options.picks ?? [];
     if (!Number.isInteger(n) || n < 1) throw new Error(`gulal: not a number of colours: ${n}`);
     if (picks.length > 2) throw new Error(`gulal: at most two picks: ${picks.length}`);
+    if (options.radiant && options.soft) throw new Error('gulal: a scene is radiant or soft, not both');
+    if (!picks.length && options.soft) return this.softNoPicks(n);
     if (!picks.length && !options.radiant) return this.fluent(n);
     const made = picks.map((p) => {
       if (typeof p === 'number') return this.hue(p);
@@ -564,14 +571,31 @@ export class Gulal {
       const u1 = this.draw(), u2 = this.draw();
       if (between) shift = (u1 - 0.5) * (d / (n - 1));
       else s = (20 + u1 * 25) * (d < 0 ? -1 : 1) * (u2 >= 0.5 ? -1 : 1);
-      replay = this.replayOf('scene', { n, picks: avoidList(picks), shuffle: true }, at);
+      replay = this.replayOf('scene', { n, picks: avoidList(picks), shuffle: true, soft: options.soft }, at);
     }
     for (let j = 0; out.length < n; j++) {
       const m = Math.floor(j / 2) + 1;
-      const H = between ? a + (d * (j + 1)) / (n - 1) + shift : j % 2 === 0 ? b + m * s : a - m * s;
-      out.push(this.colour(wrap(H), C, this.r.page ? undefined : 0.6));
+      let H = wrap(between ? a + (d * (j + 1)) / (n - 1) + shift : j % 2 === 0 ? b + m * s : a - m * s);
+      if (options.soft && H > 75 && H < 125) H = H < 100 ? 75 : 125;
+      out.push(this.colour(H, options.soft ? 0.07 : C, options.soft ? 0.78 : this.r.page ? undefined : 0.6));
     }
+    if (options.soft) for (const c of out) c.shadeK = [0.2, 0.35];
     return Object.assign(out, { replay });
+  }
+
+  /** scene's soft palette with no picks (§3.9): fluent's even steps over the wheel less the muddy band. */
+  private softNoPicks(n: number): Palette {
+    const at = this.at;
+    const start = this.draw() * 360;
+    const arc = Math.min(360, 22 * n);
+    const step = arc >= 360 ? 360 / n : n > 1 ? arc / (n - 1) : 0;
+    const out: Colour[] = [];
+    for (let i = 0; i < n; i++) {
+      const c = this.colour(along(SOFT_HUES, wrap(start + i * step) / 360), 0.07, 0.78);
+      c.shadeK = [0.2, 0.35];
+      out.push(c);
+    }
+    return Object.assign(out, { replay: this.replayOf('scene', { n, soft: true }, at) });
   }
 
   /** scene's radiant palette (§3.9): companions round the whole wheel at chroma 0.24. */
@@ -601,7 +625,7 @@ export class Gulal {
         out.push(this.colour(H, 0.24, L));
       }
     }
-    for (const c of out) c.vivid = true;
+    for (const c of out) c.shadeK = [0.6, 0.6];
     return Object.assign(out, { replay });
   }
 
@@ -686,7 +710,7 @@ export class Gulal {
         : e.random(n, { avoid: list(kv.avoid) as (Hex | number)[] | undefined, spread: kv.spread ? Number(kv.spread) : undefined, independent: kv.independent === '1' });
     }
     if (method === 'fluent') return e.fluent(n ?? 1, { arc: kv.arc ? Number(kv.arc) : undefined, from: kv.from });
-    if (method === 'scene') return e.scene(n ?? 1, { picks: list(kv.picks), shuffle: kv.shuffle === '1', radiant: kv.radiant === '1' });
+    if (method === 'scene') return e.scene(n ?? 1, { picks: list(kv.picks), shuffle: kv.shuffle === '1', radiant: kv.radiant === '1', soft: kv.soft === '1' });
     if (method === 'distinct') return e.distinct(n ?? 1, { from: kv.from, avoid: list(kv.avoid) as (Hex | number)[] | undefined, spread: kv.spread ? Number(kv.spread) : undefined });
     throw new Error(`gulal: nothing to replay for ${method}`);
   }
@@ -756,8 +780,8 @@ export class Colour {
   shift = 0;
   /** @internal the fill, when it is a colour that was picked. */
   exact?: Hex;
-  /** @internal a radiant scene's colour: shade keeps more of its chroma. */
-  vivid = false;
+  /** @internal shade's chroma cap, min(kDark × L, kLight × (1 − L)): 0.6 both radiant, 0.2 dark soft. */
+  shadeK: [number, number] = [0.35, 0.35];
   private cache: { hex?: Hex; solid?: Swatch; soft?: Swatch; ink?: Hex; mark?: Hex } = {};
 
   /** @internal */
@@ -862,7 +886,7 @@ export class Colour {
    */
   shade(steps: number, options: ShadeOptions = {}): Hex {
     const ref = options.from !== undefined ? parse(options.from) : this.r.page ?? WHITE;
-    return hexOf(shade(lch(ref)[0], steps, !!options.up, this.chroma, this.hue, this.vivid ? 0.6 : 0.35));
+    return hexOf(shade(lch(ref)[0], steps, !!options.up, this.chroma, this.hue, this.shadeK));
   }
 
   toString(): Hex {
@@ -875,13 +899,13 @@ export class Colour {
 }
 
 // Depth tones (§5.12): a step is 0.06; it eases into the floor 0.1 from 0.3 and the ceiling 0.98 from 0.88.
-function shade(refL: number, steps: number, up: boolean, C: number, H: number, k: number): RGB8 {
+function shade(refL: number, steps: number, up: boolean, C: number, H: number, [kd, kl]: [number, number]): RGB8 {
   if (!(steps >= 0) || !Number.isFinite(steps)) throw new Error(`gulal: not a number of steps: ${steps}`);
   const t = up ? refL + steps * 0.06 : refL - steps * 0.06;
   let L = t;
   if (t < 0.3) L = 0.1 + 0.2 * Math.exp((t - 0.3) / 0.2);
   else if (t > 0.88) L = 0.98 - 0.1 * Math.exp((0.88 - t) / 0.1);
-  return rgb(L, Math.min(C, k * Math.min(L, 1 - L)), H);
+  return rgb(L, Math.min(C, kd * L, kl * (1 - L)), H);
 }
 
 /** Two colours mixed in OKLab: `t` 0 is `a`, 1 is `b`. */

@@ -72,4 +72,9 @@ assert.deepEqual(replay(s2.replay).map(String), s2.map(String));
 const rad = env({ seed: 'radiant', scheme: 'dark' }).scene(5, { radiant: true });
 assert.deepEqual(replay(rad.replay).map(String), rad.map(String));
 
+// soft: a replay gives it again; not with radiant
+const so = env({ seed: 'soft', scheme: 'dark' }).scene(5, { soft: true });
+assert.deepEqual(replay(so.replay).map(String), so.map(String));
+assert.throws(() => gulal.scene(5, { soft: true, radiant: true }));
+
 console.log('api: all checks pass');

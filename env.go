@@ -78,6 +78,9 @@ type SceneOptions struct {
 	// Radiant makes vivid companions round the whole wheel at chroma 0.24; Shade keeps their
 	// strength.
 	Radiant bool
+	// Soft makes airy companions at chroma 0.07 out of the olive band 75–125°, whose shades
+	// grey rather than brown at the dark end. Not with Radiant.
+	Soft bool
 }
 
 // SwatchOptions are the options of Env.Swatch.
@@ -353,7 +356,7 @@ func (e *Env) freeL(u func() float64) (float64, bool) {
 }
 
 func (e *Env) colour(H, C, L float64, free bool) *Colour {
-	return &Colour{r: e.r, hue: H, chroma: C, free: L, hasFree: free}
+	return &Colour{r: e.r, hue: H, chroma: C, free: L, hasFree: free, shadeK: [2]float64{0.35, 0.35}}
 }
 
 // fixed is a colour at the fixed lightness the palettes share (drawn only when there is no page).
@@ -471,8 +474,11 @@ func (e *Env) start(from, fallback string) (float64, bool) {
 // exactly), then the others in harmony with them. With no picks it is Fluent(n). It returns
 // an empty Palette for more than two picks, a bad pick or n below 1.
 func (e *Env) Scene(n int, o SceneOptions) Palette {
-	if n < 1 || len(o.Picks) > 2 {
+	if n < 1 || len(o.Picks) > 2 || (o.Radiant && o.Soft) {
 		return Palette{}
+	}
+	if len(o.Picks) == 0 && o.Soft {
+		return e.softNoPicks(n)
 	}
 	if len(o.Picks) == 0 && !o.Radiant {
 		return e.Fluent(n, FluentOptions{})
@@ -531,7 +537,11 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 			}
 			s = float64((20 + float64(u1*25)) * dir)
 		}
-		replay = e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"picks", avoidReplay(o.Picks)}, {"shuffle", "1"}}, at)
+		args := []kv{{"n", strconv.Itoa(n)}, {"picks", avoidReplay(o.Picks)}, {"shuffle", "1"}}
+		if o.Soft {
+			args = append(args, kv{"soft", "1"})
+		}
+		replay = e.replayOf("scene", args, at)
 		e.mu.Unlock()
 	}
 	for j := 0; len(out) < n; j++ {
@@ -545,9 +555,55 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 		default:
 			H = a - float64(m*s)
 		}
-		out = append(out, e.fixed(wrap(H), C))
+		H = wrap(H)
+		if !o.Soft {
+			out = append(out, e.fixed(H, C))
+			continue
+		}
+		if H > 75 && H < 125 {
+			if H < 100 {
+				H = 75
+			} else {
+				H = 125
+			}
+		}
+		out = append(out, e.colour(H, 0.07, 0.78, true))
+	}
+	if o.Soft {
+		for _, c := range out {
+			c.shadeK = softK
+		}
 	}
 	return Palette{Colours: out, Replay: replay}
+}
+
+// softHues is the wheel less the band where soft colours go olive and mustard.
+var softHues = []interval{{0, 75}, {125, 360}}
+
+// softK is a soft colour's shade cap: grey at the dark end, as calm at the light end.
+var softK = [2]float64{0.2, 0.35}
+
+// softNoPicks is Scene's soft palette with no picks (spec §3.9): fluent's even steps over the
+// wheel less the olive band.
+func (e *Env) softNoPicks(n int) Palette {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	at := e.at
+	start := e.draw() * 360
+	arc := math.Min(360, float64(22*n))
+	step := 0.0
+	if arc >= 360 {
+		step = 360 / float64(n)
+	} else if n > 1 {
+		step = arc / float64(n-1)
+	}
+	var out []*Colour
+	for i := 0; i < n; i++ {
+		c := e.colour(along(softHues, wrap(start+float64(float64(i)*step))/360), 0.07, 0.78, true)
+		c.shadeK = softK
+		out = append(out, c)
+	}
+	return Palette{Colours: out, Replay: e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"soft", "1"}}, at)}
 }
 
 // radiant is Scene's radiant palette (spec §3.9): companions round the whole wheel at chroma
@@ -593,7 +649,7 @@ func (e *Env) radiant(n int, picks []string, made []*Colour, shuffle bool) Palet
 		}
 	}
 	for _, c := range out {
-		c.vivid = true
+		c.shadeK = [2]float64{0.6, 0.6}
 	}
 	return Palette{Colours: out, Replay: replay}
 }
@@ -874,7 +930,7 @@ func Replay(s string) (Palette, error) {
 		}
 		return e.Fluent(n, FluentOptions{Arc: arc, From: kvs["from"]}), nil
 	case "scene":
-		return e.Scene(n, SceneOptions{Picks: list("picks"), Shuffle: kvs["shuffle"] == "1", Radiant: kvs["radiant"] == "1"}), nil
+		return e.Scene(n, SceneOptions{Picks: list("picks"), Shuffle: kvs["shuffle"] == "1", Radiant: kvs["radiant"] == "1", Soft: kvs["soft"] == "1"}), nil
 	case "distinct":
 		return e.Distinct(n, DistinctOptions{From: kvs["from"], Avoid: xavoid, Spread: spread}), nil
 	}
