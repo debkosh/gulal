@@ -111,7 +111,7 @@ of all hashed colours come out green or purple.
 | `random(n, { avoid, spread, independent })` | `n` kept apart: a random start, then each the farthest from those taken |
 | `fromText(text)` | the same colour for the same text, in every environment with the same inputs, whatever its seed |
 | `fluent(n, { arc, from })` | one strength and lightness, hues in even steps through an arc, for lists and legends |
-| `distinct(n, { from, avoid })` | the `n` most different, the same every time |
+| `distinct(n, { from, avoid, spread })` | the `n` most different, the same every time |
 | `next(existing)` | the one colour farthest from those in use |
 | `adapt(hex)` | a colour you have, its hue kept, made at home here |
 | `hue(h)` | the colour at a hue, as `distinct` and `next` make it: keep a pick as its hue, draw it again for another theme |
