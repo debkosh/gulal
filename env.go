@@ -198,11 +198,10 @@ func resolve(o Options) (*resolved, error) {
 // Env is an environment; everything else is a method on it. It is safe for concurrent use:
 // the seeded stream is guarded, and a call that draws holds it for the whole call.
 type Env struct {
-	seed string
-	o    Options
-	r    *resolved
-	mu   sync.Mutex
-	at   uint32
+	o  Options
+	r  *resolved
+	mu sync.Mutex
+	at uint32
 }
 
 func pickSeed() string {
@@ -222,17 +221,17 @@ func New(o Options) *Env {
 	if o.Seed == "" {
 		o.Seed = pickSeed()
 	}
-	return &Env{seed: o.Seed, o: o, r: r}
+	return &Env{o: o, r: r}
 }
 
 // Seed is the environment's seed, given or picked.
-func (e *Env) Seed() string { return e.seed }
+func (e *Env) Seed() string { return e.o.Seed }
 
 // ---- the stream (callers hold e.mu)
 
 func (e *Env) draw() float64 {
 	e.at++
-	return unit(splitmix(hash(e.seed, -1) + e.at*golden))
+	return unit(splitmix(hash(e.o.Seed, -1) + e.at*golden))
 }
 
 // jsNum writes a number as JavaScript's String(n) does, for the values gulal writes.
@@ -311,7 +310,7 @@ func (e *Env) replayOf(method string, args []kv, at uint32) string {
 		put("espread", jsNum(o.Spread))
 	}
 	put("inks", strings.Join(o.Inks, ","))
-	put("seed", e.seed)
+	put("seed", o.Seed)
 	put("at", strconv.FormatUint(uint64(at), 10))
 	return strings.Join(parts, ";")
 }
