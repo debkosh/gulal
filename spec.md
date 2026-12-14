@@ -348,10 +348,10 @@ sqrt(a² + b²)` and `H = atan2(b, a)` in degrees in [0, 360) (0 when `C < 1e-4`
 | Use | APCA (default) | WCAG 2 |
 |---|---|---|
 | ink: a swatch's inks, `turn()`, `colour.ink`, a fill's ink | Lc 60 | 4.5 |
-
-The ink level is the environment's `text` when given (Lc 75 suits letters under 24px).
 | border against `around` | Lc 15 | 1.3 |
 | `colour.mark` | Lc 30 | 3 |
+
+The ink level is the environment's `text` when given (Lc 75 suits letters under 24px).
 
 APCA is 0.0.98G as a magnitude: `Y = 0.2126729 r^2.4 + 0.7151522 g^2.4 + 0.0721750 b^2.4`
 on 0–1 sRGB; below 0.022, `Y += (0.022 − Y)^1.414`. Dark ink on light: `S = (Yb^0.56 −
