@@ -467,6 +467,11 @@ export class Gulal {
     return new Colour(this.r, H, C, L, replay);
   }
 
+  /** A colour at the lightness the palettes share: 0.6 with no page, else worked out from the page. */
+  private fixed(H: number, C: number): Colour {
+    return this.colour(H, C, this.r.page ? undefined : 0.6);
+  }
+
   /** One colour, or a palette of `n` kept apart, from the environment's seed. */
   random(): Colour;
   random(n: number, options?: RandomOptions): Palette;
@@ -538,8 +543,7 @@ export class Gulal {
     const C = this.chromaFor();
     const out: Colour[] = [];
     for (let i = 0; i < n; i++) {
-      const base = this.r.page ? undefined : 0.6;
-      const c = this.colour(wrap(s + i * step), C, base);
+      const c = this.fixed(wrap(s + i * step), C);
       if (alternate) c.shift = i % 2 === 0 ? 0.06 : -0.06;
       out.push(c);
     }
@@ -585,7 +589,7 @@ export class Gulal {
       const m = Math.floor(j / 2) + 1;
       let H = wrap(between ? a + (d * (j + 1)) / (n - 1) + shift : j % 2 === 0 ? b + m * s : a - m * s);
       if (options.soft && H > 75 && H < 125) H = H < 100 ? 75 : 125;
-      out.push(this.colour(H, options.soft ? 0.07 : C, options.soft ? 0.78 : this.r.page ? undefined : 0.6));
+      out.push(options.soft ? this.colour(H, 0.07, 0.78) : this.fixed(H, C));
     }
     if (options.soft) for (const c of out) c.shadeK = [0.2, 0.35];
     return Object.assign(out, { replay });
@@ -608,14 +612,13 @@ export class Gulal {
   /** scene's radiant palette (§3.9): companions round the whole wheel at chroma 0.24. */
   private radiant(n: number, picks: (Hex | number)[], made: Colour[], shuffle: boolean): Palette {
     const at = this.at;
-    const L = this.r.page ? undefined : 0.6;
     let out: Colour[], replay: string | undefined;
     if (!made.length) {
       const start = this.draw() * 360, step = 360 / n;
       const order: number[] = [];
       for (let i = 0; i < n; i += 2) order.push(i);
       for (let i = 1; i < n; i += 2) order.push(i);
-      out = order.map((i) => this.colour(wrap(start + i * step), 0.24, L));
+      out = order.map((i) => this.fixed(wrap(start + i * step), 0.24));
       replay = this.replayOf('scene', { n, radiant: true }, at);
     } else {
       const taken = made.map((c) => c.hue), phantom: number[] = [];
@@ -629,7 +632,7 @@ export class Gulal {
       while (out.length < n) {
         const H = farthest(wheel, [...taken, ...phantom]);
         taken.push(H);
-        out.push(this.colour(H, 0.24, L));
+        out.push(this.fixed(H, 0.24));
       }
     }
     for (const c of out) c.shadeK = [0.6, 0.6];
@@ -645,7 +648,7 @@ export class Gulal {
     const taken: number[] = [first];
     for (let i = 1; i < n; i++) taken.push(farthest(set, [...taken, ...extra]));
     const C = this.chromaFor();
-    const out = taken.map((H) => this.colour(H, C, this.r.page ? undefined : 0.6));
+    const out = taken.map((H) => this.fixed(H, C));
     const replay = drew ? this.replayOf('distinct', { n, from: options.from, avoid: avoidList(options.avoid), spread: options.spread }, at) : undefined;
     return Object.assign(out, { replay });
   }
@@ -655,13 +658,13 @@ export class Gulal {
     const hues = existing.map((e) => hueOf(typeof e === 'string' ? e : e.hex)).filter((h): h is number => h !== undefined);
     const set = allowed(this.r.bands, this.r.avoid, this.r.spread);
     const H = hues.length ? farthest(set, [...hues, ...this.r.avoid]) : along(set, 0);
-    return this.colour(H, this.chromaFor(), this.r.page ? undefined : 0.6);
+    return this.fixed(H, this.chromaFor());
   }
 
   /** A colour at this hue, as distinct's and next's are made: for a hue kept from one of them. */
   hue(h: number): Colour {
     if (!Number.isFinite(h)) throw new Error(`gulal: not a hue: ${h}`);
-    return this.colour(wrap(h), this.chromaFor(), this.r.page ? undefined : 0.6);
+    return this.fixed(wrap(h), this.chromaFor());
   }
 
   /** A colour you already have, its hue kept, made at home in this environment. */
@@ -669,7 +672,7 @@ export class Gulal {
     const [, C0, H0] = lch(parse(hex));
     let C = this.r.chroma ?? Math.min(0.15, Math.max(0.04, C0));
     if (this.r.page) C = Math.min(0.16, Math.max(C, 0.9 * this.r.pageC));
-    return this.colour(this.lean(H0), C, this.r.page ? undefined : 0.6);
+    return this.fixed(this.lean(H0), C);
   }
 
   // ---- swatches and contrast
