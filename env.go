@@ -60,7 +60,7 @@ type RandomOptions struct {
 // FluentOptions are the options of Env.Fluent.
 type FluentOptions struct {
 	Arc  float64 // 0: min(360, 40n)
-	From string  // "accent", "random", or any text to hash for the first hue; "": the default
+	From string  // "accent", "random", "zero" (hue 0), or any other text to hash for the first hue; "": the default
 }
 
 // DistinctOptions are the options of Env.Distinct.

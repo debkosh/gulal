@@ -39,11 +39,11 @@ export interface RandomOptions {
 }
 export interface FluentOptions {
   arc?: number;
-  /** 'accent', 'random', or any text to hash for the first hue. */
+  /** 'accent', 'random', 'zero' (hue 0), or any other text to hash for the first hue. */
   from?: string;
 }
 export interface DistinctOptions {
-  /** 'accent', 'random', or any text to hash for the first hue. */
+  /** 'accent', 'random', 'zero' (hue 0), or any other text to hash for the first hue. */
   from?: string;
   avoid?: (Hex | number)[];
   spread?: number;
