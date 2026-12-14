@@ -6,10 +6,11 @@
 // checked by vectors/vectors.json.
 //
 // Bad input: the methods keep the signatures of the TypeScript API and do not panic. Where
-// the TypeScript throws for a string that is not a colour, gulal returns a zero value
-// instead: New returns nil for Options that do not validate (Options.Validate says why),
-// Adapt, Next and Swatch return nil, Contrast returns NaN, and RandomN and Distinct return an
-// empty Palette when their Avoid holds a bad colour. Replay returns an error.
+// the TypeScript throws for input it refuses, gulal returns a zero value instead: New
+// returns nil for Options that do not validate (Options.Validate says why), Adapt, Next, Hue
+// and Swatch return nil, Contrast returns NaN, Colour.Shade and Mix return "", RandomN and
+// Distinct return an empty Palette when their Avoid holds a bad colour, and Scene returns
+// one for bad picks, an n below 1 or Radiant with Soft. Replay returns an error.
 package gulal
 
 import (
