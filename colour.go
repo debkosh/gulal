@@ -31,10 +31,6 @@ type ctx struct {
 	prefersUp bool
 }
 
-func (c *Colour) ctx() ctx {
-	return ctx{measureOf(c.r.measure), c.r.pageDark}
-}
-
 func (c *Colour) page() rgb8 {
 	if c.r.page != nil {
 		return *c.r.page
@@ -80,7 +76,7 @@ func (c *Colour) fill() rgb8 {
 	if len(inks) == 0 {
 		inks = []rgb8{white, nearBlack}
 	}
-	score := c.ctx().score
+	score := measureOf(r.measure)
 	ink := best(inks, fill, score)
 	level := r.text
 	if score(ink, fill) >= level {
@@ -181,7 +177,7 @@ func (c *Colour) onPage(onLight, onDark, level float64) string {
 		L0 = onDark
 	}
 	C := math.Min(math.Max(c.chroma*1.3, 0.06), 0.15)
-	return hexOf(reach(L0, C, c.hue, c.page(), level, c.ctx()))
+	return hexOf(reach(L0, C, c.hue, c.page(), level, ctx{measureOf(c.r.measure), c.r.pageDark}))
 }
 
 // Ink is the colour as ink on the environment's background.
