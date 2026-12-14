@@ -324,6 +324,14 @@ function farthest(set: Interval[], from: number[]): number {
   return best < 0 ? 0 : best;
 }
 
+/**
+ * The step between the hues of `n` colours spread over an arc: the whole wheel shared out
+ * when the arc closes it, else the arc from end to end.
+ */
+function arcStep(arc: number, n: number): number {
+  return arc >= 360 ? 360 / n : n > 1 ? arc / (n - 1) : 0;
+}
+
 function hueOf(x: Hex | number): number | undefined {
   if (typeof x === 'number') return wrap(x);
   const [, C, H] = lch(parse(x));
@@ -521,11 +529,10 @@ export class Gulal {
     const at = this.at;
     const { H: s, drew } = this.start(options.from, 'random');
     let arc = options.arc ?? Math.min(360, 40 * n);
-    const stepOf = (a: number) => (a >= 360 ? 360 / n : n > 1 ? a / (n - 1) : 0);
-    let step = stepOf(arc);
+    let step = arcStep(arc, n);
     if (n > 1 && step < 18) {
       arc = Math.min(360, 18 * n);
-      step = stepOf(arc);
+      step = arcStep(arc, n);
     }
     const alternate = n > 1 && step < 18;
     const C = this.chromaFor();
@@ -588,8 +595,7 @@ export class Gulal {
   private softNoPicks(n: number): Palette {
     const at = this.at;
     const start = this.draw() * 360;
-    const arc = Math.min(360, 22 * n);
-    const step = arc >= 360 ? 360 / n : n > 1 ? arc / (n - 1) : 0;
+    const step = arcStep(Math.min(360, 22 * n), n);
     const out: Colour[] = [];
     for (let i = 0; i < n; i++) {
       const c = this.colour(along(SOFT_HUES, wrap(start + i * step) / 360), 0.07, 0.78);

@@ -592,13 +592,7 @@ func (e *Env) softNoPicks(n int) Palette {
 	defer e.mu.Unlock()
 	at := e.at
 	start := e.draw() * 360
-	arc := math.Min(360, float64(22*n))
-	step := 0.0
-	if arc >= 360 {
-		step = 360 / float64(n)
-	} else if n > 1 {
-		step = arc / float64(n-1)
-	}
+	step := arcStep(math.Min(360, float64(22*n)), n)
 	var out []*Colour
 	for i := 0; i < n; i++ {
 		c := e.colour(along(softHues, wrap(start+float64(float64(i)*step))/360), 0.07, 0.78, true)
@@ -667,19 +661,10 @@ func (e *Env) Fluent(n int, o FluentOptions) Palette {
 	if arc == 0 {
 		arc = math.Min(360, float64(40*n))
 	}
-	stepOf := func(a float64) float64 {
-		if a >= 360 {
-			return 360 / float64(n)
-		}
-		if n > 1 {
-			return a / float64(n-1)
-		}
-		return 0
-	}
-	step := stepOf(arc)
+	step := arcStep(arc, n)
 	if n > 1 && step < 18 {
 		arc = math.Min(360, float64(18*n))
-		step = stepOf(arc)
+		step = arcStep(arc, n)
 	}
 	alternate := n > 1 && step < 18
 	C := e.fixedChroma()

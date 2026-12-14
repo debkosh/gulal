@@ -128,6 +128,18 @@ func farthest(set []interval, from []float64) float64 {
 	return best
 }
 
+// arcStep is the step between the hues of n colours spread over an arc: the whole wheel
+// shared out when the arc closes it, else the arc from end to end.
+func arcStep(arc float64, n int) float64 {
+	if arc >= 360 {
+		return 360 / float64(n)
+	}
+	if n > 1 {
+		return arc / float64(n-1)
+	}
+	return 0
+}
+
 // isHue says whether an avoid entry is a hue in degrees rather than a colour: it does not
 // start with '#' and reads as a number.
 func isHue(x string) (float64, bool) {
