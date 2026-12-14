@@ -755,13 +755,7 @@ function reach(L0: number, C: number, H: number, against: RGB8, level: number, c
   const side = (from: number, to: number): number | undefined => {
     if (!reads(to)) return undefined;
     if (reads(from)) return from;
-    let lo = from, hi = to; // lo does not read, hi does
-    for (let i = 0; i < 20; i++) {
-      const mid = (lo + hi) / 2;
-      if (reads(mid)) hi = mid;
-      else lo = mid;
-    }
-    return hi;
+    return bisect(from, to, reads);
   };
   const up = side(Math.max(L0, bgL), 1);
   const down = side(Math.min(L0, bgL), 0);
@@ -775,6 +769,16 @@ function reach(L0: number, C: number, H: number, against: RGB8, level: number, c
     L = Math.abs(du - dd) < 1e-9 ? (ctx.prefersUp ? up : down) : du < dd ? up : down;
   }
   return rgb(L, C, H);
+}
+
+/** Narrows lo (does not read) and hi (reads) twenty times and returns hi. */
+function bisect(lo: number, hi: number, reads: (L: number) => boolean): number {
+  for (let i = 0; i < 20; i++) {
+    const mid = (lo + hi) / 2;
+    if (reads(mid)) hi = mid;
+    else lo = mid;
+  }
+  return hi;
 }
 
 // ---------------------------------------------------------------------------------------
@@ -824,15 +828,7 @@ export class Colour {
       const inkUp = lch(ink)[0] > L0;
       const end = inkUp ? 0 : 1;
       const reads = (L: number) => score(ink, rgb(L, this.chroma, this.hue)) >= level;
-      if (reads(end)) {
-        let lo = L0, hi = end;
-        for (let i = 0; i < 20; i++) {
-          const mid = (lo + hi) / 2;
-          if (reads(mid)) hi = mid;
-          else lo = mid;
-        }
-        out = rgb(hi, this.chroma, this.hue);
-      } else out = rgb(end, this.chroma, this.hue);
+      out = rgb(reads(end) ? bisect(L0, end, reads) : end, this.chroma, this.hue);
     }
     return (this.cache.hex = hexOf(out));
   }
