@@ -542,7 +542,8 @@ export class Gulal {
 
   /**
    * `n` colours for a scene, made from up to two picks: the picks first (a hex pick exactly),
-   * then the others in harmony with them. With no picks, fluent(n).
+   * then the others in harmony with them. With no picks, fluent(n), or with `radiant` or
+   * `soft` a palette drawn in that mood.
    */
   scene(n: number, options: SceneOptions = {}): Palette {
     const picks = options.picks ?? [];

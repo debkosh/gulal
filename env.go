@@ -472,8 +472,9 @@ func (e *Env) start(from, fallback string) (float64, bool) {
 }
 
 // Scene is n colours for a scene, made from up to two picks: the picks first (a colour pick
-// exactly), then the others in harmony with them. With no picks it is Fluent(n). It returns
-// an empty Palette for more than two picks, a bad pick or n below 1.
+// exactly), then the others in harmony with them. With no picks it is Fluent(n), or with
+// Radiant or Soft a palette drawn in that mood. It returns an empty Palette for more than
+// two picks, a bad pick, n below 1 or Radiant with Soft.
 func (e *Env) Scene(n int, o SceneOptions) Palette {
 	if n < 1 || len(o.Picks) > 2 || (o.Radiant && o.Soft) {
 		return Palette{}
