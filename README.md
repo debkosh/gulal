@@ -167,8 +167,8 @@ someone liked as one short string.
 ## The contract
 
 [spec.md](spec.md) is normative: the hash, the seeded stream, every rule and constant, and
-how colours are rounded. [vectors/vectors.json](vectors/vectors.json) holds hundreds of calls
-over a dozen environments with everything they return; the Go and TypeScript tests replay
+how colours are rounded. [vectors/vectors.json](vectors/vectors.json) holds thousands of calls
+over fifteen environments with everything they return; the Go and TypeScript tests replay
 every one. A change that moves any output is a major version.
 
 ## Develop
