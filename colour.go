@@ -142,10 +142,7 @@ func (c *Colour) Soft() *Swatch {
 func (c *Colour) makeSoft() *Swatch {
 	r := c.r
 	page := c.page()
-	pL, pC, dark := 1.0, 0.0, r.scheme == "dark"
-	if r.page != nil {
-		pL, pC, dark = r.pageL, r.pageC, r.pageDark
-	}
+	pL, pC, dark := r.pageL, r.pageC, r.pageDark
 	k := 0.45
 	if dark {
 		k = 0.55
