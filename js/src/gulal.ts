@@ -491,7 +491,7 @@ export class Gulal {
       for (let i = 0; i < n; i++) {
         const H = i === 0 ? along(set, this.draw()) : farthest(set, [...taken, ...extra]);
         taken.push(H);
-        out.push(this.colour(this.lean(H), this.chromaFor(this.r.chroma === undefined ? this.draw() : undefined), this.r.page ? undefined : 0.45 + this.draw() * 0.3));
+        out.push(this.drawnAt(H));
       }
     }
     const replay = this.replayOf('random', { n, avoid: avoidList(options.avoid), spread: options.spread, independent: options.independent }, at);
@@ -506,7 +506,11 @@ export class Gulal {
 
   private drawn(bands: Interval[]): Colour {
     const set = allowed(bands, this.r.avoid, this.r.spread);
-    const H = along(set, this.draw());
+    return this.drawnAt(along(set, this.draw()));
+  }
+
+  /** A colour at hue H, leaned to the accent, with its chroma and lightness drawn. */
+  private drawnAt(H: number): Colour {
     const C = this.chromaFor(this.r.chroma === undefined ? this.draw() : undefined);
     const L = this.r.page ? undefined : 0.45 + this.draw() * 0.3;
     return this.colour(this.lean(H), C, L);
