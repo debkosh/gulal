@@ -456,7 +456,7 @@ export class Gulal {
   }
 
   private colour(H: number, C: number, L: number | undefined, replay?: string): Colour {
-    return new Colour(this, this.r, H, C, L, replay);
+    return new Colour(this.r, H, C, L, replay);
   }
 
   /** One colour, or a palette of `n` kept apart, from the environment's seed. */
@@ -787,7 +787,6 @@ export class Colour {
 
   /** @internal */
   constructor(
-    private readonly g: Gulal,
     private readonly r: Resolved,
     readonly hue: number,
     readonly chroma: number,
