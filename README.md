@@ -77,6 +77,7 @@ const gulal = env({
   background: '#ffffff',     // the surface the colours sit on
   accent: '#0faaaa',         // the colour they live beside: sets their strength, leans their hues
   contrast: 'apca',          // or 'wcag2'
+  text: 60,                  // the contrast text reads at: Lc 60, or 4.5 with 'wcag2'
   hues: [[0, 360]],          // bands hues may fall in
   avoid: ['#d93025'],        // colours or hues to keep away from, such as an error red
   spread: 25,                // degrees to keep clear either side of each
