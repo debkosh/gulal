@@ -69,7 +69,7 @@ Resolved values:
 | `next(existing)` | a Colour | no |
 | `adapt(hex)` | a Colour | no |
 | `hue(h)` | a Colour | no |
-| `scene(n, { picks })` | a Palette of `n` | only with no picks |
+| `scene(n, { picks, shuffle, radiant, soft })` | a Palette of `n` | with picks, when `shuffle`; with none, when `radiant` or `soft`, else as fluent |
 | `swatch(background, { around, inks })` | a Swatch | no |
 | `contrast(ink, background)` | a number | no |
 | `replay(string)` | a Colour or a Palette | — |
