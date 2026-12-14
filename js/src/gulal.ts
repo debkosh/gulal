@@ -293,6 +293,12 @@ function allowed(bands: Interval[], avoid: number[], spread: number): Interval[]
 
 /** The wheel less the band where soft colours go olive and mustard. */
 const SOFT_HUES: Interval[] = [[0, 75], [125, 360]];
+/** A soft companion's chroma and its free lightness. */
+const SOFT_C = 0.07, SOFT_L = 0.78;
+/** A soft colour's shade cap: grey at the dark end, as calm at the light end. */
+const SOFT_K = [0.2, 0.35] as const;
+/** A radiant companion's chroma. */
+const RADIANT_C = 0.24;
 
 function along(set: Interval[], u: number): number {
   const total = set.reduce((n, [x, y]) => n + y - x, 0);
@@ -593,9 +599,9 @@ export class Gulal {
       const m = Math.floor(j / 2) + 1;
       let H = wrap(between ? a + (d * (j + 1)) / (n - 1) + shift : j % 2 === 0 ? b + m * s : a - m * s);
       if (options.soft && H > 75 && H < 125) H = H < 100 ? 75 : 125;
-      out.push(options.soft ? this.colour(H, 0.07, 0.78) : this.fixed(H, C));
+      out.push(options.soft ? this.colour(H, SOFT_C, SOFT_L) : this.fixed(H, C));
     }
-    if (options.soft) for (const c of out) c.shadeK = [0.2, 0.35];
+    if (options.soft) for (const c of out) c.shadeK = [...SOFT_K];
     return Object.assign(out, { replay });
   }
 
@@ -606,8 +612,8 @@ export class Gulal {
     const step = arcStep(Math.min(360, 22 * n), n);
     const out: Colour[] = [];
     for (let i = 0; i < n; i++) {
-      const c = this.colour(along(SOFT_HUES, wrap(start + i * step) / 360), 0.07, 0.78);
-      c.shadeK = [0.2, 0.35];
+      const c = this.colour(along(SOFT_HUES, wrap(start + i * step) / 360), SOFT_C, SOFT_L);
+      c.shadeK = [...SOFT_K];
       out.push(c);
     }
     return Object.assign(out, { replay: this.replayOf('scene', { n, soft: true }, at) });
@@ -622,7 +628,7 @@ export class Gulal {
       const order: number[] = [];
       for (let i = 0; i < n; i += 2) order.push(i);
       for (let i = 1; i < n; i += 2) order.push(i);
-      out = order.map((i) => this.fixed(wrap(start + i * step), 0.24));
+      out = order.map((i) => this.fixed(wrap(start + i * step), RADIANT_C));
       replay = this.replayOf('scene', { n, radiant: true }, at);
     } else {
       const taken = made.map((c) => c.hue), phantom: number[] = [];
@@ -636,7 +642,7 @@ export class Gulal {
       while (out.length < n) {
         const H = farthest(wheel, [...taken, ...phantom]);
         taken.push(H);
-        out.push(this.fixed(H, 0.24));
+        out.push(this.fixed(H, RADIANT_C));
       }
     }
     for (const c of out) c.shadeK = [0.6, 0.6];

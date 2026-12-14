@@ -568,7 +568,7 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 				H = 125
 			}
 		}
-		out = append(out, e.colour(H, 0.07, 0.78, true))
+		out = append(out, e.colour(H, softC, softL, true))
 	}
 	if o.Soft {
 		for _, c := range out {
@@ -580,6 +580,9 @@ func (e *Env) Scene(n int, o SceneOptions) Palette {
 
 // softHues is the wheel less the band where soft colours go olive and mustard.
 var softHues = []interval{{0, 75}, {125, 360}}
+
+// softC and softL are a soft companion's chroma and its free lightness.
+const softC, softL = 0.07, 0.78
 
 // softK is a soft colour's shade cap: grey at the dark end, as calm at the light end.
 var softK = [2]float64{0.2, 0.35}
@@ -594,12 +597,15 @@ func (e *Env) softNoPicks(n int) Palette {
 	step := arcStep(math.Min(360, float64(22*n)), n)
 	var out []*Colour
 	for i := 0; i < n; i++ {
-		c := e.colour(along(softHues, wrap(start+float64(float64(i)*step))/360), 0.07, 0.78, true)
+		c := e.colour(along(softHues, wrap(start+float64(float64(i)*step))/360), softC, softL, true)
 		c.shadeK = softK
 		out = append(out, c)
 	}
 	return Palette{Colours: out, Replay: e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"soft", "1"}}, at)}
 }
+
+// radiantC is a radiant companion's chroma.
+const radiantC = 0.24
 
 // radiant is Scene's radiant palette (spec §3.9): companions round the whole wheel at chroma
 // 0.24.
@@ -619,7 +625,7 @@ func (e *Env) radiant(n int, picks []string, made []*Colour, shuffle bool) Palet
 			order = append(order, i)
 		}
 		for _, i := range order {
-			out = append(out, e.fixed(wrap(start+float64(float64(i)*step)), 0.24))
+			out = append(out, e.fixed(wrap(start+float64(float64(i)*step)), radiantC))
 		}
 		replay = e.replayOf("scene", []kv{{"n", strconv.Itoa(n)}, {"radiant", "1"}}, at)
 	} else {
@@ -640,7 +646,7 @@ func (e *Env) radiant(n int, picks []string, made []*Colour, shuffle bool) Palet
 		for len(out) < n {
 			H := farthest(wheel, append(append([]float64{}, taken...), phantom...))
 			taken = append(taken, H)
-			out = append(out, e.fixed(H, 0.24))
+			out = append(out, e.fixed(H, radiantC))
 		}
 	}
 	for _, c := range out {
