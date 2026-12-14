@@ -961,7 +961,7 @@ export class Swatch {
   private readonly level: number;
 
   /** @internal */
-  constructor(private readonly r: Resolved, bg: RGB8, around: RGB8 | undefined, inks: RGB8[]) {
+  constructor(r: Resolved, bg: RGB8, around: RGB8 | undefined, inks: RGB8[]) {
     const score = measureOf(r.measure);
     const [L, C, H] = lch(bg);
     this.bg = bg;
