@@ -60,18 +60,18 @@ func newSwatch(r *resolved, bg rgb8, around *rgb8, inks []rgb8) *Swatch {
 			down = aL > L
 		}
 	}
-	step, bstep := 0.12, 0.005
+	dir := 1.0
 	if down {
-		step, bstep = -0.12, -0.005
+		dir = -1
 	}
-	bl := L + step
+	bl := L + float64(0.12*dir)
 	border := rgb(bl, bc, H)
 	borderLevel := levelsOf(r.measure).border
 	shows := func(x rgb8) bool {
 		return around == nil || math.Max(score(x, *around), score(*around, x)) >= borderLevel
 	}
 	for i := 0; i < 200 && !shows(border) && bl > 0 && bl < 1; i++ {
-		bl += bstep
+		bl += float64(0.005 * dir)
 		border = rgb(bl, bc, H)
 	}
 	s.Border = hexOf(border)
