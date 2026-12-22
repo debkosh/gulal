@@ -225,6 +225,11 @@ environment's (white and near-black if none).
 - **turn(d):** reach from `start`, chroma 0.15, hue `base hue + d`.
 - **harmony** (made when first read): `analogous` turns 50, −50; `complementary` 180;
   `split` 150, −150; `triadic` 120, −120; `square` 90, 180, −90.
+- **hover** (made when first read; in neither `vars` nor the JSON): the background under a
+  pointer. `L' = L − 0.06` when the ink is lighter than the background, else `L + 0.06`. When
+  that is outside 0–1, the other way instead, and if the ink reads on the background but not
+  there, bisection between that and `L`, 20 rounds, keeping the end that reads. Then
+  `rgb(L', C, H)`, the background's own `C` and `H`.
 - **vars(prefix = 'gulal'):** `--prefix-background`, `-border`, `-ink`, `-muted`, `-tonal`,
   `-complementary`, and `-accent` when there is one.
 
@@ -383,7 +388,7 @@ and makes the call again. A string that does not start with `gulal1` is refused.
 The same methods, in Go's style: `New(Options) *Env` and `Env.RandomN`, `FromText`, `Fluent`,
 `Distinct`, `Next`, `Adapt`, `Hue`, `Swatch`, `Contrast`; `Replay(s) (Palette, error)`, where a
 single colour replays as a palette of one; `Colour.Shade(steps, ShadeOptions{From, Up})` and
-`Mix(a, b, t)`, which give "" for bad input; `Adapt(hex, AdaptOptions{Keep})`, the options
+`Mix(a, b, t)`, which give "" for bad input; `Swatch.Hover()`; `Adapt(hex, AdaptOptions{Keep})`, the options
 left out when there are none; `Scene(n, SceneOptions{Picks, Shuffle, Radiant, Soft})`, empty
 for bad input. Go has no union types, so an avoid entry is a
 colour when it starts with `#`, else a hue; zero values mean the defaults. Bad input gives

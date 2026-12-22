@@ -31,6 +31,13 @@ for (const scheme of ['light', 'dark']) {
   assert.ok(vivid > g.adapt('#8b5cf6').oklch.c + 0.05, `vivid: ${vivid}`);
 }
 
+// a hover shows, and its ink still reads
+for (const bg of ['#7c3aed', '#c0b0ff', '#ffffff', '#000000', '#fafafa', '#0b1026']) {
+  const x = gulal.swatch(bg);
+  assert.notEqual(x.hover, x.background);
+  assert.ok(gulal.contrast(x.ink, x.hover) >= 60, `${x.ink} on ${x.hover}`);
+}
+
 // the best of the given inks
 assert.equal(gulal.swatch('#ffffff', { inks: ['#eeeeee', '#14213d', '#333333'] }).ink, '#14213d');
 

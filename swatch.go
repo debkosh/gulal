@@ -25,6 +25,7 @@ type Swatch struct {
 	Accent        string // "" when the environment has no accent with a hue
 
 	bg      rgb8
+	plain   rgb8 // Ink
 	baseH   float64
 	light   bool
 	c       ctx
@@ -82,6 +83,7 @@ func newSwatch(r *resolved, bg rgb8, around *rgb8, inks []rgb8) *Swatch {
 	}
 	ink := best(inks, bg, score)
 	s.Ink = hexOf(ink)
+	s.plain = ink
 
 	// muted: the ink moved toward the background until it only just reads
 	muted := ink
@@ -124,6 +126,25 @@ func (s *Swatch) start() float64 {
 // Turn is ink in the background's hue turned by deg degrees, made to read.
 func (s *Swatch) Turn(deg float64) string {
 	return hexOf(reach(s.start(), 0.15, wrap(s.baseH+deg), s.bg, s.level, s.c))
+}
+
+// Hover is the background under a pointer: its hue and strength, a step away from its ink, or
+// toward it when there is no room, as far as the ink still reads.
+func (s *Swatch) Hover() string {
+	L, C, H := lch(s.bg)
+	away := lightStep
+	if iL, _, _ := lch(s.plain); iL > L {
+		away = -lightStep
+	}
+	to := L + away
+	if to < 0 || to > 1 {
+		to = L - away
+		reads := func(l float64) bool { return s.c.score(s.plain, rgb(l, C, H)) >= s.level }
+		if reads(L) && !reads(to) {
+			to = bisect(to, L, reads)
+		}
+	}
+	return hexOf(rgb(to, C, H))
 }
 
 func (s *Swatch) turns(angles ...float64) []string {

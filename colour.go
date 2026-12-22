@@ -301,11 +301,14 @@ func (c *Colour) Shade(steps float64, o ShadeOptions) string {
 	return hexOf(shade(refL, steps, o.Up, c.chroma, c.hue, c.shadeK))
 }
 
+// lightStep is a step of lightness: Shade's, and a hover's.
+const lightStep = 0.06
+
 func shade(refL, steps float64, up bool, C, H float64, k [2]float64) rgb8 {
 	// spec §5.12: a step is 0.06; it eases into the floor 0.1 from 0.3 and the ceiling 0.98 from 0.88
-	t := refL - float64(steps*0.06)
+	t := refL - float64(steps*lightStep)
 	if up {
-		t = refL + float64(steps*0.06)
+		t = refL + float64(steps*lightStep)
 	}
 	L := t
 	if t < 0.3 {

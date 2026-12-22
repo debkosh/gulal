@@ -156,6 +156,8 @@ func call(g *Env, c vecCall) any {
 		return colourOut(g.Hue(h))
 	case "swatch":
 		return swatchOut(g.Swatch(str(0), SwatchOptions{Around: o.Around, Inks: o.Inks}))
+	case "hover":
+		return g.Swatch(str(0), SwatchOptions{Around: o.Around, Inks: o.Inks}).Hover()
 	case "shade":
 		var h, steps float64
 		mustArg(c.Args[0], &h)
@@ -501,6 +503,37 @@ func TestAdaptKeep(t *testing.T) {
 		for _, c := range []*Colour{grey, brand} {
 			if g.Contrast(c.Ink(), page) < 60 || g.Contrast(c.Solid().Ink, c.Hex()) < 60 {
 				t.Errorf("%s: %s or its ink %s does not read", scheme, c.Hex(), c.Ink())
+			}
+		}
+	}
+}
+
+// A hover is a step off its background that the ink still reads on, at the background's
+// strength, or what the new lightness can hold of it.
+func TestHover(t *testing.T) {
+	for _, contrast := range []string{"apca", "wcag2"} {
+		g := New(Options{Seed: "api", Contrast: contrast})
+		level := levelsOf(contrast).ink
+		for h := 0.0; h < 360; h += 15 {
+			for l := 0.0; l <= 1; l += 0.05 {
+				for _, c := range []float64{0, 0.04, 0.12, 0.3} {
+					bg := rgb(l, c, h)
+					s := g.Swatch(hexOf(bg), SwatchOptions{})
+					hover, _ := parse(s.Hover())
+					was, is := g.Contrast(s.Ink, s.Background), g.Contrast(s.Ink, s.Hover())
+					if is < level && is < was {
+						t.Errorf("%s %s: %s reads %.1f, on its hover %s %.1f", contrast, s.Background, s.Ink, was, s.Hover(), is)
+					}
+					if d := apart(bg, hover); d < 0.03 {
+						t.Errorf("%s %s: the hover %s does not show: %.3f", contrast, s.Background, s.Hover(), d)
+					}
+					L, C, H := lch(bg)
+					hL, hC, _ := lch(hover)
+					// 8 bits have too few levels near black to compare strengths
+					if _, most, _ := lch(rgb(hL, C, H)); L > 0.15 && math.Abs(hC-most) > 0.01 {
+						t.Errorf("%s %s: chroma %.3f became %.3f", contrast, s.Background, C, hC)
+					}
+				}
 			}
 		}
 	}

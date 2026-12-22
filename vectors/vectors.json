@@ -22199,6 +22199,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -44401,6 +44509,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -66603,6 +66819,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -89322,6 +89646,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -112042,6 +112474,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -134761,6 +135301,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -157480,6 +158128,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -180203,6 +180959,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -202406,6 +203270,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -225126,6 +226098,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#729c94"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -247334,6 +248414,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -270057,6 +271245,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -292777,6 +294073,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -315497,6 +316901,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#4f7870"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   },
@@ -337701,6 +339213,114 @@
       },
       "replay": null
      }
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86"
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#ffffff"
+     ],
+     "out": "#ebebeb"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#000000"
+     ],
+     "out": "#010101"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#608a82"
+     ],
+     "out": "#729c94"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#00ffcc"
+     ],
+     "out": "#beffe8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#faa804"
+     ],
+     "out": "#ffc26d"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#1c1d20"
+     ],
+     "out": "#0f0f12"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#dcdee2"
+     ],
+     "out": "#f0f2f6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fafafa"
+     ],
+     "out": "#e6e6e6"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#7c3aed"
+     ],
+     "out": "#6c1fd8"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#c0b0ff"
+     ],
+     "out": "#d2c8ff"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#767676"
+     ],
+     "out": "#656565"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#5b2a86",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#4b1773"
+    },
+    {
+     "call": "hover",
+     "args": [
+      "#fff4d6",
+      {
+       "inks": [
+        "#fff4d6"
+       ]
+      }
+     ],
+     "out": "#ebe0c3"
     }
    ]
   }

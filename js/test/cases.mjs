@@ -72,11 +72,15 @@ function steps() {
         s.push(['sceneShade', [5, o, i, n, so]]);
   // adapt, the colour's own strength kept
   for (const c of ['#8b5cf6', '#ec4899', '#0ea5e9', '#64748b', '#777777', '#ff0000']) s.push(['adapt', [c, { keep: true }]]);
+  // hover: [background, swatch options] is swatch(background, options).hover
+  for (const b of [...backgrounds, '#fafafa', '#7c3aed', '#c0b0ff', '#767676']) s.push(['hover', [b]]);
+  s.push(['hover', ['#5b2a86', { inks: ['#fff4d6'] }]], ['hover', ['#fff4d6', { inks: ['#fff4d6'] }]]);
   return s;
 }
 
 export function call(g, name, args) {
   if (name === 'shade') return g.hue(args[0]).shade(args[1], args[2]);
+  if (name === 'hover') return g.swatch(...args).hover;
   if (name === 'sceneShade') return g.scene(args[0], args[1])[args[2]].shade(args[3], args[4]);
   const r = g[name](...args);
   if (name === 'contrast') return Number(r.toFixed(6));

@@ -152,6 +152,7 @@ what never changes, an id rather than a name, or a rename changes the colour.
 | `complementary` | ink in the opposite hue |
 | `accent` | ink in the environment's accent, when it has one |
 | `harmony` | ink in every relation: `analogous` (±50°), `complementary`, `split` (±150°), `triadic` (±120°), `square` (90° steps). Made when first read |
+| `hover` | the background under a pointer: a step lighter or darker at the same strength, its `ink` still reading. Made when first read |
 | `turn(degrees)` | ink in any other hue |
 | `vars(prefix)` | all of it as CSS custom properties |
 

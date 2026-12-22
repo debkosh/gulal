@@ -928,10 +928,13 @@ export class Colour {
   }
 }
 
+/** A step of lightness: shade's, and a hover's. */
+const STEP = 0.06;
+
 // Depth tones (§5.12): a step is 0.06; it eases into the floor 0.1 from 0.3 and the ceiling 0.98 from 0.88.
 function shade(refL: number, steps: number, up: boolean, C: number, H: number, [kd, kl]: [number, number]): RGB8 {
   if (!(steps >= 0) || !Number.isFinite(steps)) throw new Error(`gulal: not a number of steps: ${steps}`);
-  const t = up ? refL + steps * 0.06 : refL - steps * 0.06;
+  const t = up ? refL + steps * STEP : refL - steps * STEP;
   let L = t;
   if (t < 0.3) L = 0.1 + 0.2 * Math.exp((t - 0.3) / 0.2);
   else if (t > 0.88) L = 0.98 - 0.1 * Math.exp((0.88 - t) / 0.1);
@@ -984,6 +987,8 @@ export class Swatch {
   readonly complementary: Hex;
   readonly accent?: Hex;
   private h?: Harmony;
+  private hov?: Hex;
+  private readonly plain: RGB8;
   private readonly bg: RGB8;
   private readonly baseH: number;
   private readonly light: boolean;
@@ -1017,6 +1022,7 @@ export class Swatch {
     // ink: the best of the inks given, else white or near-black
     const ink = best(inks.length ? inks : [WHITE, NEAR_BLACK], bg, score);
     this.ink = hexOf(ink);
+    this.plain = ink;
 
     // muted: the ink moved toward the background until it only just reads
     let muted = ink;
@@ -1048,6 +1054,23 @@ export class Swatch {
   /** Ink in the background's hue turned by `degrees`, made to read. */
   turn(degrees: number): Hex {
     return hexOf(reach(this.start(), 0.15, wrap(this.baseH + degrees), this.bg, this.level, this.c));
+  }
+
+  /**
+   * The background under a pointer: its hue and strength, a step away from its ink, or toward
+   * it when there is no room, as far as the ink still reads. Made when first read.
+   */
+  get hover(): Hex {
+    if (this.hov) return this.hov;
+    const [L, C, H] = lch(this.bg);
+    const away = lch(this.plain)[0] > L ? -STEP : STEP;
+    let to = L + away;
+    if (to < 0 || to > 1) {
+      to = L - away;
+      const reads = (l: number) => this.c.score(this.plain, rgb(l, C, H)) >= this.level;
+      if (reads(L) && !reads(to)) to = bisect(to, L, reads);
+    }
+    return (this.hov = hexOf(rgb(to, C, H)));
   }
 
   /** Ink in every relation on the colour wheel, made when first read. */
