@@ -23,6 +23,14 @@ const s = gulal.swatch('#5b2a86');
 for (const k of ['ink', 'muted', 'tonal', 'complementary', 'accent']) assert.ok(gulal.contrast(s[k], s.background) >= 60, k);
 for (const list of Object.values(s.harmony)) for (const c of list) assert.ok(gulal.contrast(c, s.background) >= 60);
 
+// adapt with keep: a near-grey stays near-grey, a vivid colour is not dulled
+for (const scheme of ['light', 'dark']) {
+  const g = env({ seed: 'api', scheme, accent: '#0faaaa' });
+  const grey = g.adapt('#64748b', { keep: true }).oklch.c, vivid = g.adapt('#8b5cf6', { keep: true }).oklch.c;
+  assert.ok(Math.abs(grey - 0.041) < 0.005, `near-grey: ${grey}`);
+  assert.ok(vivid > g.adapt('#8b5cf6').oklch.c + 0.05, `vivid: ${vivid}`);
+}
+
 // the best of the given inks
 assert.equal(gulal.swatch('#ffffff', { inks: ['#eeeeee', '#14213d', '#333333'] }).ink, '#14213d');
 

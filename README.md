@@ -113,7 +113,7 @@ of all hashed colours come out green or purple.
 | `fluent(n, { arc, from })` | one strength and lightness, hues in even steps through an arc, for lists and legends |
 | `distinct(n, { from, avoid, spread })` | the `n` most different, the same every time |
 | `next(existing)` | the one colour farthest from those in use |
-| `adapt(hex)` | a colour you have, its hue kept, made at home here |
+| `adapt(hex, { keep })` | a colour you have, its hue kept, made at home here; `keep` keeps its own strength too, for a brand colour: a vivid one stays vivid, a near-grey near-grey |
 | `hue(h)` | the colour at a hue, as `distinct` and `next` make it: keep a pick as its hue, draw it again for another theme |
 | `scene(n, { picks, shuffle, radiant, soft })` | up to two chosen colours or hues first, exactly as given, and the rest in harmony with them; `shuffle` draws new companions from the seed; `radiant` makes them vivid and spreads them round the whole wheel; `soft` makes them airy, never olive, and slate rather than brown at night; with none, `fluent(n)` |
 

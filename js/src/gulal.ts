@@ -59,6 +59,11 @@ export interface SceneOptions {
   soft?: boolean;
 }
 
+export interface AdaptOptions {
+  /** Keep the colour's own strength too, whatever the accent's or the background's. */
+  keep?: boolean;
+}
+
 export interface SwatchOptions {
   /** What the background sits on: the border shows against it. */
   around?: Hex;
@@ -677,9 +682,17 @@ export class Gulal {
     return this.fixed(wrap(h), this.chromaFor());
   }
 
-  /** A colour you already have, its hue kept, made at home in this environment. */
-  adapt(hex: Hex): Colour {
+  /**
+   * A colour you already have, its hue kept, made at home in this environment. With `keep`,
+   * its own strength is kept too: a vivid colour stays vivid and a near-grey stays near-grey.
+   */
+  adapt(hex: Hex, options: AdaptOptions = {}): Colour {
     const [, C0, H0] = lch(parse(hex));
+    if (options.keep) {
+      const c = this.fixed(this.lean(H0), C0);
+      c.keep = true;
+      return c;
+    }
     let C = this.r.chroma ?? Math.min(0.15, Math.max(0.04, C0));
     if (this.r.page) C = Math.min(0.16, Math.max(C, 0.9 * this.r.pageC));
     return this.fixed(this.lean(H0), C);
@@ -806,6 +819,8 @@ export class Colour {
   exact?: Hex;
   /** @internal shade's chroma cap, min(kDark × L, kLight × (1 − L)): 0.6 both radiant, 0.2 dark soft. */
   shadeK: [number, number] = [0.35, 0.35];
+  /** @internal its ink and mark take its own chroma, not one lifted and capped for reading. */
+  keep = false;
   private cache: { hex?: Hex; solid?: Swatch; soft?: Swatch; ink?: Hex; mark?: Hex } = {};
 
   /** @internal */
@@ -890,7 +905,7 @@ export class Colour {
 
   /** Its hue, made to read at `level` on the environment's background, from a start by its lightness. */
   private onPage(lightL: number, darkL: number, level: number): Hex {
-    const C = Math.min(Math.max(this.chroma * 1.3, 0.06), 0.15);
+    const C = this.keep ? this.chroma : Math.min(Math.max(this.chroma * 1.3, 0.06), 0.15);
     return hexOf(reach(this.r.pageDark ? darkL : lightL, C, this.hue, this.r.page ?? WHITE, level, { score: measureOf(this.r.measure), prefersUp: this.r.pageDark }));
   }
 

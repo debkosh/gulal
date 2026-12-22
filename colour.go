@@ -19,6 +19,7 @@ type Colour struct {
 	hasFree bool
 	shift   float64    // lightness offset for fluent palettes that alternate
 	exact   string     // the fill, when it is a colour that was picked
+	keep    bool       // its ink and mark take its own chroma, not one lifted and capped for reading
 	shadeK  [2]float64 // Shade's chroma cap min(k[0]·L, k[1]·(1 − L)): 0.35 calm, 0.6 radiant, 0.2 dark soft
 
 	hexOnce, solidOnce, softOnce, inkOnce, markOnce sync.Once
@@ -176,7 +177,10 @@ func (c *Colour) onPage(onLight, onDark, level float64) string {
 	if c.r.pageDark {
 		L0 = onDark
 	}
-	C := math.Min(math.Max(c.chroma*1.3, 0.06), 0.15)
+	C := c.chroma
+	if !c.keep {
+		C = math.Min(math.Max(c.chroma*1.3, 0.06), 0.15)
+	}
 	return hexOf(reach(L0, C, c.hue, c.page(), level, ctx{measureOf(c.r.measure), c.r.pageDark}))
 }
 

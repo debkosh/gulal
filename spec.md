@@ -67,7 +67,7 @@ Resolved values:
 | `fluent(n, { arc, from })` | a Palette of `n` | when it starts at random |
 | `distinct(n, { from, avoid, spread })` | a Palette of `n` | when `from` is `'random'` |
 | `next(existing)` | a Colour | no |
-| `adapt(hex)` | a Colour | no |
+| `adapt(hex, { keep })` | a Colour | no |
 | `hue(h)` | a Colour | no |
 | `scene(n, { picks, shuffle, radiant, soft })` | a Palette of `n` | with picks, when `shuffle`; with none, when `radiant` or `soft`, else as fluent |
 | `swatch(background, { around, inks })` | a Swatch | no |
@@ -118,10 +118,14 @@ Then each next one is the farthest from those taken and avoided. No lean; `C` as
 The farthest allowed hue from the hues of `existing` and the environment's avoided ones (or
 the first allowed hue if `existing` is empty). No lean; `C` as fluent; `L` 0.6 with no page.
 
-### 3.7 adapt(hex)
+### 3.7 adapt(hex, { keep })
 
 Its hue, leaned. `C` is the environment's, or the colour's own clamped to 0.04–0.15 when
 there is no accent, then the page floor (§5.6). `L` 0.6 when there is no page.
+
+With `keep`, `C` is the colour's own, whatever the accent's or the page's, with no clamp, floor
+or cap; its `ink` and `mark` (§3.10) take that `C` too. The hue leans as without it, and
+contrast is reached as ever, by lightness; what a lightness cannot hold of `C`, §5.2 lowers.
 
 ### 3.8 hue(h)
 
@@ -190,7 +194,7 @@ string. With picks and no `shuffle`, nothing is drawn and there is no replay str
 | `hex` | the solid fill (§5.9) |
 | `soft` | the Swatch on the soft tint (§5.10), around the page |
 | `solid` | the Swatch on `hex`, around the page |
-| `ink` | ink of its hue on the page (white with none): reach from 0.5 (light page) or 0.8 (dark), chroma `min(max(1.3C, 0.06), 0.15)`, at the ink level |
+| `ink` | ink of its hue on the page (white with none): reach from 0.5 (light page) or 0.8 (dark), chroma `min(max(1.3C, 0.06), 0.15)`, or `C` for one adapted with `keep`, at the ink level |
 | `mark` | the same at the mark level, from 0.62 (light) or 0.66 (dark) |
 | `oklch`, `css` | the OKLCH of `hex`; `css` is `oklch(L C H)` to 3, 3 and 1 decimals |
 | `replay` | for random ones |
@@ -379,7 +383,8 @@ and makes the call again. A string that does not start with `gulal1` is refused.
 The same methods, in Go's style: `New(Options) *Env` and `Env.RandomN`, `FromText`, `Fluent`,
 `Distinct`, `Next`, `Adapt`, `Hue`, `Swatch`, `Contrast`; `Replay(s) (Palette, error)`, where a
 single colour replays as a palette of one; `Colour.Shade(steps, ShadeOptions{From, Up})` and
-`Mix(a, b, t)`, which give "" for bad input; `Scene(n, SceneOptions{Picks, Shuffle, Radiant, Soft})`, empty
+`Mix(a, b, t)`, which give "" for bad input; `Adapt(hex, AdaptOptions{Keep})`, the options
+left out when there are none; `Scene(n, SceneOptions{Picks, Shuffle, Radiant, Soft})`, empty
 for bad input. Go has no union types, so an avoid entry is a
 colour when it starts with `#`, else a hue; zero values mean the defaults. Bad input gives
 nil (`New` when `Options.Validate()` fails, `Adapt`, `Next`, `Hue`, `Swatch`), NaN from `Contrast`,

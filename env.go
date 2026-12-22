@@ -84,6 +84,11 @@ type SceneOptions struct {
 	Soft bool
 }
 
+// AdaptOptions are the options of Env.Adapt.
+type AdaptOptions struct {
+	Keep bool // keep the colour's own strength too, whatever the accent's or the background's
+}
+
 // SwatchOptions are the options of Env.Swatch.
 type SwatchOptions struct {
 	Around string   // what the background sits on: the border shows against it
@@ -759,14 +764,20 @@ func (e *Env) Hue(h float64) *Colour {
 	return e.fixed(wrap(h), e.fixedChroma())
 }
 
-// Adapt is a colour you already have, its hue kept, made at home in this environment. It
-// returns nil when hex is not a colour.
-func (e *Env) Adapt(hex string) *Colour {
+// Adapt is a colour you already have, its hue kept, made at home in this environment. With
+// Keep, its own strength is kept too: a vivid colour stays vivid and a near-grey stays
+// near-grey. It takes at most one AdaptOptions, and returns nil when hex is not a colour.
+func (e *Env) Adapt(hex string, o ...AdaptOptions) *Colour {
 	c, err := parse(hex)
 	if err != nil {
 		return nil
 	}
 	_, C0, H0 := lch(c)
+	if len(o) > 0 && o[0].Keep {
+		out := e.fixed(e.lean(H0), C0)
+		out.keep = true
+		return out
+	}
 	C := e.r.chroma
 	if !e.r.hasC {
 		C = math.Min(0.15, math.Max(0.04, C0))

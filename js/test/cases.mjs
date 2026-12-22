@@ -70,6 +70,8 @@ function steps() {
     for (const i of [0, 1, 3])
       for (const [n, so] of [[0, {}], [2, {}], [5, {}], [1, { from: '#0b1026' }], [3, { from: '#0b1026', up: true }], [2, { from: '#9ec9e8' }]])
         s.push(['sceneShade', [5, o, i, n, so]]);
+  // adapt, the colour's own strength kept
+  for (const c of ['#8b5cf6', '#ec4899', '#0ea5e9', '#64748b', '#777777', '#ff0000']) s.push(['adapt', [c, { keep: true }]]);
   return s;
 }
 

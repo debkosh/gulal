@@ -21731,6 +21731,474 @@
       }
      ],
      "out": "#7ba1c7"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#895af4",
+      "css": "oklch(0.599 0.219 292.6)",
+      "ink": "#6e38d1",
+      "mark": "#8f61fb",
+      "soft": {
+       "background": "#e8e4ff",
+       "border": "#c1bdd9",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#645d83",
+       "complementary": "#656900",
+       "harmony": {
+        "analogous": [
+         "#99387a",
+         "#0069a1"
+        ],
+        "complementary": [
+         "#656900"
+        ],
+        "split": [
+         "#805c00",
+         "#1f771c"
+        ],
+        "triadic": [
+         "#9a4a00",
+         "#00755d"
+        ],
+        "square": [
+         "#a83539",
+         "#656900",
+         "#007178"
+        ]
+       },
+       "turn75": "#a53454"
+      },
+      "solid": {
+       "background": "#895af4",
+       "border": "#a98fff",
+       "ink": "#ffffff",
+       "muted": "#e8e8e8",
+       "tonal": "#e9e5ff",
+       "complementary": "#e7f071",
+       "harmony": {
+        "analogous": [
+         "#ffe0f2",
+         "#d4ebff"
+        ],
+        "complementary": [
+         "#e7f071"
+        ],
+        "split": [
+         "#ffe5b4",
+         "#a6fd9f"
+        ],
+        "triadic": [
+         "#ffe3d2",
+         "#74ffd9"
+        ],
+        "square": [
+         "#ffe2df",
+         "#e7f071",
+         "#98f7ff"
+        ]
+       },
+       "turn75": "#ffe1e5"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#d83388",
+      "css": "oklch(0.600 0.212 354.4)",
+      "ink": "#b2006a",
+      "mark": "#df3b8e",
+      "soft": {
+       "background": "#ffdde9",
+       "border": "#d9b5c2",
+       "ink": "#1f1f1f",
+       "muted": "#6e6e6e",
+       "tonal": "#7f5565",
+       "complementary": "#007460",
+       "harmony": {
+        "analogous": [
+         "#a34000",
+         "#7748a7"
+        ],
+        "complementary": [
+         "#007460"
+        ],
+        "split": [
+         "#137822",
+         "#00717a"
+        ],
+        "triadic": [
+         "#626a00",
+         "#006c96"
+        ],
+        "square": [
+         "#7e5d00",
+         "#007460",
+         "#375db8"
+        ]
+       },
+       "turn75": "#8a5600"
+      },
+      "solid": {
+       "background": "#d83388",
+       "border": "#ff64ac",
+       "ink": "#ffffff",
+       "muted": "#e9e9e9",
+       "tonal": "#ffe1eb",
+       "complementary": "#76ffdd",
+       "harmony": {
+        "analogous": [
+         "#ffe3d6",
+         "#efe4ff"
+        ],
+        "complementary": [
+         "#76ffdd"
+        ],
+        "split": [
+         "#a2fea3",
+         "#a2f6ff"
+        ],
+        "triadic": [
+         "#e4f274",
+         "#cfedff"
+        ],
+        "square": [
+         "#ffe6b3",
+         "#76ffdd",
+         "#dee9ff"
+        ]
+       },
+       "turn75": "#ffe5c8"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#008ac4",
+      "css": "oklch(0.600 0.131 237.0)",
+      "ink": "#006b9a",
+      "mark": "#0090cd",
+      "soft": {
+       "background": "#d1ecff",
+       "border": "#a8c5d9",
+       "ink": "#1f1f1f",
+       "muted": "#727172",
+       "tonal": "#426882",
+       "complementary": "#944f00",
+       "harmony": {
+        "analogous": [
+         "#6250b2",
+         "#00736d"
+        ],
+        "complementary": [
+         "#944f00"
+        ],
+        "split": [
+         "#a8372d",
+         "#7b5f00"
+        ],
+        "triadic": [
+         "#a23562",
+         "#5d6c00"
+        ],
+        "square": [
+         "#8f3d8d",
+         "#944f00",
+         "#007830"
+        ]
+       },
+       "turn75": "#81439e"
+      },
+      "solid": {
+       "background": "#008ac4",
+       "border": "#2eb0f3",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#ddf2ff",
+       "complementary": "#ffebdc",
+       "harmony": {
+        "analogous": [
+         "#ededff",
+         "#a0fff5"
+        ],
+        "complementary": [
+         "#ffebdc"
+        ],
+        "split": [
+         "#ffeae7",
+         "#ffedc3"
+        ],
+        "triadic": [
+         "#ffe9ef",
+         "#e4f97d"
+        ],
+        "square": [
+         "#ffe8fe",
+         "#ffebdc",
+         "#b9ffbf"
+        ]
+       },
+       "turn75": "#f7eaff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#718199",
+      "css": "oklch(0.599 0.041 258.4)",
+      "ink": "#55647b",
+      "mark": "#77879f",
+      "soft": {
+       "background": "#e0e9f4",
+       "border": "#b9c2ce",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#5c646d",
+       "complementary": "#007465",
+       "harmony": {
+        "analogous": [
+         "#9c4700",
+         "#7d45a2"
+        ],
+        "complementary": [
+         "#007465"
+        ],
+        "split": [
+         "#007835",
+         "#00707e"
+        ],
+        "triadic": [
+         "#5b6c00",
+         "#006a9d"
+        ],
+        "square": [
+         "#7a6000",
+         "#007465",
+         "#435ab8"
+        ]
+       },
+       "turn75": "#865900"
+      },
+      "solid": {
+       "background": "#718199",
+       "border": "#93a6c1",
+       "ink": "#ffffff",
+       "muted": "#ececec",
+       "tonal": "#e1edff",
+       "complementary": "#ffeac9",
+       "harmony": {
+        "analogous": [
+         "#f3e8ff",
+         "#bcf6ff"
+        ],
+        "complementary": [
+         "#ffeac9"
+        ],
+        "split": [
+         "#ffe8dc",
+         "#f3f271"
+        ],
+        "triadic": [
+         "#ffe7e6",
+         "#b4ff9c"
+        ],
+        "square": [
+         "#ffe6f1",
+         "#ffeac9",
+         "#9cffda"
+        ]
+       },
+       "turn75": "#ffe5f9"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#636363",
+       "complementary": "#007465",
+       "harmony": {
+        "analogous": [
+         "#9c4700",
+         "#7d45a2"
+        ],
+        "complementary": [
+         "#007465"
+        ],
+        "split": [
+         "#007835",
+         "#00707e"
+        ],
+        "triadic": [
+         "#5b6c00",
+         "#006a9d"
+        ],
+        "square": [
+         "#7a6000",
+         "#007465",
+         "#435ab8"
+        ]
+       },
+       "turn75": "#865900"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#a4a4a4",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ededed",
+       "complementary": "#93ffea",
+       "harmony": {
+        "analogous": [
+         "#ffe8db",
+         "#f4e8ff"
+        ],
+        "complementary": [
+         "#93ffea"
+        ],
+        "split": [
+         "#abffbc",
+         "#c1f5ff"
+        ],
+        "triadic": [
+         "#dcf87f",
+         "#dbefff"
+        ],
+        "square": [
+         "#ffebb4",
+         "#93ffea",
+         "#e6ecff"
+        ]
+       },
+       "turn75": "#ffe9cc"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#f00000",
+      "css": "oklch(0.600 0.246 29.2)",
+      "ink": "#bc0000",
+      "mark": "#fb0000",
+      "soft": {
+       "background": "#ffe0da",
+       "border": "#d9b8b2",
+       "ink": "#1f1f1f",
+       "muted": "#6f6f6f",
+       "tonal": "#82564e",
+       "complementary": "#00707f",
+       "harmony": {
+        "analogous": [
+         "#815c00",
+         "#98397d"
+        ],
+        "complementary": [
+         "#00707f"
+        ],
+        "split": [
+         "#007466",
+         "#006a9e"
+        ],
+        "triadic": [
+         "#007837",
+         "#4559b7"
+        ],
+        "square": [
+         "#5a6d00",
+         "#00707f",
+         "#7349aa"
+        ]
+       },
+       "turn75": "#6c6600"
+      },
+      "solid": {
+       "background": "#f00000",
+       "border": "#ff7361",
+       "ink": "#ffffff",
+       "muted": "#ebebeb",
+       "tonal": "#ffe5e0",
+       "complementary": "#b7f5ff",
+       "harmony": {
+        "analogous": [
+         "#ffe8c2",
+         "#ffe3f5"
+        ],
+        "complementary": [
+         "#b7f5ff"
+        ],
+        "split": [
+         "#87ffe7",
+         "#d6eeff"
+        ],
+        "triadic": [
+         "#a2ffb3",
+         "#e3ebff"
+        ],
+        "square": [
+         "#dcf67c",
+         "#b7f5ff",
+         "#eee8ff"
+        ]
+       },
+       "turn75": "#faee6d"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -43465,6 +43933,474 @@
       }
      ],
      "out": "#b7976c"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#895af4",
+      "css": "oklch(0.599 0.219 292.6)",
+      "ink": "#6e38d1",
+      "mark": "#8f61fb",
+      "soft": {
+       "background": "#e8e4ff",
+       "border": "#c1bdd9",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#645d83",
+       "complementary": "#656900",
+       "harmony": {
+        "analogous": [
+         "#99387a",
+         "#0069a1"
+        ],
+        "complementary": [
+         "#656900"
+        ],
+        "split": [
+         "#805c00",
+         "#1f771c"
+        ],
+        "triadic": [
+         "#9a4a00",
+         "#00755d"
+        ],
+        "square": [
+         "#a83539",
+         "#656900",
+         "#007178"
+        ]
+       },
+       "turn75": "#a53454"
+      },
+      "solid": {
+       "background": "#895af4",
+       "border": "#6a23d5",
+       "ink": "#ffffff",
+       "muted": "#e8e8e8",
+       "tonal": "#e9e5ff",
+       "complementary": "#e7f071",
+       "harmony": {
+        "analogous": [
+         "#ffe0f2",
+         "#d4ebff"
+        ],
+        "complementary": [
+         "#e7f071"
+        ],
+        "split": [
+         "#ffe5b4",
+         "#a6fd9f"
+        ],
+        "triadic": [
+         "#ffe3d2",
+         "#74ffd9"
+        ],
+        "square": [
+         "#ffe2df",
+         "#e7f071",
+         "#98f7ff"
+        ]
+       },
+       "turn75": "#ffe1e5"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#d83388",
+      "css": "oklch(0.600 0.212 354.4)",
+      "ink": "#b2006a",
+      "mark": "#df3b8e",
+      "soft": {
+       "background": "#ffdde9",
+       "border": "#d9b5c2",
+       "ink": "#1f1f1f",
+       "muted": "#6e6e6e",
+       "tonal": "#7f5565",
+       "complementary": "#007460",
+       "harmony": {
+        "analogous": [
+         "#a34000",
+         "#7748a7"
+        ],
+        "complementary": [
+         "#007460"
+        ],
+        "split": [
+         "#137822",
+         "#00717a"
+        ],
+        "triadic": [
+         "#626a00",
+         "#006c96"
+        ],
+        "square": [
+         "#7e5d00",
+         "#007460",
+         "#375db8"
+        ]
+       },
+       "turn75": "#8a5600"
+      },
+      "solid": {
+       "background": "#d83388",
+       "border": "#a90064",
+       "ink": "#ffffff",
+       "muted": "#e9e9e9",
+       "tonal": "#ffe1eb",
+       "complementary": "#76ffdd",
+       "harmony": {
+        "analogous": [
+         "#ffe3d6",
+         "#efe4ff"
+        ],
+        "complementary": [
+         "#76ffdd"
+        ],
+        "split": [
+         "#a2fea3",
+         "#a2f6ff"
+        ],
+        "triadic": [
+         "#e4f274",
+         "#cfedff"
+        ],
+        "square": [
+         "#ffe6b3",
+         "#76ffdd",
+         "#dee9ff"
+        ]
+       },
+       "turn75": "#ffe5c8"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#008ac4",
+      "css": "oklch(0.600 0.131 237.0)",
+      "ink": "#006b9a",
+      "mark": "#0090cd",
+      "soft": {
+       "background": "#d1ecff",
+       "border": "#a8c5d9",
+       "ink": "#1f1f1f",
+       "muted": "#727172",
+       "tonal": "#426882",
+       "complementary": "#944f00",
+       "harmony": {
+        "analogous": [
+         "#6250b2",
+         "#00736d"
+        ],
+        "complementary": [
+         "#944f00"
+        ],
+        "split": [
+         "#a8372d",
+         "#7b5f00"
+        ],
+        "triadic": [
+         "#a23562",
+         "#5d6c00"
+        ],
+        "square": [
+         "#8f3d8d",
+         "#944f00",
+         "#007830"
+        ]
+       },
+       "turn75": "#81439e"
+      },
+      "solid": {
+       "background": "#008ac4",
+       "border": "#006591",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#ddf2ff",
+       "complementary": "#ffebdc",
+       "harmony": {
+        "analogous": [
+         "#ededff",
+         "#a0fff5"
+        ],
+        "complementary": [
+         "#ffebdc"
+        ],
+        "split": [
+         "#ffeae7",
+         "#ffedc3"
+        ],
+        "triadic": [
+         "#ffe9ef",
+         "#e4f97d"
+        ],
+        "square": [
+         "#ffe8fe",
+         "#ffebdc",
+         "#b9ffbf"
+        ]
+       },
+       "turn75": "#f7eaff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#718199",
+      "css": "oklch(0.599 0.041 258.4)",
+      "ink": "#55647b",
+      "mark": "#77879f",
+      "soft": {
+       "background": "#e0e9f4",
+       "border": "#b9c2ce",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#5c646d",
+       "complementary": "#007465",
+       "harmony": {
+        "analogous": [
+         "#9c4700",
+         "#7d45a2"
+        ],
+        "complementary": [
+         "#007465"
+        ],
+        "split": [
+         "#007835",
+         "#00707e"
+        ],
+        "triadic": [
+         "#5b6c00",
+         "#006a9d"
+        ],
+        "square": [
+         "#7a6000",
+         "#007465",
+         "#435ab8"
+        ]
+       },
+       "turn75": "#865900"
+      },
+      "solid": {
+       "background": "#718199",
+       "border": "#4e5e77",
+       "ink": "#ffffff",
+       "muted": "#ececec",
+       "tonal": "#e1edff",
+       "complementary": "#ffeac9",
+       "harmony": {
+        "analogous": [
+         "#f3e8ff",
+         "#bcf6ff"
+        ],
+        "complementary": [
+         "#ffeac9"
+        ],
+        "split": [
+         "#ffe8dc",
+         "#f3f271"
+        ],
+        "triadic": [
+         "#ffe7e6",
+         "#b4ff9c"
+        ],
+        "square": [
+         "#ffe6f1",
+         "#ffeac9",
+         "#9cffda"
+        ]
+       },
+       "turn75": "#ffe5f9"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#636363",
+       "complementary": "#007465",
+       "harmony": {
+        "analogous": [
+         "#9c4700",
+         "#7d45a2"
+        ],
+        "complementary": [
+         "#007465"
+        ],
+        "split": [
+         "#007835",
+         "#00707e"
+        ],
+        "triadic": [
+         "#5b6c00",
+         "#006a9d"
+        ],
+        "square": [
+         "#7a6000",
+         "#007465",
+         "#435ab8"
+        ]
+       },
+       "turn75": "#865900"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#5d5d5d",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ededed",
+       "complementary": "#93ffea",
+       "harmony": {
+        "analogous": [
+         "#ffe8db",
+         "#f4e8ff"
+        ],
+        "complementary": [
+         "#93ffea"
+        ],
+        "split": [
+         "#abffbc",
+         "#c1f5ff"
+        ],
+        "triadic": [
+         "#dcf87f",
+         "#dbefff"
+        ],
+        "square": [
+         "#ffebb4",
+         "#93ffea",
+         "#e6ecff"
+        ]
+       },
+       "turn75": "#ffe9cc"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#f00000",
+      "css": "oklch(0.600 0.246 29.2)",
+      "ink": "#bc0000",
+      "mark": "#fb0000",
+      "soft": {
+       "background": "#ffe0da",
+       "border": "#d9b8b2",
+       "ink": "#1f1f1f",
+       "muted": "#6f6f6f",
+       "tonal": "#82564e",
+       "complementary": "#00707f",
+       "harmony": {
+        "analogous": [
+         "#815c00",
+         "#98397d"
+        ],
+        "complementary": [
+         "#00707f"
+        ],
+        "split": [
+         "#007466",
+         "#006a9e"
+        ],
+        "triadic": [
+         "#007837",
+         "#4559b7"
+        ],
+        "square": [
+         "#5a6d00",
+         "#00707f",
+         "#7349aa"
+        ]
+       },
+       "turn75": "#6c6600"
+      },
+      "solid": {
+       "background": "#f00000",
+       "border": "#b20000",
+       "ink": "#ffffff",
+       "muted": "#ebebeb",
+       "tonal": "#ffe5e0",
+       "complementary": "#b7f5ff",
+       "harmony": {
+        "analogous": [
+         "#ffe8c2",
+         "#ffe3f5"
+        ],
+        "complementary": [
+         "#b7f5ff"
+        ],
+        "split": [
+         "#87ffe7",
+         "#d6eeff"
+        ],
+        "triadic": [
+         "#a2ffb3",
+         "#e3ebff"
+        ],
+        "square": [
+         "#dcf67c",
+         "#b7f5ff",
+         "#eee8ff"
+        ]
+       },
+       "turn75": "#faee6d"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -65199,6 +66135,474 @@
       }
      ],
      "out": "#b7976c"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#8f61fb",
+      "css": "oklch(0.620 0.219 292.6)",
+      "ink": "#c0b0ff",
+      "mark": "#9973ff",
+      "soft": {
+       "background": "#372169",
+       "border": "#5b4598",
+       "ink": "#ffffff",
+       "muted": "#bbbbbb",
+       "tonal": "#bfb1ff",
+       "complementary": "#c0c745",
+       "harmony": {
+        "analogous": [
+         "#ff99d9",
+         "#7bc6ff"
+        ],
+        "complementary": [
+         "#c0c745"
+        ],
+        "split": [
+         "#edb333",
+         "#81d67a"
+        ],
+        "triadic": [
+         "#ffa56c",
+         "#20dcb3"
+        ],
+        "square": [
+         "#ffa19d",
+         "#c0c745",
+         "#00d7e4"
+        ]
+       },
+       "turn75": "#ff9fb1"
+      },
+      "solid": {
+       "background": "#8f61fb",
+       "border": "#af98ff",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#eeeaff",
+       "complementary": "#ebf576",
+       "harmony": {
+        "analogous": [
+         "#ffe6f4",
+         "#dcefff"
+        ],
+        "complementary": [
+         "#ebf576"
+        ],
+        "split": [
+         "#ffeac5",
+         "#b3ffac"
+        ],
+        "triadic": [
+         "#ffe9db",
+         "#9cffe1"
+        ],
+        "square": [
+         "#ffe8e6",
+         "#ebf576",
+         "#aff9ff"
+        ]
+       },
+       "turn75": "#ffe7ea"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#df3b8e",
+      "css": "oklch(0.620 0.211 354.3)",
+      "ink": "#ff99c3",
+      "mark": "#ed499a",
+      "soft": {
+       "background": "#5c0d37",
+       "border": "#8a325c",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#ff9ec6",
+       "complementary": "#14dcb6",
+       "harmony": {
+        "analogous": [
+         "#ffa57d",
+         "#d0abff"
+        ],
+        "complementary": [
+         "#14dcb6"
+        ],
+        "split": [
+         "#7dd67d",
+         "#00d6e6"
+        ],
+        "triadic": [
+         "#bdc848",
+         "#66caff"
+        ],
+        "square": [
+         "#ebb432",
+         "#14dcb6",
+         "#9dbdff"
+        ]
+       },
+       "turn75": "#fbaa41"
+      },
+      "solid": {
+       "background": "#df3b8e",
+       "border": "#ff73b2",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ffe7ef",
+       "complementary": "#9bffe3",
+       "harmony": {
+        "analogous": [
+         "#ffe8de",
+         "#f2e9ff"
+        ],
+        "complementary": [
+         "#9bffe3"
+        ],
+        "split": [
+         "#b2ffb1",
+         "#b5f8ff"
+        ],
+        "triadic": [
+         "#e8f678",
+         "#d9f0ff"
+        ],
+        "square": [
+         "#ffebc2",
+         "#9bffe3",
+         "#e4edff"
+        ]
+       },
+       "turn75": "#ffe9d2"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#0090cd",
+      "css": "oklch(0.619 0.136 237.3)",
+      "ink": "#6fc9ff",
+      "mark": "#009ddf",
+      "soft": {
+       "background": "#003752",
+       "border": "#215878",
+       "ink": "#ffffff",
+       "muted": "#bdbdbd",
+       "tonal": "#84c7f2",
+       "complementary": "#ffa862",
+       "harmony": {
+        "analogous": [
+         "#bab4ff",
+         "#00dace"
+        ],
+        "complementary": [
+         "#ffa862"
+        ],
+        "split": [
+         "#ffa498",
+         "#e6b731"
+        ],
+        "triadic": [
+         "#ffa0c1",
+         "#b6ca4e"
+        ],
+        "square": [
+         "#f59ef3",
+         "#ffa862",
+         "#74d884"
+        ]
+       },
+       "turn75": "#dfa6ff"
+      },
+      "solid": {
+       "background": "#0090cd",
+       "border": "#2fb7fd",
+       "ink": "#ffffff",
+       "muted": "#f3f3f3",
+       "tonal": "#e6f5ff",
+       "complementary": "#fff0e6",
+       "harmony": {
+        "analogous": [
+         "#f2f2ff",
+         "#befff8"
+        ],
+        "complementary": [
+         "#fff0e6"
+        ],
+        "split": [
+         "#fff0ed",
+         "#fff2d2"
+        ],
+        "triadic": [
+         "#ffeff3",
+         "#e9fd82"
+        ],
+        "square": [
+         "#ffeefe",
+         "#fff0e6",
+         "#ceffd2"
+        ]
+       },
+       "turn75": "#f9f0ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#77879f",
+      "css": "oklch(0.619 0.041 258.4)",
+      "ink": "#aebfd8",
+      "mark": "#8394ac",
+      "soft": {
+       "background": "#2c343f",
+       "border": "#4a5461",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#a5c0e5",
+       "complementary": "#f4af38",
+       "harmony": {
+        "analogous": [
+         "#d4aaff",
+         "#00d6e9"
+        ],
+        "complementary": [
+         "#f4af38"
+        ],
+        "split": [
+         "#ffa67a",
+         "#cac33d"
+        ],
+        "triadic": [
+         "#ffa2a6",
+         "#8fd46f"
+        ],
+        "square": [
+         "#ff9cd2",
+         "#f4af38",
+         "#3cdca8"
+        ]
+       },
+       "turn75": "#f99bed"
+      },
+      "solid": {
+       "background": "#77879f",
+       "border": "#99acc7",
+       "ink": "#ffffff",
+       "muted": "#f1f1f1",
+       "tonal": "#e8f2ff",
+       "complementary": "#ffefd5",
+       "harmony": {
+        "analogous": [
+         "#f6eeff",
+         "#cef8ff"
+        ],
+        "complementary": [
+         "#ffefd5"
+        ],
+        "split": [
+         "#ffede4",
+         "#f8f776"
+        ],
+        "triadic": [
+         "#ffedec",
+         "#c9ffb8"
+        ],
+        "square": [
+         "#ffecf4",
+         "#ffefd5",
+         "#b9ffe3"
+        ]
+       },
+       "turn75": "#ffebfa"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#868686",
+      "css": "oklch(0.620 0.000 0.0)",
+      "ink": "#bebebe",
+      "mark": "#929292",
+      "soft": {
+       "background": "#353233",
+       "border": "#565354",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#c0bcbe",
+       "complementary": "#00dbc1",
+       "harmony": {
+        "analogous": [
+         "#ffa672",
+         "#daa7ff"
+        ],
+        "complementary": [
+         "#00dbc1"
+        ],
+        "split": [
+         "#6ed889",
+         "#00d5ef"
+        ],
+        "triadic": [
+         "#b2cb52",
+         "#76c7ff"
+        ],
+        "square": [
+         "#e3b831",
+         "#00dbc1",
+         "#a4bbff"
+        ]
+       },
+       "turn75": "#f5ae39"
+      },
+      "solid": {
+       "background": "#868686",
+       "border": "#ababab",
+       "ink": "#ffffff",
+       "muted": "#f1f1f1",
+       "tonal": "#f1f1f1",
+       "complementary": "#b4ffef",
+       "harmony": {
+        "analogous": [
+         "#ffeee4",
+         "#f7edff"
+        ],
+        "complementary": [
+         "#b4ffef"
+        ],
+        "split": [
+         "#c3ffce",
+         "#cff8ff"
+        ],
+        "triadic": [
+         "#e1fd84",
+         "#e3f3ff"
+        ],
+        "square": [
+         "#fff0c6",
+         "#b4ffef",
+         "#ebf1ff"
+        ]
+       },
+       "turn75": "#ffefd9"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#fb0000",
+      "css": "oklch(0.620 0.255 29.2)",
+      "ink": "#ffa193",
+      "mark": "#ff4233",
+      "soft": {
+       "background": "#660000",
+       "border": "#952a20",
+       "ink": "#ffffff",
+       "muted": "#bdbdbd",
+       "tonal": "#ffa597",
+       "complementary": "#00d5ed",
+       "harmony": {
+        "analogous": [
+         "#f1b135",
+         "#ff9ce1"
+        ],
+        "complementary": [
+         "#00d5ed"
+        ],
+        "split": [
+         "#00dcc0",
+         "#74c8ff"
+        ],
+        "triadic": [
+         "#70d887",
+         "#a4bbff"
+        ],
+        "square": [
+         "#b3cb50",
+         "#00d5ed",
+         "#cab0ff"
+        ]
+       },
+       "turn75": "#cec23a"
+      },
+      "solid": {
+       "background": "#fb0000",
+       "border": "#ff806f",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#ffebe7",
+       "complementary": "#c9f7ff",
+       "harmony": {
+        "analogous": [
+         "#ffedcf",
+         "#ffe9f7"
+        ],
+        "complementary": [
+         "#c9f7ff"
+        ],
+        "split": [
+         "#a9ffec",
+         "#dff2ff"
+        ],
+        "triadic": [
+         "#baffc6",
+         "#e9efff"
+        ],
+        "square": [
+         "#e1fb81",
+         "#c9f7ff",
+         "#f2edff"
+        ]
+       },
+       "turn75": "#fef371"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -87438,6 +88842,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6867fe",
+      "css": "oklch(0.600 0.218 277.8)",
+      "ink": "#4f45db",
+      "mark": "#6d70ff",
+      "soft": {
+       "background": "#e2e6ff",
+       "border": "#bbbfd9",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#5b6085",
+       "complementary": "#736300",
+       "accent": "#007272",
+       "harmony": {
+        "analogous": [
+         "#8f3d8d",
+         "#006d8f"
+        ],
+        "complementary": [
+         "#736300"
+        ],
+        "split": [
+         "#8b5500",
+         "#4c7000"
+        ],
+        "triadic": [
+         "#a73b13",
+         "#007649"
+        ],
+        "square": [
+         "#a63452",
+         "#736300",
+         "#00736d"
+        ]
+       },
+       "turn75": "#a0356a"
+      },
+      "solid": {
+       "background": "#6867fe",
+       "border": "#4b36df",
+       "ink": "#ffffff",
+       "muted": "#eaeaea",
+       "tonal": "#e5e8ff",
+       "complementary": "#ffea82",
+       "accent": "#7ffdfc",
+       "harmony": {
+        "analogous": [
+         "#ffe0fd",
+         "#cbefff"
+        ],
+        "complementary": [
+         "#ffea82"
+        ],
+        "split": [
+         "#ffe5ca",
+         "#c9f988"
+        ],
+        "triadic": [
+         "#ffe4db",
+         "#91ffc1"
+        ],
+        "square": [
+         "#ffe3e7",
+         "#ffea82",
+         "#6cfff3"
+        ]
+       },
+       "turn75": "#ffe2ed"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#cb3ba8",
+      "css": "oklch(0.599 0.212 339.3)",
+      "ink": "#a90c89",
+      "mark": "#d242af",
+      "soft": {
+       "background": "#ffdcf3",
+       "border": "#d9b4cd",
+       "ink": "#1f1f1f",
+       "muted": "#6e6e6e",
+       "tonal": "#7b556f",
+       "complementary": "#00764a",
+       "accent": "#007272",
+       "harmony": {
+        "analogous": [
+         "#a8372d",
+         "#6350b2"
+        ],
+        "complementary": [
+         "#00764a"
+        ],
+        "split": [
+         "#4c7100",
+         "#00736d"
+        ],
+        "triadic": [
+         "#736300",
+         "#006f86"
+        ],
+        "square": [
+         "#8b5500",
+         "#00764a",
+         "#0066ad"
+        ]
+       },
+       "turn75": "#984b00"
+      },
+      "solid": {
+       "background": "#cb3ba8",
+       "border": "#a10082",
+       "ink": "#ffffff",
+       "muted": "#e8e8e8",
+       "tonal": "#ffdff3",
+       "complementary": "#83ffc0",
+       "accent": "#7dfbfa",
+       "harmony": {
+        "analogous": [
+         "#ffe2dc",
+         "#e8e6ff"
+        ],
+        "complementary": [
+         "#83ffc0"
+        ],
+        "split": [
+         "#c4f888",
+         "#52fff5"
+        ],
+        "triadic": [
+         "#ffe969",
+         "#bff0ff"
+        ],
+        "square": [
+         "#ffe4c6",
+         "#83ffc0",
+         "#d7eaff"
+        ]
+       },
+       "turn75": "#ffe3d1"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#008eb0",
+      "css": "oklch(0.600 0.111 222.6)",
+      "ink": "#006e89",
+      "mark": "#0095b8",
+      "soft": {
+       "background": "#c6f0ff",
+       "border": "#9cc9d9",
+       "ink": "#1f1f1f",
+       "muted": "#737373",
+       "tonal": "#376b7d",
+       "complementary": "#a63c04",
+       "accent": "#007272",
+       "harmony": {
+        "analogous": [
+         "#4659b7",
+         "#00755c"
+        ],
+        "complementary": [
+         "#a63c04"
+        ],
+        "split": [
+         "#a6344d",
+         "#895700"
+        ],
+        "triadic": [
+         "#99397b",
+         "#706400"
+        ],
+        "square": [
+         "#7f44a0",
+         "#a63c04",
+         "#457200"
+        ]
+       },
+       "turn75": "#6d4cad"
+      },
+      "solid": {
+       "background": "#008eb0",
+       "border": "#006882",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#d6f4ff",
+       "complementary": "#ffebe3",
+       "accent": "#9ffffe",
+       "harmony": {
+        "analogous": [
+         "#eaefff",
+         "#adffe5"
+        ],
+        "complementary": [
+         "#ffebe3"
+        ],
+        "split": [
+         "#ffebec",
+         "#ffedd6"
+        ],
+        "triadic": [
+         "#ffe9f6",
+         "#fff27f"
+        ],
+        "square": [
+         "#f7ebff",
+         "#ffebe3",
+         "#c7ff9c"
+        ]
+       },
+       "turn75": "#f1edff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6b8497",
+      "css": "oklch(0.601 0.041 241.1)",
+      "ink": "#4f6679",
+      "mark": "#718a9d",
+      "soft": {
+       "background": "#deeaf3",
+       "border": "#b6c3cd",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#5a656d",
+       "complementary": "#a73447",
+       "accent": "#007272",
+       "harmony": {
+        "analogous": [
+         "#0068a5",
+         "#127822"
+        ],
+        "complementary": [
+         "#a73447"
+        ],
+        "split": [
+         "#9b3877",
+         "#a24100"
+        ],
+        "triadic": [
+         "#82439d",
+         "#865900"
+        ],
+        "square": [
+         "#5d52b4",
+         "#a73447",
+         "#6d6600"
+        ]
+       },
+       "turn75": "#435ab8"
+      },
+      "solid": {
+       "background": "#6b8497",
+       "border": "#476175",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#dcf0ff",
+       "complementary": "#ffe9d6",
+       "accent": "#8bfffe",
+       "harmony": {
+        "analogous": [
+         "#edebff",
+         "#8ffff9"
+        ],
+        "complementary": [
+         "#ffe9d6"
+        ],
+        "split": [
+         "#ffe8e3",
+         "#ffecb3"
+        ],
+        "triadic": [
+         "#ffe7ec",
+         "#dbf981"
+        ],
+        "square": [
+         "#ffe6fb",
+         "#ffe9d6",
+         "#adffc1"
+        ]
+       },
+       "turn75": "#f8e8ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#636363",
+       "complementary": "#a73447",
+       "accent": "#007272",
+       "harmony": {
+        "analogous": [
+         "#0068a5",
+         "#127822"
+        ],
+        "complementary": [
+         "#a73447"
+        ],
+        "split": [
+         "#9b3877",
+         "#a24100"
+        ],
+        "triadic": [
+         "#82439d",
+         "#865900"
+        ],
+        "square": [
+         "#5d52b4",
+         "#a73447",
+         "#6d6600"
+        ]
+       },
+       "turn75": "#435ab8"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#5d5d5d",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ededed",
+       "complementary": "#ffe7e8",
+       "accent": "#85fffe",
+       "harmony": {
+        "analogous": [
+         "#dcefff",
+         "#afffb0"
+        ],
+        "complementary": [
+         "#ffe7e8"
+        ],
+        "split": [
+         "#ffe6f3",
+         "#ffe8dd"
+        ],
+        "triadic": [
+         "#f7e7ff",
+         "#ffe9cc"
+        ],
+        "square": [
+         "#eaebff",
+         "#ffe7e8",
+         "#faf06e"
+        ]
+       },
+       "turn75": "#e6ecff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#d05400",
+      "css": "oklch(0.600 0.173 44.4)",
+      "ink": "#a34000",
+      "mark": "#da5800",
+      "soft": {
+       "background": "#ffe1d4",
+       "border": "#d9b9ac",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#805847",
+       "complementary": "#006e8c",
+       "accent": "#007272",
+       "harmony": {
+        "analogous": [
+         "#766200",
+         "#a03568"
+        ],
+        "complementary": [
+         "#006e8c"
+        ],
+        "split": [
+         "#007272",
+         "#1662b6"
+        ],
+        "triadic": [
+         "#007654",
+         "#5d52b4"
+        ],
+        "square": [
+         "#3b7400",
+         "#006e8c",
+         "#82439d"
+        ]
+       },
+       "turn75": "#5b6c00"
+      },
+      "solid": {
+       "background": "#d05400",
+       "border": "#9a3c00",
+       "ink": "#ffffff",
+       "muted": "#eaeaea",
+       "tonal": "#ffe5d9",
+       "complementary": "#caf0ff",
+       "accent": "#7ffdfc",
+       "harmony": {
+        "analogous": [
+         "#ffea9c",
+         "#ffe3ed"
+        ],
+        "complementary": [
+         "#caf0ff"
+        ],
+        "split": [
+         "#68fffe",
+         "#dcecff"
+        ],
+        "triadic": [
+         "#8fffcf",
+         "#e8e8ff"
+        ],
+        "square": [
+         "#bbfc93",
+         "#caf0ff",
+         "#f6e4ff"
+        ]
+       },
+       "turn75": "#dcf57c"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -109678,6 +111562,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#aa55e9",
+      "css": "oklch(0.620 0.218 307.6)",
+      "ink": "#d5a6ff",
+      "mark": "#b762f7",
+      "soft": {
+       "background": "#441b61",
+       "border": "#6b3e8f",
+       "ink": "#ffffff",
+       "muted": "#bbbbbb",
+       "tonal": "#d6a8ff",
+       "complementary": "#a2d05f",
+       "accent": "#f7ad3b",
+       "harmony": {
+        "analogous": [
+         "#ff9dbf",
+         "#95c0ff"
+        ],
+        "complementary": [
+         "#a2d05f"
+        ],
+        "split": [
+         "#d8be34",
+         "#58da98"
+        ],
+        "triadic": [
+         "#fca942",
+         "#00dace"
+        ],
+        "square": [
+         "#ffa386",
+         "#a2d05f",
+         "#00d3fb"
+        ]
+       },
+       "turn75": "#ffa19c"
+      },
+      "solid": {
+       "background": "#aa55e9",
+       "border": "#c989ff",
+       "ink": "#ffffff",
+       "muted": "#ececec",
+       "tonal": "#f3e8ff",
+       "complementary": "#cbfb89",
+       "accent": "#ffe9cc",
+       "harmony": {
+        "analogous": [
+         "#ffe6ed",
+         "#e0edff"
+        ],
+        "complementary": [
+         "#cbfb89"
+        ],
+        "split": [
+         "#ffed96",
+         "#a3ffc9"
+        ],
+        "triadic": [
+         "#ffe8d2",
+         "#89fff4"
+        ],
+        "square": [
+         "#ffe7df",
+         "#cbfb89",
+         "#c8f3ff"
+        ]
+       },
+       "turn75": "#ffe7e5"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#e7376a",
+      "css": "oklch(0.619 0.212 9.4)",
+      "ink": "#ff9dad",
+      "mark": "#f64776",
+      "soft": {
+       "background": "#600b26",
+       "border": "#8e2f46",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#ffa1b0",
+       "complementary": "#00dad0",
+       "accent": "#f7ad3b",
+       "harmony": {
+        "analogous": [
+         "#ffa75b",
+         "#eaa0fe"
+        ],
+        "complementary": [
+         "#00dad0"
+        ],
+        "split": [
+         "#54db9b",
+         "#00d3fd"
+        ],
+        "triadic": [
+         "#9fd062",
+         "#88c3ff"
+        ],
+        "square": [
+         "#d6bf36",
+         "#00dad0",
+         "#b0b7ff"
+        ]
+       },
+       "turn75": "#ebb432"
+      },
+      "solid": {
+       "background": "#e7376a",
+       "border": "#ff7994",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ffe8ea",
+       "complementary": "#91fff7",
+       "accent": "#ffeace",
+       "harmony": {
+        "analogous": [
+         "#ffe9d8",
+         "#fae7ff"
+        ],
+        "complementary": [
+         "#91fff7"
+        ],
+        "split": [
+         "#a8ffcf",
+         "#cef3ff"
+        ],
+        "triadic": [
+         "#c9fd8d",
+         "#dfefff"
+        ],
+        "square": [
+         "#ffee8e",
+         "#91fff7",
+         "#e9ecff"
+        ]
+       },
+       "turn75": "#ffebc2"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#0095b8",
+      "css": "oklch(0.621 0.115 222.2)",
+      "ink": "#27d1ff",
+      "mark": "#00a2c8",
+      "soft": {
+       "background": "#003949",
+       "border": "#225a6d",
+       "ink": "#ffffff",
+       "muted": "#bdbdbd",
+       "tonal": "#85c9e3",
+       "complementary": "#ffa782",
+       "accent": "#f7ae3b",
+       "harmony": {
+        "analogous": [
+         "#a9baff",
+         "#19dcb5"
+        ],
+        "complementary": [
+         "#ffa782"
+        ],
+        "split": [
+         "#ffa3ac",
+         "#f8ad3c"
+        ],
+        "triadic": [
+         "#ff9dd8",
+         "#cfc13a"
+        ],
+        "square": [
+         "#e0a6ff",
+         "#ffa782",
+         "#96d269"
+        ]
+       },
+       "turn75": "#c9b0ff"
+      },
+      "solid": {
+       "background": "#0095b8",
+       "border": "#30bce4",
+       "ink": "#ffffff",
+       "muted": "#f4f4f4",
+       "tonal": "#e3f8ff",
+       "complementary": "#fff1ec",
+       "accent": "#fff2e1",
+       "harmony": {
+        "analogous": [
+         "#f0f4ff",
+         "#caffed"
+        ],
+        "complementary": [
+         "#fff1ec"
+        ],
+        "split": [
+         "#fff1f2",
+         "#fff2e1"
+        ],
+        "triadic": [
+         "#fff0f8",
+         "#fff6ac"
+        ],
+        "square": [
+         "#f9f1ff",
+         "#fff1ec",
+         "#daffbe"
+        ]
+       },
+       "turn75": "#f6f2ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#7d859f",
+      "css": "oklch(0.619 0.040 271.7)",
+      "ink": "#b4bdd9",
+      "mark": "#8991ac",
+      "soft": {
+       "background": "#2f333f",
+       "border": "#4e5361",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#afbce5",
+       "complementary": "#e2b931",
+       "accent": "#f7ad3b",
+       "harmony": {
+        "analogous": [
+         "#ec9ffc",
+         "#01d2ff"
+        ],
+        "complementary": [
+         "#e2b931"
+        ],
+        "split": [
+         "#ffa756",
+         "#b0cc53"
+        ],
+        "triadic": [
+         "#ffa493",
+         "#6cd98a"
+        ],
+        "square": [
+         "#ff9fbc",
+         "#e2b931",
+         "#00dbc2"
+        ]
+       },
+       "turn75": "#ff9cd4"
+      },
+      "solid": {
+       "background": "#7d859f",
+       "border": "#a0aac7",
+       "ink": "#ffffff",
+       "muted": "#f1f1f1",
+       "tonal": "#ecf0ff",
+       "complementary": "#fff0c1",
+       "accent": "#ffeed7",
+       "harmony": {
+        "analogous": [
+         "#fcebff",
+         "#d9f5ff"
+        ],
+        "complementary": [
+         "#fff0c1"
+        ],
+        "split": [
+         "#ffeedf",
+         "#dcfd85"
+        ],
+        "triadic": [
+         "#ffede9",
+         "#c0ffcf"
+        ],
+        "square": [
+         "#ffecf0",
+         "#fff0c1",
+         "#b1fff1"
+        ]
+       },
+       "turn75": "#ffebf5"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#868686",
+      "css": "oklch(0.620 0.000 0.0)",
+      "ink": "#bebebe",
+      "mark": "#929292",
+      "soft": {
+       "background": "#363232",
+       "border": "#585353",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#c1bcbc",
+       "complementary": "#8fc1ff",
+       "accent": "#f7ad3b",
+       "harmony": {
+        "analogous": [
+         "#aace58",
+         "#ffa39c"
+        ],
+        "complementary": [
+         "#8fc1ff"
+        ],
+        "split": [
+         "#36d0ff",
+         "#b5b5ff"
+        ],
+        "triadic": [
+         "#00d9d7",
+         "#e1a4ff"
+        ],
+        "square": [
+         "#45dba3",
+         "#8fc1ff",
+         "#ff9bd7"
+        ]
+       },
+       "turn75": "#71d887"
+      },
+      "solid": {
+       "background": "#868686",
+       "border": "#ababab",
+       "ink": "#ffffff",
+       "muted": "#f1f1f1",
+       "tonal": "#f1f1f1",
+       "complementary": "#e7f2ff",
+       "accent": "#ffefda",
+       "harmony": {
+        "analogous": [
+         "#d9fe89",
+         "#ffedeb"
+        ],
+        "complementary": [
+         "#e7f2ff"
+        ],
+        "split": [
+         "#dbf5ff",
+         "#eff0ff"
+        ],
+        "triadic": [
+         "#adfffd",
+         "#f8edff"
+        ],
+        "square": [
+         "#bcffdf",
+         "#e7f2ff",
+         "#ffecf6"
+        ]
+       },
+       "turn75": "#c3ffcc"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#da5800",
+      "css": "oklch(0.621 0.180 44.2)",
+      "ink": "#ffa47b",
+      "mark": "#ed6000",
+      "soft": {
+       "background": "#581f00",
+       "border": "#823f1f",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#ffa57d",
+       "complementary": "#3ad0ff",
+       "accent": "#f7ad3b",
+       "harmony": {
+        "analogous": [
+         "#ddbb32",
+         "#ff9ec5"
+        ],
+        "complementary": [
+         "#3ad0ff"
+        ],
+        "split": [
+         "#00d9d8",
+         "#90c1ff"
+        ],
+        "triadic": [
+         "#43dca4",
+         "#b6b5ff"
+        ],
+        "square": [
+         "#94d36b",
+         "#3ad0ff",
+         "#e1a4ff"
+        ]
+       },
+       "turn75": "#b3cb51"
+      },
+      "solid": {
+       "background": "#da5800",
+       "border": "#ff8349",
+       "ink": "#ffffff",
+       "muted": "#efeeee",
+       "tonal": "#ffeae2",
+       "complementary": "#d6f3ff",
+       "accent": "#ffecd3",
+       "harmony": {
+        "analogous": [
+         "#ffeeb1",
+         "#ffe9f0"
+        ],
+        "complementary": [
+         "#d6f3ff"
+        ],
+        "split": [
+         "#9afffd",
+         "#e3f0ff"
+        ],
+        "triadic": [
+         "#adffda",
+         "#ecedff"
+        ],
+        "square": [
+         "#c3ff9d",
+         "#d6f3ff",
+         "#f8eaff"
+        ]
+       },
+       "turn75": "#e0fa80"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -131917,6 +134281,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#4333ca",
+      "css": "oklch(0.450 0.219 277.6)",
+      "ink": "#e9edff",
+      "mark": "#aeb8ff",
+      "soft": {
+       "background": "#e2e6ff",
+       "border": "#ffffff",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#5b6085",
+       "complementary": "#736300",
+       "accent": "#356e6d",
+       "harmony": {
+        "analogous": [
+         "#8f3d8d",
+         "#006d8f"
+        ],
+        "complementary": [
+         "#736300"
+        ],
+        "split": [
+         "#8b5500",
+         "#4c7000"
+        ],
+        "triadic": [
+         "#a73b13",
+         "#007649"
+        ],
+        "square": [
+         "#a63452",
+         "#736300",
+         "#00736d"
+        ]
+       },
+       "turn75": "#a0356a"
+      },
+      "solid": {
+       "background": "#4333ca",
+       "border": "#2b0099",
+       "ink": "#ffffff",
+       "muted": "#cdcdcd",
+       "tonal": "#c1caff",
+       "complementary": "#e6cc46",
+       "accent": "#9dd7d5",
+       "harmony": {
+        "analogous": [
+         "#ffb3fd",
+         "#7bd8ff"
+        ],
+        "complementary": [
+         "#e6cc46"
+        ],
+        "split": [
+         "#ffc07c",
+         "#addb6a"
+        ],
+        "triadic": [
+         "#ffbda8",
+         "#63e4a0"
+        ],
+        "square": [
+         "#ffbbc6",
+         "#e6cc46",
+         "#00e3d6"
+        ]
+       },
+       "turn75": "#ffb9d6"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#940078",
+      "css": "oklch(0.451 0.197 339.2)",
+      "ink": "#ffe8f6",
+      "mark": "#ff9ce0",
+      "soft": {
+       "background": "#ffdcf3",
+       "border": "#ffffff",
+       "ink": "#1f1f1f",
+       "muted": "#6e6e6e",
+       "tonal": "#7b556f",
+       "complementary": "#00764a",
+       "accent": "#356e6d",
+       "harmony": {
+        "analogous": [
+         "#a8372d",
+         "#6350b2"
+        ],
+        "complementary": [
+         "#00764a"
+        ],
+        "split": [
+         "#4c7100",
+         "#00736d"
+        ],
+        "triadic": [
+         "#736300",
+         "#006f86"
+        ],
+        "square": [
+         "#8b5500",
+         "#00764a",
+         "#0066ad"
+        ]
+       },
+       "turn75": "#984b00"
+      },
+      "solid": {
+       "background": "#940078",
+       "border": "#60004d",
+       "ink": "#ffffff",
+       "muted": "#cecece",
+       "tonal": "#ffb9e8",
+       "complementary": "#60e5a4",
+       "accent": "#9ed9d6",
+       "harmony": {
+        "analogous": [
+         "#ffbfb4",
+         "#cec8ff"
+        ],
+        "complementary": [
+         "#60e5a4"
+        ],
+        "split": [
+         "#abdd6e",
+         "#00e5db"
+        ],
+        "triadic": [
+         "#e6ce49",
+         "#61ddff"
+        ],
+        "square": [
+         "#ffc37d",
+         "#60e5a4",
+         "#a7d2ff"
+        ]
+       },
+       "turn75": "#ffc198"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#005f77",
+      "css": "oklch(0.450 0.084 222.8)",
+      "ink": "#d3f3ff",
+      "mark": "#00ccfa",
+      "soft": {
+       "background": "#c6f0ff",
+       "border": "#ffffff",
+       "ink": "#1f1f1f",
+       "muted": "#737373",
+       "tonal": "#376b7d",
+       "complementary": "#a63c04",
+       "accent": "#356e6d",
+       "harmony": {
+        "analogous": [
+         "#4659b7",
+         "#00755c"
+        ],
+        "complementary": [
+         "#a63c04"
+        ],
+        "split": [
+         "#a6344d",
+         "#895700"
+        ],
+        "triadic": [
+         "#99397b",
+         "#706400"
+        ],
+        "square": [
+         "#7f44a0",
+         "#a63c04",
+         "#457200"
+        ]
+       },
+       "turn75": "#6d4cad"
+      },
+      "solid": {
+       "background": "#005f77",
+       "border": "#003c4c",
+       "ink": "#ffffff",
+       "muted": "#d1d1d1",
+       "tonal": "#7cddff",
+       "complementary": "#ffc4ac",
+       "accent": "#a1dcd9",
+       "harmony": {
+        "analogous": [
+         "#c2d0ff",
+         "#37e9c0"
+        ],
+        "complementary": [
+         "#ffc4ac"
+        ],
+        "split": [
+         "#ffc1c6",
+         "#ffc77d"
+        ],
+        "triadic": [
+         "#ffbee4",
+         "#e2d34e"
+        ],
+        "square": [
+         "#e9c3ff",
+         "#ffc4ac",
+         "#a6e177"
+        ]
+       },
+       "turn75": "#d8c9ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#41586a",
+      "css": "oklch(0.449 0.041 242.3)",
+      "ink": "#dff0ff",
+      "mark": "#a6c0d4",
+      "soft": {
+       "background": "#d3ecff",
+       "border": "#ffffff",
+       "ink": "#1f1f1f",
+       "muted": "#727272",
+       "tonal": "#436882",
+       "complementary": "#925000",
+       "accent": "#356e6d",
+       "harmony": {
+        "analogous": [
+         "#654fb1",
+         "#00736f"
+        ],
+        "complementary": [
+         "#925000"
+        ],
+        "split": [
+         "#a83829",
+         "#796000"
+        ],
+        "triadic": [
+         "#a3345f",
+         "#5a6d00"
+        ],
+        "square": [
+         "#913c8a",
+         "#925000",
+         "#007837"
+        ]
+       },
+       "turn75": "#83439c"
+      },
+      "solid": {
+       "background": "#41586a",
+       "border": "#1f384a",
+       "ink": "#ffffff",
+       "muted": "#cfcfcf",
+       "tonal": "#acd4f3",
+       "complementary": "#ffc38d",
+       "accent": "#9fdad7",
+       "harmony": {
+        "analogous": [
+         "#d2c8ff",
+         "#00e5e0"
+        ],
+        "complementary": [
+         "#ffc38d"
+        ],
+        "split": [
+         "#ffc0b2",
+         "#f2cb48"
+        ],
+        "triadic": [
+         "#ffbdce",
+         "#bbdb64"
+        ],
+        "square": [
+         "#ffb9f3",
+         "#ffc38d",
+         "#74e598"
+        ]
+       },
+       "turn75": "#eebeff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#555555",
+      "css": "oklch(0.450 0.000 0.0)",
+      "ink": "#eeeeee",
+      "mark": "#bdbdbd",
+      "soft": {
+       "background": "#fddeee",
+       "border": "#ffffff",
+       "ink": "#1f1f1f",
+       "muted": "#6f6f6f",
+       "tonal": "#7c556b",
+       "complementary": "#007655",
+       "accent": "#356e6d",
+       "harmony": {
+        "analogous": [
+         "#a73a1d",
+         "#6c4cae"
+        ],
+        "complementary": [
+         "#007655"
+        ],
+        "split": [
+         "#397400",
+         "#007273"
+        ],
+        "triadic": [
+         "#6c6600",
+         "#006e8c"
+        ],
+        "square": [
+         "#855900",
+         "#007655",
+         "#1962b6"
+        ]
+       },
+       "turn75": "#925000"
+      },
+      "solid": {
+       "background": "#555555",
+       "border": "#353535",
+       "ink": "#ffffff",
+       "muted": "#cfcfcf",
+       "tonal": "#cfcfcf",
+       "complementary": "#ffbec3",
+       "accent": "#9fdad7",
+       "harmony": {
+        "analogous": [
+         "#a0d5ff",
+         "#8be387"
+        ],
+        "complementary": [
+         "#ffbec3"
+        ],
+        "split": [
+         "#ffbae3",
+         "#ffc1a7"
+        ],
+        "triadic": [
+         "#e8c0ff",
+         "#ffc474"
+        ],
+        "square": [
+         "#c9cbff",
+         "#ffbec3",
+         "#e0d14d"
+        ]
+       },
+       "turn75": "#bcceff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#8d3600",
+      "css": "oklch(0.449 0.130 44.1)",
+      "ink": "#ffeae0",
+      "mark": "#ffa780",
+      "soft": {
+       "background": "#ffe1d4",
+       "border": "#ffffff",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#805847",
+       "complementary": "#006e8c",
+       "accent": "#356e6d",
+       "harmony": {
+        "analogous": [
+         "#766200",
+         "#a03568"
+        ],
+        "complementary": [
+         "#006e8c"
+        ],
+        "split": [
+         "#007272",
+         "#1662b6"
+        ],
+        "triadic": [
+         "#007654",
+         "#5d52b4"
+        ],
+        "square": [
+         "#3b7400",
+         "#006e8c",
+         "#82439d"
+        ]
+       },
+       "turn75": "#5b6c00"
+      },
+      "solid": {
+       "background": "#8d3600",
+       "border": "#5b2000",
+       "ink": "#ffffff",
+       "muted": "#cecece",
+       "tonal": "#ffc0a4",
+       "complementary": "#75daff",
+       "accent": "#9ed9d6",
+       "harmony": {
+        "analogous": [
+         "#eecb47",
+         "#ffbbd5"
+        ],
+        "complementary": [
+         "#75daff"
+        ],
+        "split": [
+         "#00e4e2",
+         "#abd1ff"
+        ],
+        "triadic": [
+         "#51e6ad",
+         "#c9c9ff"
+        ],
+        "square": [
+         "#a0df76",
+         "#75daff",
+         "#e9beff"
+        ]
+       },
+       "turn75": "#c0d95f"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -154156,6 +157000,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6867fe",
+      "css": "oklch(0.600 0.218 277.8)",
+      "ink": "#4f45db",
+      "mark": "#6d70ff",
+      "soft": {
+       "background": "#bec6ff",
+       "border": "#989fdc",
+       "ink": "#1f1f1f",
+       "muted": "#484848",
+       "tonal": "#3e4181",
+       "complementary": "#534700",
+       "accent": "#0e4f4e",
+       "harmony": {
+        "analogous": [
+         "#732273",
+         "#004d65"
+        ],
+        "complementary": [
+         "#534700"
+        ],
+        "split": [
+         "#673e00",
+         "#354f00"
+        ],
+        "triadic": [
+         "#802500",
+         "#005131"
+        ],
+        "square": [
+         "#851139",
+         "#534700",
+         "#00504c"
+        ]
+       },
+       "turn75": "#811650"
+      },
+      "solid": {
+       "background": "#6867fe",
+       "border": "#4b36df",
+       "ink": "#ffffff",
+       "muted": "#eaeaea",
+       "tonal": "#e5e8ff",
+       "complementary": "#ffea82",
+       "accent": "#b7f5f2",
+       "harmony": {
+        "analogous": [
+         "#ffe0fd",
+         "#cbefff"
+        ],
+        "complementary": [
+         "#ffea82"
+        ],
+        "split": [
+         "#ffe5ca",
+         "#c9f988"
+        ],
+        "triadic": [
+         "#ffe4db",
+         "#91ffc1"
+        ],
+        "square": [
+         "#ffe3e7",
+         "#ffea82",
+         "#6cfff3"
+        ]
+       },
+       "turn75": "#ffe2ed"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#cb3ba8",
+      "css": "oklch(0.599 0.212 339.3)",
+      "ink": "#a90c89",
+      "mark": "#d242af",
+      "soft": {
+       "background": "#ffabe4",
+       "border": "#db82bf",
+       "ink": "#1f1f1f",
+       "muted": "#424242",
+       "tonal": "#73145e",
+       "complementary": "#004b2e",
+       "accent": "#044948",
+       "harmony": {
+        "analogous": [
+         "#7e0603",
+         "#472f8e"
+        ],
+        "complementary": [
+         "#004b2e"
+        ],
+        "split": [
+         "#2f4900",
+         "#004a46"
+        ],
+        "triadic": [
+         "#4d4200",
+         "#004758"
+        ],
+        "square": [
+         "#5f3900",
+         "#004b2e",
+         "#004275"
+        ]
+       },
+       "turn75": "#693200"
+      },
+      "solid": {
+       "background": "#cb3ba8",
+       "border": "#a10082",
+       "ink": "#ffffff",
+       "muted": "#e8e8e8",
+       "tonal": "#ffdff3",
+       "complementary": "#83ffc0",
+       "accent": "#b6f3f1",
+       "harmony": {
+        "analogous": [
+         "#ffe2dc",
+         "#e8e6ff"
+        ],
+        "complementary": [
+         "#83ffc0"
+        ],
+        "split": [
+         "#c4f888",
+         "#52fff5"
+        ],
+        "triadic": [
+         "#ffe969",
+         "#bff0ff"
+        ],
+        "square": [
+         "#ffe4c6",
+         "#83ffc0",
+         "#d7eaff"
+        ]
+       },
+       "turn75": "#ffe3d1"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#008eb0",
+      "css": "oklch(0.600 0.111 222.6)",
+      "ink": "#006e89",
+      "mark": "#0095b8",
+      "soft": {
+       "background": "#36d2ff",
+       "border": "#00aad2",
+       "ink": "#1f1f1f",
+       "muted": "#3f3f3f",
+       "tonal": "#004355",
+       "complementary": "#6d2500",
+       "accent": "#004545",
+       "harmony": {
+        "analogous": [
+         "#2a328e",
+         "#004637"
+        ],
+        "complementary": [
+         "#6d2500"
+        ],
+        "split": [
+         "#760028",
+         "#583700"
+        ],
+        "triadic": [
+         "#700a54",
+         "#463f00"
+        ],
+        "square": [
+         "#5c1e79",
+         "#6d2500",
+         "#264600"
+        ]
+       },
+       "turn75": "#4e2685"
+      },
+      "solid": {
+       "background": "#008eb0",
+       "border": "#006882",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#d6f4ff",
+       "complementary": "#ffebe3",
+       "accent": "#bdfbf8",
+       "harmony": {
+        "analogous": [
+         "#eaefff",
+         "#adffe5"
+        ],
+        "complementary": [
+         "#ffebe3"
+        ],
+        "split": [
+         "#ffebec",
+         "#ffedd6"
+        ],
+        "triadic": [
+         "#ffe9f6",
+         "#fff27f"
+        ],
+        "square": [
+         "#f7ebff",
+         "#ffebe3",
+         "#c7ff9c"
+        ]
+       },
+       "turn75": "#f1edff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6b8497",
+      "css": "oklch(0.601 0.041 241.1)",
+      "ink": "#4f6679",
+      "mark": "#718a9d",
+      "soft": {
+       "background": "#98d2ff",
+       "border": "#6dacdc",
+       "ink": "#1f1f1f",
+       "muted": "#4b4b4b",
+       "tonal": "#004e78",
+       "complementary": "#703e00",
+       "accent": "#145352",
+       "harmony": {
+        "analogous": [
+         "#543798",
+         "#005352"
+        ],
+        "complementary": [
+         "#703e00"
+        ],
+        "split": [
+         "#8b1c07",
+         "#5b4900"
+        ],
+        "triadic": [
+         "#891846",
+         "#415100"
+        ],
+        "square": [
+         "#7a2572",
+         "#703e00",
+         "#00562a"
+        ]
+       },
+       "turn75": "#6f2b83"
+      },
+      "solid": {
+       "background": "#6b8497",
+       "border": "#476175",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#dcf0ff",
+       "complementary": "#ffe9d6",
+       "accent": "#bbf8f6",
+       "harmony": {
+        "analogous": [
+         "#edebff",
+         "#8ffff9"
+        ],
+        "complementary": [
+         "#ffe9d6"
+        ],
+        "split": [
+         "#ffe8e3",
+         "#ffecb3"
+        ],
+        "triadic": [
+         "#ffe7ec",
+         "#dbf981"
+        ],
+        "square": [
+         "#ffe6fb",
+         "#ffe9d6",
+         "#adffc1"
+        ]
+       },
+       "turn75": "#f8e8ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#ffaddb",
+       "border": "#db84b6",
+       "ink": "#1f1f1f",
+       "muted": "#434343",
+       "tonal": "#761656",
+       "complementary": "#004c35",
+       "accent": "#054a49",
+       "harmony": {
+        "analogous": [
+         "#7b1b00",
+         "#4f2c8c"
+        ],
+        "complementary": [
+         "#004c35"
+        ],
+        "split": [
+         "#234b00",
+         "#004a4b"
+        ],
+        "triadic": [
+         "#494400",
+         "#00485d"
+        ],
+        "square": [
+         "#5c3c00",
+         "#004c35",
+         "#004083"
+        ]
+       },
+       "turn75": "#663600"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#5d5d5d",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ededed",
+       "complementary": "#ffe7e8",
+       "accent": "#baf8f5",
+       "harmony": {
+        "analogous": [
+         "#dbefff",
+         "#b0ffac"
+        ],
+        "complementary": [
+         "#ffe7e8"
+        ],
+        "split": [
+         "#ffe6f4",
+         "#ffe8de"
+        ],
+        "triadic": [
+         "#f6e7ff",
+         "#ffe9cd"
+        ],
+        "square": [
+         "#e9ebff",
+         "#ffe7e8",
+         "#fdf06e"
+        ]
+       },
+       "turn75": "#e5edff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#d05400",
+      "css": "oklch(0.600 0.173 44.4)",
+      "ink": "#a34000",
+      "mark": "#da5800",
+      "soft": {
+       "background": "#ffb799",
+       "border": "#db8f6f",
+       "ink": "#1f1f1f",
+       "muted": "#454545",
+       "tonal": "#772b00",
+       "complementary": "#004b5f",
+       "accent": "#0b4d4c",
+       "harmony": {
+        "analogous": [
+         "#544300",
+         "#7e124d"
+        ],
+        "complementary": [
+         "#004b5f"
+        ],
+        "split": [
+         "#004d4d",
+         "#004483"
+        ],
+        "triadic": [
+         "#004f36",
+         "#423595"
+        ],
+        "square": [
+         "#294e00",
+         "#004b5f",
+         "#652680"
+        ]
+       },
+       "turn75": "#404a00"
+      },
+      "solid": {
+       "background": "#d05400",
+       "border": "#9a3c00",
+       "ink": "#ffffff",
+       "muted": "#eaeaea",
+       "tonal": "#ffe5d9",
+       "complementary": "#caf0ff",
+       "accent": "#b8f5f3",
+       "harmony": {
+        "analogous": [
+         "#ffea9c",
+         "#ffe3ed"
+        ],
+        "complementary": [
+         "#caf0ff"
+        ],
+        "split": [
+         "#68fffe",
+         "#dcecff"
+        ],
+        "triadic": [
+         "#8fffcf",
+         "#e8e8ff"
+        ],
+        "square": [
+         "#bbfc93",
+         "#caf0ff",
+         "#f6e4ff"
+        ]
+       },
+       "turn75": "#dcf57c"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -176399,6 +179723,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6867fe",
+      "css": "oklch(0.600 0.218 277.8)",
+      "ink": "#4f45db",
+      "mark": "#6d70ff",
+      "soft": {
+       "background": "#d7ddff",
+       "border": "#b0b6da",
+       "ink": "#1f1f1f",
+       "muted": "#656565",
+       "tonal": "#5a6086",
+       "complementary": "#746300",
+       "accent": "#4a648a",
+       "harmony": {
+        "analogous": [
+         "#8e3e8e",
+         "#006c8d"
+        ],
+        "complementary": [
+         "#746300"
+        ],
+        "split": [
+         "#8c5500",
+         "#4d6e00"
+        ],
+        "triadic": [
+         "#a73a16",
+         "#007245"
+        ],
+        "square": [
+         "#a53454",
+         "#746300",
+         "#00706a"
+        ]
+       },
+       "turn75": "#9f366b"
+      },
+      "solid": {
+       "background": "#6867fe",
+       "border": "#4b36df",
+       "ink": "#ffffff",
+       "muted": "#eaeaea",
+       "tonal": "#e5e8ff",
+       "complementary": "#ffea82",
+       "accent": "#dcebff",
+       "harmony": {
+        "analogous": [
+         "#ffe0fd",
+         "#cbefff"
+        ],
+        "complementary": [
+         "#ffea82"
+        ],
+        "split": [
+         "#ffe5ca",
+         "#c9f988"
+        ],
+        "triadic": [
+         "#ffe4db",
+         "#91ffc1"
+        ],
+        "square": [
+         "#ffe3e7",
+         "#ffea82",
+         "#6cfff3"
+        ]
+       },
+       "turn75": "#ffe2ed"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#cb3ba8",
+      "css": "oklch(0.599 0.212 339.3)",
+      "ink": "#a90c89",
+      "mark": "#d242af",
+      "soft": {
+       "background": "#ffcfee",
+       "border": "#daa7c8",
+       "ink": "#1f1f1f",
+       "muted": "#626262",
+       "tonal": "#844f73",
+       "complementary": "#007048",
+       "accent": "#4a6489",
+       "harmony": {
+        "analogous": [
+         "#a8372b",
+         "#644fb1"
+        ],
+        "complementary": [
+         "#007048"
+        ],
+        "split": [
+         "#476d00",
+         "#006d69"
+        ],
+        "triadic": [
+         "#706200",
+         "#006a82"
+        ],
+        "square": [
+         "#8a5600",
+         "#007048",
+         "#0063ac"
+        ]
+       },
+       "turn75": "#974c00"
+      },
+      "solid": {
+       "background": "#cb3ba8",
+       "border": "#a10082",
+       "ink": "#ffffff",
+       "muted": "#e8e8e8",
+       "tonal": "#ffdff3",
+       "complementary": "#83ffc0",
+       "accent": "#daeaff",
+       "harmony": {
+        "analogous": [
+         "#ffe2dc",
+         "#e8e6ff"
+        ],
+        "complementary": [
+         "#83ffc0"
+        ],
+        "split": [
+         "#c4f888",
+         "#52fff5"
+        ],
+        "triadic": [
+         "#ffe969",
+         "#bff0ff"
+        ],
+        "square": [
+         "#ffe4c6",
+         "#83ffc0",
+         "#d7eaff"
+        ]
+       },
+       "turn75": "#ffe3d1"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#1d85d3",
+      "css": "oklch(0.600 0.148 247.4)",
+      "ink": "#0067aa",
+      "mark": "#268bda",
+      "soft": {
+       "background": "#c6e3ff",
+       "border": "#9dbcda",
+       "ink": "#1f1f1f",
+       "muted": "#666666",
+       "tonal": "#456786",
+       "complementary": "#8c5500",
+       "accent": "#4a648a",
+       "harmony": {
+        "analogous": [
+         "#6e4bac",
+         "#007174"
+        ],
+        "complementary": [
+         "#8c5500"
+        ],
+        "split": [
+         "#a73a16",
+         "#746300"
+        ],
+        "triadic": [
+         "#a53454",
+         "#4e7000"
+        ],
+        "square": [
+         "#963a81",
+         "#8c5500",
+         "#007446"
+        ]
+       },
+       "turn75": "#8a4094"
+      },
+      "solid": {
+       "background": "#1d85d3",
+       "border": "#0061a1",
+       "ink": "#ffffff",
+       "muted": "#eeeded",
+       "tonal": "#e0f0ff",
+       "complementary": "#ffead4",
+       "accent": "#e3efff",
+       "harmony": {
+        "analogous": [
+         "#f0ebff",
+         "#9dfdff"
+        ],
+        "complementary": [
+         "#ffead4"
+        ],
+        "split": [
+         "#ffe9e2",
+         "#ffee9d"
+        ],
+        "triadic": [
+         "#ffe8eb",
+         "#cefd8b"
+        ],
+        "square": [
+         "#ffe7f7",
+         "#ffead4",
+         "#acffcd"
+        ]
+       },
+       "turn75": "#fce7ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#718199",
+      "css": "oklch(0.599 0.041 258.4)",
+      "ink": "#55647b",
+      "mark": "#77879f",
+      "soft": {
+       "background": "#d8e0ec",
+       "border": "#b1b9c6",
+       "ink": "#1f1f1f",
+       "muted": "#666666",
+       "tonal": "#5d646e",
+       "complementary": "#845a00",
+       "accent": "#4a648a",
+       "harmony": {
+        "analogous": [
+         "#7a46a4",
+         "#006f7b"
+        ],
+        "complementary": [
+         "#845a00"
+        ],
+        "split": [
+         "#9f4400",
+         "#6a6700"
+        ],
+        "triadic": [
+         "#a73443",
+         "#307301"
+        ],
+        "square": [
+         "#9c3773",
+         "#845a00",
+         "#007356"
+        ]
+       },
+       "turn75": "#923c88"
+      },
+      "solid": {
+       "background": "#718199",
+       "border": "#4e5e77",
+       "ink": "#ffffff",
+       "muted": "#ececec",
+       "tonal": "#e1edff",
+       "complementary": "#ffeac9",
+       "accent": "#e1edff",
+       "harmony": {
+        "analogous": [
+         "#f3e8ff",
+         "#bcf6ff"
+        ],
+        "complementary": [
+         "#ffeac9"
+        ],
+        "split": [
+         "#ffe8dc",
+         "#f3f271"
+        ],
+        "triadic": [
+         "#ffe7e6",
+         "#b4ff9c"
+        ],
+        "square": [
+         "#ffe6f1",
+         "#ffeac9",
+         "#9cffda"
+        ]
+       },
+       "turn75": "#ffe5f9"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e4d8de",
+       "border": "#beb1b8",
+       "ink": "#1f1f1f",
+       "muted": "#606060",
+       "tonal": "#685e63",
+       "complementary": "#815800",
+       "accent": "#476187",
+       "harmony": {
+        "analogous": [
+         "#7a46a4",
+         "#006974"
+        ],
+        "complementary": [
+         "#815800"
+        ],
+        "split": [
+         "#9e4400",
+         "#666300"
+        ],
+        "triadic": [
+         "#a73443",
+         "#2d6d00"
+        ],
+        "square": [
+         "#9c3773",
+         "#815800",
+         "#006d50"
+        ]
+       },
+       "turn75": "#923c88"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#5d5d5d",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ededed",
+       "complementary": "#ffeaca",
+       "accent": "#e1eeff",
+       "harmony": {
+        "analogous": [
+         "#f3e8ff",
+         "#bcf6ff"
+        ],
+        "complementary": [
+         "#ffeaca"
+        ],
+        "split": [
+         "#ffe8dc",
+         "#f6f271"
+        ],
+        "triadic": [
+         "#ffe7e7",
+         "#b6ff99"
+        ],
+        "square": [
+         "#ffe6f2",
+         "#ffeaca",
+         "#9dffd9"
+        ]
+       },
+       "turn75": "#ffe5fa"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#ec0052",
+      "css": "oklch(0.600 0.240 14.2)",
+      "ink": "#b9003e",
+      "mark": "#f70056",
+      "soft": {
+       "background": "#ffd3d5",
+       "border": "#daabae",
+       "ink": "#1f1f1f",
+       "muted": "#636363",
+       "tonal": "#845457",
+       "complementary": "#006e6f",
+       "accent": "#4a648a",
+       "harmony": {
+        "analogous": [
+         "#8e5300",
+         "#8c3f91"
+        ],
+        "complementary": [
+         "#006e6f"
+        ],
+        "split": [
+         "#007050",
+         "#006b89"
+        ],
+        "triadic": [
+         "#387000",
+         "#1762b6"
+        ],
+        "square": [
+         "#6c6500",
+         "#006e6f",
+         "#5d52b4"
+        ]
+       },
+       "turn75": "#7a6000"
+      },
+      "solid": {
+       "background": "#ec0052",
+       "border": "#af003b",
+       "ink": "#ffffff",
+       "muted": "#eaeaea",
+       "tonal": "#ffe4e5",
+       "complementary": "#6dfffd",
+       "accent": "#deecff",
+       "harmony": {
+        "analogous": [
+         "#ffe6cf",
+         "#fde2ff"
+        ],
+        "complementary": [
+         "#6dfffd"
+        ],
+        "split": [
+         "#91ffcf",
+         "#cbf0ff"
+        ],
+        "triadic": [
+         "#bbfc92",
+         "#dcecff"
+        ],
+        "square": [
+         "#f9ee6c",
+         "#6dfffd",
+         "#e8e9ff"
+        ]
+       },
+       "turn75": "#ffe9af"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -198134,6 +201938,474 @@
       }
      ],
      "out": "#75ab90"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#895af4",
+      "css": "oklch(0.599 0.219 292.6)",
+      "ink": "#6e38d1",
+      "mark": "#8f61fb",
+      "soft": {
+       "background": "#e8e4ff",
+       "border": "#c1bdd9",
+       "ink": "#1f1f1f",
+       "muted": "#707070",
+       "tonal": "#645d83",
+       "complementary": "#656900",
+       "harmony": {
+        "analogous": [
+         "#99387a",
+         "#0069a1"
+        ],
+        "complementary": [
+         "#656900"
+        ],
+        "split": [
+         "#805c00",
+         "#1f771c"
+        ],
+        "triadic": [
+         "#9a4a00",
+         "#00755d"
+        ],
+        "square": [
+         "#a83539",
+         "#656900",
+         "#007178"
+        ]
+       },
+       "turn75": "#a53454"
+      },
+      "solid": {
+       "background": "#895af4",
+       "border": "#6a23d5",
+       "ink": "#ffffff",
+       "muted": "#e8e8e8",
+       "tonal": "#e9e5ff",
+       "complementary": "#e7f071",
+       "harmony": {
+        "analogous": [
+         "#ffe0f2",
+         "#d4ebff"
+        ],
+        "complementary": [
+         "#e7f071"
+        ],
+        "split": [
+         "#ffe5b4",
+         "#a6fd9f"
+        ],
+        "triadic": [
+         "#ffe3d2",
+         "#74ffd9"
+        ],
+        "square": [
+         "#ffe2df",
+         "#e7f071",
+         "#98f7ff"
+        ]
+       },
+       "turn75": "#ffe1e5"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#d83388",
+      "css": "oklch(0.600 0.212 354.4)",
+      "ink": "#b2006a",
+      "mark": "#df3b8e",
+      "soft": {
+       "background": "#ffdde9",
+       "border": "#d9b5c2",
+       "ink": "#1f1f1f",
+       "muted": "#6e6e6e",
+       "tonal": "#7f5565",
+       "complementary": "#007460",
+       "harmony": {
+        "analogous": [
+         "#a34000",
+         "#7748a7"
+        ],
+        "complementary": [
+         "#007460"
+        ],
+        "split": [
+         "#137822",
+         "#00717a"
+        ],
+        "triadic": [
+         "#626a00",
+         "#006c96"
+        ],
+        "square": [
+         "#7e5d00",
+         "#007460",
+         "#375db8"
+        ]
+       },
+       "turn75": "#8a5600"
+      },
+      "solid": {
+       "background": "#d83388",
+       "border": "#a90064",
+       "ink": "#ffffff",
+       "muted": "#e9e9e9",
+       "tonal": "#ffe1eb",
+       "complementary": "#76ffdd",
+       "harmony": {
+        "analogous": [
+         "#ffe3d6",
+         "#efe4ff"
+        ],
+        "complementary": [
+         "#76ffdd"
+        ],
+        "split": [
+         "#a2fea3",
+         "#a2f6ff"
+        ],
+        "triadic": [
+         "#e4f274",
+         "#cfedff"
+        ],
+        "square": [
+         "#ffe6b3",
+         "#76ffdd",
+         "#dee9ff"
+        ]
+       },
+       "turn75": "#ffe5c8"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#008ac4",
+      "css": "oklch(0.600 0.131 237.0)",
+      "ink": "#006b9a",
+      "mark": "#0090cd",
+      "soft": {
+       "background": "#d1ecff",
+       "border": "#a8c5d9",
+       "ink": "#1f1f1f",
+       "muted": "#727172",
+       "tonal": "#426882",
+       "complementary": "#944f00",
+       "harmony": {
+        "analogous": [
+         "#6250b2",
+         "#00736d"
+        ],
+        "complementary": [
+         "#944f00"
+        ],
+        "split": [
+         "#a8372d",
+         "#7b5f00"
+        ],
+        "triadic": [
+         "#a23562",
+         "#5d6c00"
+        ],
+        "square": [
+         "#8f3d8d",
+         "#944f00",
+         "#007830"
+        ]
+       },
+       "turn75": "#81439e"
+      },
+      "solid": {
+       "background": "#008ac4",
+       "border": "#006591",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#ddf2ff",
+       "complementary": "#ffebdc",
+       "harmony": {
+        "analogous": [
+         "#ededff",
+         "#a0fff5"
+        ],
+        "complementary": [
+         "#ffebdc"
+        ],
+        "split": [
+         "#ffeae7",
+         "#ffedc3"
+        ],
+        "triadic": [
+         "#ffe9ef",
+         "#e4f97d"
+        ],
+        "square": [
+         "#ffe8fe",
+         "#ffebdc",
+         "#b9ffbf"
+        ]
+       },
+       "turn75": "#f7eaff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#718199",
+      "css": "oklch(0.599 0.041 258.4)",
+      "ink": "#55647b",
+      "mark": "#77879f",
+      "soft": {
+       "background": "#e0e9f4",
+       "border": "#b9c2ce",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#5c646d",
+       "complementary": "#007465",
+       "harmony": {
+        "analogous": [
+         "#9c4700",
+         "#7d45a2"
+        ],
+        "complementary": [
+         "#007465"
+        ],
+        "split": [
+         "#007835",
+         "#00707e"
+        ],
+        "triadic": [
+         "#5b6c00",
+         "#006a9d"
+        ],
+        "square": [
+         "#7a6000",
+         "#007465",
+         "#435ab8"
+        ]
+       },
+       "turn75": "#865900"
+      },
+      "solid": {
+       "background": "#718199",
+       "border": "#4e5e77",
+       "ink": "#ffffff",
+       "muted": "#ececec",
+       "tonal": "#e1edff",
+       "complementary": "#ffeac9",
+       "harmony": {
+        "analogous": [
+         "#f3e8ff",
+         "#bcf6ff"
+        ],
+        "complementary": [
+         "#ffeac9"
+        ],
+        "split": [
+         "#ffe8dc",
+         "#f3f271"
+        ],
+        "triadic": [
+         "#ffe7e6",
+         "#b4ff9c"
+        ],
+        "square": [
+         "#ffe6f1",
+         "#ffeac9",
+         "#9cffda"
+        ]
+       },
+       "turn75": "#ffe5f9"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#1f1f1f",
+       "muted": "#717171",
+       "tonal": "#636363",
+       "complementary": "#007465",
+       "harmony": {
+        "analogous": [
+         "#9c4700",
+         "#7d45a2"
+        ],
+        "complementary": [
+         "#007465"
+        ],
+        "split": [
+         "#007835",
+         "#00707e"
+        ],
+        "triadic": [
+         "#5b6c00",
+         "#006a9d"
+        ],
+        "square": [
+         "#7a6000",
+         "#007465",
+         "#435ab8"
+        ]
+       },
+       "turn75": "#865900"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#5d5d5d",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ededed",
+       "complementary": "#93ffea",
+       "harmony": {
+        "analogous": [
+         "#ffe8db",
+         "#f4e8ff"
+        ],
+        "complementary": [
+         "#93ffea"
+        ],
+        "split": [
+         "#abffbc",
+         "#c1f5ff"
+        ],
+        "triadic": [
+         "#dcf87f",
+         "#dbefff"
+        ],
+        "square": [
+         "#ffebb4",
+         "#93ffea",
+         "#e6ecff"
+        ]
+       },
+       "turn75": "#ffe9cc"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#f00000",
+      "css": "oklch(0.600 0.246 29.2)",
+      "ink": "#bc0000",
+      "mark": "#fb0000",
+      "soft": {
+       "background": "#ffe0da",
+       "border": "#d9b8b2",
+       "ink": "#1f1f1f",
+       "muted": "#6f6f6f",
+       "tonal": "#82564e",
+       "complementary": "#00707f",
+       "harmony": {
+        "analogous": [
+         "#815c00",
+         "#98397d"
+        ],
+        "complementary": [
+         "#00707f"
+        ],
+        "split": [
+         "#007466",
+         "#006a9e"
+        ],
+        "triadic": [
+         "#007837",
+         "#4559b7"
+        ],
+        "square": [
+         "#5a6d00",
+         "#00707f",
+         "#7349aa"
+        ]
+       },
+       "turn75": "#6c6600"
+      },
+      "solid": {
+       "background": "#f00000",
+       "border": "#b20000",
+       "ink": "#ffffff",
+       "muted": "#ebebeb",
+       "tonal": "#ffe5e0",
+       "complementary": "#b7f5ff",
+       "harmony": {
+        "analogous": [
+         "#ffe8c2",
+         "#ffe3f5"
+        ],
+        "complementary": [
+         "#b7f5ff"
+        ],
+        "split": [
+         "#87ffe7",
+         "#d6eeff"
+        ],
+        "triadic": [
+         "#a2ffb3",
+         "#e3ebff"
+        ],
+        "square": [
+         "#dcf67c",
+         "#b7f5ff",
+         "#eee8ff"
+        ]
+       },
+       "turn75": "#faee6d"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -220374,6 +224646,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6861f9",
+      "css": "oklch(0.587 0.219 279.3)",
+      "ink": "#5244da",
+      "mark": "#716fff",
+      "soft": {
+       "background": "#e2e6ff",
+       "border": "#bbbfd9",
+       "ink": "#1f1f1f",
+       "muted": "#686868",
+       "tonal": "#5b6085",
+       "complementary": "#736300",
+       "accent": "#3d5eb1",
+       "harmony": {
+        "analogous": [
+         "#8f3d8d",
+         "#006d8f"
+        ],
+        "complementary": [
+         "#736300"
+        ],
+        "split": [
+         "#8b5500",
+         "#4c7000"
+        ],
+        "triadic": [
+         "#a73b13",
+         "#007649"
+        ],
+        "square": [
+         "#a63452",
+         "#736300",
+         "#00736d"
+        ]
+       },
+       "turn75": "#a0356a"
+      },
+      "solid": {
+       "background": "#6861f9",
+       "border": "#4b2eda",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#ffffff",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#ca39a7",
+      "css": "oklch(0.596 0.213 339.3)",
+      "ink": "#a90c89",
+      "mark": "#d242af",
+      "soft": {
+       "background": "#ffdcf3",
+       "border": "#d9b4cd",
+       "ink": "#1f1f1f",
+       "muted": "#676767",
+       "tonal": "#7b556f",
+       "complementary": "#00764a",
+       "accent": "#3d5eb1",
+       "harmony": {
+        "analogous": [
+         "#a8372d",
+         "#6350b2"
+        ],
+        "complementary": [
+         "#00764a"
+        ],
+        "split": [
+         "#4c7100",
+         "#00736d"
+        ],
+        "triadic": [
+         "#736300",
+         "#006f86"
+        ],
+        "square": [
+         "#8b5500",
+         "#00764a",
+         "#0066ad"
+        ]
+       },
+       "turn75": "#984b00"
+      },
+      "solid": {
+       "background": "#ca39a7",
+       "border": "#9f0081",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#fefffe",
+       "accent": "#feffff",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#fefffe"
+        ],
+        "split": [
+         "#fefffe",
+         "#feffff"
+        ],
+        "triadic": [
+         "#fffffb",
+         "#feffff"
+        ],
+        "square": [
+         "#fffffe",
+         "#fefffe",
+         "#feffff"
+        ]
+       },
+       "turn75": "#fffffe"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#3689db",
+      "css": "oklch(0.620 0.147 251.3)",
+      "ink": "#0064b3",
+      "mark": "#3689db",
+      "soft": {
+       "background": "#d8eaff",
+       "border": "#b0c3d9",
+       "ink": "#1f1f1f",
+       "muted": "#686868",
+       "tonal": "#4a6685",
+       "complementary": "#885700",
+       "accent": "#3d5eb1",
+       "harmony": {
+        "analogous": [
+         "#7449a9",
+         "#007178"
+        ],
+        "complementary": [
+         "#885700"
+        ],
+        "split": [
+         "#a63d00",
+         "#6f6500"
+        ],
+        "triadic": [
+         "#a7344c",
+         "#437300"
+        ],
+        "square": [
+         "#99387a",
+         "#885700",
+         "#007650"
+        ]
+       },
+       "turn75": "#8e3e8f"
+      },
+      "solid": {
+       "background": "#3689db",
+       "border": "#0064b3",
+       "ink": "#1f1f1f",
+       "muted": "#1f1f1f",
+       "tonal": "#00203f",
+       "complementary": "#2f1b00",
+       "accent": "#041363",
+       "harmony": {
+        "analogous": [
+         "#31005a",
+         "#002326"
+        ],
+        "complementary": [
+         "#2f1b00"
+        ],
+        "split": [
+         "#3e1000",
+         "#241f00"
+        ],
+        "triadic": [
+         "#470016",
+         "#122400"
+        ],
+        "square": [
+         "#420032",
+         "#2f1b00",
+         "#002516"
+        ]
+       },
+       "turn75": "#3e0040"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#78879f",
+      "css": "oklch(0.620 0.040 259.8)",
+      "ink": "#56647b",
+      "mark": "#79879f",
+      "soft": {
+       "background": "#e1e8f5",
+       "border": "#bac1cf",
+       "ink": "#1f1f1f",
+       "muted": "#686868",
+       "tonal": "#5d636f",
+       "complementary": "#7d5e00",
+       "accent": "#3d5eb1",
+       "harmony": {
+        "analogous": [
+         "#83439c",
+         "#006f83"
+        ],
+        "complementary": [
+         "#7d5e00"
+        ],
+        "split": [
+         "#974c00",
+         "#616a00"
+        ],
+        "triadic": [
+         "#a83633",
+         "#0c7824"
+        ],
+        "square": [
+         "#a13567",
+         "#7d5e00",
+         "#007461"
+        ]
+       },
+       "turn75": "#98397d"
+      },
+      "solid": {
+       "background": "#78879f",
+       "border": "#54647d",
+       "ink": "#1f1f1f",
+       "muted": "#1f1f1f",
+       "tonal": "#0e1f3c",
+       "complementary": "#2c1c00",
+       "accent": "#041363",
+       "harmony": {
+        "analogous": [
+         "#360051",
+         "#002329"
+        ],
+        "complementary": [
+         "#2c1c00"
+        ],
+        "split": [
+         "#381500",
+         "#212000"
+        ],
+        "triadic": [
+         "#48000c",
+         "#052500"
+        ],
+        "square": [
+         "#44002a",
+         "#2c1c00",
+         "#00251b"
+        ]
+       },
+       "turn75": "#400038"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#868686",
+      "css": "oklch(0.620 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#1f1f1f",
+       "muted": "#686868",
+       "tonal": "#636363",
+       "complementary": "#7d5e00",
+       "accent": "#3d5eb1",
+       "harmony": {
+        "analogous": [
+         "#83439c",
+         "#006f83"
+        ],
+        "complementary": [
+         "#7d5e00"
+        ],
+        "split": [
+         "#974c00",
+         "#616a00"
+        ],
+        "triadic": [
+         "#a83633",
+         "#0c7824"
+        ],
+        "square": [
+         "#a13567",
+         "#7d5e00",
+         "#007461"
+        ]
+       },
+       "turn75": "#98397d"
+      },
+      "solid": {
+       "background": "#868686",
+       "border": "#636363",
+       "ink": "#1f1f1f",
+       "muted": "#1f1f1f",
+       "tonal": "#1f1f1f",
+       "complementary": "#2a1d00",
+       "accent": "#041363",
+       "harmony": {
+        "analogous": [
+         "#39004c",
+         "#00232b"
+        ],
+        "complementary": [
+         "#2a1d00"
+        ],
+        "split": [
+         "#361700",
+         "#1e2100"
+        ],
+        "triadic": [
+         "#480004",
+         "#002605"
+        ],
+        "square": [
+         "#450025",
+         "#2a1d00",
+         "#00241d"
+        ]
+       },
+       "turn75": "#420033"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#eb0052",
+      "css": "oklch(0.598 0.239 14.1)",
+      "ink": "#b9003e",
+      "mark": "#f70056",
+      "soft": {
+       "background": "#ffdfe0",
+       "border": "#d9b7b9",
+       "ink": "#1f1f1f",
+       "muted": "#676767",
+       "tonal": "#825558",
+       "complementary": "#007273",
+       "accent": "#3d5eb1",
+       "harmony": {
+        "analogous": [
+         "#8d5400",
+         "#8d3e90"
+        ],
+        "complementary": [
+         "#007273"
+        ],
+        "split": [
+         "#007555",
+         "#006e8c"
+        ],
+        "triadic": [
+         "#387500",
+         "#1a62b6"
+        ],
+        "square": [
+         "#6c6600",
+         "#007273",
+         "#5e51b3"
+        ]
+       },
+       "turn75": "#796000"
+      },
+      "solid": {
+       "background": "#eb0052",
+       "border": "#ae003b",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#feffff",
+       "accent": "#feffff",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#feffff"
+        ],
+        "split": [
+         "#fefffe",
+         "#feffff"
+        ],
+        "triadic": [
+         "#fefffe",
+         "#feffff"
+        ],
+        "square": [
+         "#fffffb",
+         "#feffff",
+         "#feffff"
+        ]
+       },
+       "turn75": "#fffffd"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -242114,6 +246866,474 @@
       }
      ],
      "out": "#b7976c"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#8f61fb",
+      "css": "oklch(0.620 0.219 292.6)",
+      "ink": "#c0b0ff",
+      "mark": "#9973ff",
+      "soft": {
+       "background": "#372169",
+       "border": "#5b4598",
+       "ink": "#ffffff",
+       "muted": "#bbbbbb",
+       "tonal": "#bfb1ff",
+       "complementary": "#c0c745",
+       "harmony": {
+        "analogous": [
+         "#ff99d9",
+         "#7bc6ff"
+        ],
+        "complementary": [
+         "#c0c745"
+        ],
+        "split": [
+         "#edb333",
+         "#81d67a"
+        ],
+        "triadic": [
+         "#ffa56c",
+         "#20dcb3"
+        ],
+        "square": [
+         "#ffa19d",
+         "#c0c745",
+         "#00d7e4"
+        ]
+       },
+       "turn75": "#ff9fb1"
+      },
+      "solid": {
+       "background": "#8f61fb",
+       "border": "#af98ff",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#eeeaff",
+       "complementary": "#ebf576",
+       "harmony": {
+        "analogous": [
+         "#ffe6f4",
+         "#dcefff"
+        ],
+        "complementary": [
+         "#ebf576"
+        ],
+        "split": [
+         "#ffeac5",
+         "#b3ffac"
+        ],
+        "triadic": [
+         "#ffe9db",
+         "#9cffe1"
+        ],
+        "square": [
+         "#ffe8e6",
+         "#ebf576",
+         "#aff9ff"
+        ]
+       },
+       "turn75": "#ffe7ea"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#df3b8e",
+      "css": "oklch(0.620 0.211 354.3)",
+      "ink": "#ff99c3",
+      "mark": "#ed499a",
+      "soft": {
+       "background": "#5c0d37",
+       "border": "#8a325c",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#ff9ec6",
+       "complementary": "#14dcb6",
+       "harmony": {
+        "analogous": [
+         "#ffa57d",
+         "#d0abff"
+        ],
+        "complementary": [
+         "#14dcb6"
+        ],
+        "split": [
+         "#7dd67d",
+         "#00d6e6"
+        ],
+        "triadic": [
+         "#bdc848",
+         "#66caff"
+        ],
+        "square": [
+         "#ebb432",
+         "#14dcb6",
+         "#9dbdff"
+        ]
+       },
+       "turn75": "#fbaa41"
+      },
+      "solid": {
+       "background": "#df3b8e",
+       "border": "#ff73b2",
+       "ink": "#ffffff",
+       "muted": "#ededed",
+       "tonal": "#ffe7ef",
+       "complementary": "#9bffe3",
+       "harmony": {
+        "analogous": [
+         "#ffe8de",
+         "#f2e9ff"
+        ],
+        "complementary": [
+         "#9bffe3"
+        ],
+        "split": [
+         "#b2ffb1",
+         "#b5f8ff"
+        ],
+        "triadic": [
+         "#e8f678",
+         "#d9f0ff"
+        ],
+        "square": [
+         "#ffebc2",
+         "#9bffe3",
+         "#e4edff"
+        ]
+       },
+       "turn75": "#ffe9d2"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#0090cd",
+      "css": "oklch(0.619 0.136 237.3)",
+      "ink": "#6fc9ff",
+      "mark": "#009ddf",
+      "soft": {
+       "background": "#003752",
+       "border": "#215878",
+       "ink": "#ffffff",
+       "muted": "#bdbdbd",
+       "tonal": "#84c7f2",
+       "complementary": "#ffa862",
+       "harmony": {
+        "analogous": [
+         "#bab4ff",
+         "#00dace"
+        ],
+        "complementary": [
+         "#ffa862"
+        ],
+        "split": [
+         "#ffa498",
+         "#e6b731"
+        ],
+        "triadic": [
+         "#ffa0c1",
+         "#b6ca4e"
+        ],
+        "square": [
+         "#f59ef3",
+         "#ffa862",
+         "#74d884"
+        ]
+       },
+       "turn75": "#dfa6ff"
+      },
+      "solid": {
+       "background": "#0090cd",
+       "border": "#2fb7fd",
+       "ink": "#ffffff",
+       "muted": "#f3f3f3",
+       "tonal": "#e6f5ff",
+       "complementary": "#fff0e6",
+       "harmony": {
+        "analogous": [
+         "#f2f2ff",
+         "#befff8"
+        ],
+        "complementary": [
+         "#fff0e6"
+        ],
+        "split": [
+         "#fff0ed",
+         "#fff2d2"
+        ],
+        "triadic": [
+         "#ffeff3",
+         "#e9fd82"
+        ],
+        "square": [
+         "#ffeefe",
+         "#fff0e6",
+         "#ceffd2"
+        ]
+       },
+       "turn75": "#f9f0ff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#77879f",
+      "css": "oklch(0.619 0.041 258.4)",
+      "ink": "#aebfd8",
+      "mark": "#8394ac",
+      "soft": {
+       "background": "#2c343f",
+       "border": "#4a5461",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#a5c0e5",
+       "complementary": "#f4af38",
+       "harmony": {
+        "analogous": [
+         "#d4aaff",
+         "#00d6e9"
+        ],
+        "complementary": [
+         "#f4af38"
+        ],
+        "split": [
+         "#ffa67a",
+         "#cac33d"
+        ],
+        "triadic": [
+         "#ffa2a6",
+         "#8fd46f"
+        ],
+        "square": [
+         "#ff9cd2",
+         "#f4af38",
+         "#3cdca8"
+        ]
+       },
+       "turn75": "#f99bed"
+      },
+      "solid": {
+       "background": "#77879f",
+       "border": "#99acc7",
+       "ink": "#ffffff",
+       "muted": "#f1f1f1",
+       "tonal": "#e8f2ff",
+       "complementary": "#ffefd5",
+       "harmony": {
+        "analogous": [
+         "#f6eeff",
+         "#cef8ff"
+        ],
+        "complementary": [
+         "#ffefd5"
+        ],
+        "split": [
+         "#ffede4",
+         "#f8f776"
+        ],
+        "triadic": [
+         "#ffedec",
+         "#c9ffb8"
+        ],
+        "square": [
+         "#ffecf4",
+         "#ffefd5",
+         "#b9ffe3"
+        ]
+       },
+       "turn75": "#ffebfa"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#868686",
+      "css": "oklch(0.620 0.000 0.0)",
+      "ink": "#bebebe",
+      "mark": "#929292",
+      "soft": {
+       "background": "#353233",
+       "border": "#565354",
+       "ink": "#ffffff",
+       "muted": "#bcbcbc",
+       "tonal": "#c0bcbe",
+       "complementary": "#00dbc1",
+       "harmony": {
+        "analogous": [
+         "#ffa672",
+         "#daa7ff"
+        ],
+        "complementary": [
+         "#00dbc1"
+        ],
+        "split": [
+         "#6ed889",
+         "#00d5ef"
+        ],
+        "triadic": [
+         "#b2cb52",
+         "#76c7ff"
+        ],
+        "square": [
+         "#e3b831",
+         "#00dbc1",
+         "#a4bbff"
+        ]
+       },
+       "turn75": "#f5ae39"
+      },
+      "solid": {
+       "background": "#868686",
+       "border": "#ababab",
+       "ink": "#ffffff",
+       "muted": "#f1f1f1",
+       "tonal": "#f1f1f1",
+       "complementary": "#b4ffef",
+       "harmony": {
+        "analogous": [
+         "#ffeee4",
+         "#f7edff"
+        ],
+        "complementary": [
+         "#b4ffef"
+        ],
+        "split": [
+         "#c3ffce",
+         "#cff8ff"
+        ],
+        "triadic": [
+         "#e1fd84",
+         "#e3f3ff"
+        ],
+        "square": [
+         "#fff0c6",
+         "#b4ffef",
+         "#ebf1ff"
+        ]
+       },
+       "turn75": "#ffefd9"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#fb0000",
+      "css": "oklch(0.620 0.255 29.2)",
+      "ink": "#ffa193",
+      "mark": "#ff4233",
+      "soft": {
+       "background": "#660000",
+       "border": "#952a20",
+       "ink": "#ffffff",
+       "muted": "#bdbdbd",
+       "tonal": "#ffa597",
+       "complementary": "#00d5ed",
+       "harmony": {
+        "analogous": [
+         "#f1b135",
+         "#ff9ce1"
+        ],
+        "complementary": [
+         "#00d5ed"
+        ],
+        "split": [
+         "#00dcc0",
+         "#74c8ff"
+        ],
+        "triadic": [
+         "#70d887",
+         "#a4bbff"
+        ],
+        "square": [
+         "#b3cb50",
+         "#00d5ed",
+         "#cab0ff"
+        ]
+       },
+       "turn75": "#cec23a"
+      },
+      "solid": {
+       "background": "#fb0000",
+       "border": "#ff806f",
+       "ink": "#ffffff",
+       "muted": "#efefef",
+       "tonal": "#ffebe7",
+       "complementary": "#c9f7ff",
+       "harmony": {
+        "analogous": [
+         "#ffedcf",
+         "#ffe9f7"
+        ],
+        "complementary": [
+         "#c9f7ff"
+        ],
+        "split": [
+         "#a9ffec",
+         "#dff2ff"
+        ],
+        "triadic": [
+         "#baffc6",
+         "#e9efff"
+        ],
+        "square": [
+         "#e1fb81",
+         "#c9f7ff",
+         "#f2edff"
+        ]
+       },
+       "turn75": "#fef371"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -264357,6 +269577,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#a44ee2",
+      "css": "oklch(0.600 0.219 307.8)",
+      "ink": "#862ac0",
+      "mark": "#aa55e9",
+      "soft": {
+       "background": "#f0e1ff",
+       "border": "#cab9d9",
+       "ink": "#14213d",
+       "muted": "#5f7092",
+       "tonal": "#6d5a7e",
+       "complementary": "#4d7000",
+       "accent": "#a8372b",
+       "harmony": {
+        "analogous": [
+         "#a23563",
+         "#2460b7"
+        ],
+        "complementary": [
+         "#4d7000"
+        ],
+        "split": [
+         "#736300",
+         "#007748"
+        ],
+        "triadic": [
+         "#8b5500",
+         "#00736c"
+        ],
+        "square": [
+         "#a73b15",
+         "#4d7000",
+         "#006f85"
+        ]
+       },
+       "turn75": "#a83538"
+      },
+      "solid": {
+       "background": "#a44ee2",
+       "border": "#8309c2",
+       "ink": "#fff4d6",
+       "muted": "#f2e7c9",
+       "tonal": "#f1e2ff",
+       "complementary": "#c7f786",
+       "accent": "#ffe1db",
+       "harmony": {
+        "analogous": [
+         "#ffe0e9",
+         "#d9e9ff"
+        ],
+        "complementary": [
+         "#c7f786"
+        ],
+        "split": [
+         "#ffe877",
+         "#83ffbb"
+        ],
+        "triadic": [
+         "#ffe3c5",
+         "#50fff2"
+        ],
+        "square": [
+         "#ffe2d8",
+         "#c7f786",
+         "#bcf0ff"
+        ]
+       },
+       "turn75": "#ffe1de"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#e02f65",
+      "css": "oklch(0.600 0.212 9.2)",
+      "ink": "#b8004a",
+      "mark": "#e7376a",
+      "soft": {
+       "background": "#ffdee3",
+       "border": "#d9b6bc",
+       "ink": "#14213d",
+       "muted": "#5e6f91",
+       "tonal": "#81555d",
+       "complementary": "#00736c",
+       "accent": "#a8372b",
+       "harmony": {
+        "analogous": [
+         "#954e00",
+         "#85429a"
+        ],
+        "complementary": [
+         "#00736c"
+        ],
+        "split": [
+         "#007748",
+         "#006f85"
+        ],
+        "triadic": [
+         "#4e7000",
+         "#0067aa"
+        ],
+        "square": [
+         "#746300",
+         "#00736c",
+         "#5156b6"
+        ]
+       },
+       "turn75": "#805c00"
+      },
+      "solid": {
+       "background": "#e02f65",
+       "border": "#ae0046",
+       "ink": "#fff4d6",
+       "muted": "#f3e9cb",
+       "tonal": "#ffe2e5",
+       "complementary": "#65fff5",
+       "accent": "#ffe3de",
+       "harmony": {
+        "analogous": [
+         "#ffe4d1",
+         "#f9e2ff"
+        ],
+        "complementary": [
+         "#65fff5"
+        ],
+        "split": [
+         "#8dffc3",
+         "#c3f1ff"
+        ],
+        "triadic": [
+         "#c5f989",
+         "#d9ebff"
+        ],
+        "square": [
+         "#ffea73",
+         "#65fff5",
+         "#e4e8ff"
+        ]
+       },
+       "turn75": "#ffe7b6"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#3282d5",
+      "css": "oklch(0.599 0.148 252.4)",
+      "ink": "#0764b4",
+      "mark": "#3989dc",
+      "soft": {
+       "background": "#d8eaff",
+       "border": "#b0c3d9",
+       "ink": "#14213d",
+       "muted": "#617193",
+       "tonal": "#4a6685",
+       "complementary": "#885700",
+       "accent": "#a8372b",
+       "harmony": {
+        "analogous": [
+         "#7449a9",
+         "#007178"
+        ],
+        "complementary": [
+         "#885700"
+        ],
+        "split": [
+         "#a63d00",
+         "#6f6500"
+        ],
+        "triadic": [
+         "#a7344c",
+         "#437300"
+        ],
+        "square": [
+         "#99387a",
+         "#885700",
+         "#007650"
+        ]
+       },
+       "turn75": "#8e3e8f"
+      },
+      "solid": {
+       "background": "#3282d5",
+       "border": "#005eac",
+       "ink": "#fff4d6",
+       "muted": "#f7ecce",
+       "tonal": "#e0eeff",
+       "complementary": "#ffead0",
+       "accent": "#ffe8e3",
+       "harmony": {
+        "analogous": [
+         "#f1e9ff",
+         "#aff9ff"
+        ],
+        "complementary": [
+         "#ffead0"
+        ],
+        "split": [
+         "#ffe8de",
+         "#ffef6d"
+        ],
+        "triadic": [
+         "#ffe7e8",
+         "#c2fe92"
+        ],
+        "square": [
+         "#ffe6f4",
+         "#ffead0",
+         "#a4ffd3"
+        ]
+       },
+       "turn75": "#ffe5fe"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#787f99",
+      "css": "oklch(0.600 0.040 273.3)",
+      "ink": "#5b627b",
+      "mark": "#7d859f",
+      "soft": {
+       "background": "#e3e7f5",
+       "border": "#bcc0cf",
+       "ink": "#14213d",
+       "muted": "#607092",
+       "tonal": "#5f636f",
+       "complementary": "#00707e",
+       "accent": "#a8372b",
+       "harmony": {
+        "analogous": [
+         "#825b00",
+         "#97397e"
+        ],
+        "complementary": [
+         "#00707e"
+        ],
+        "split": [
+         "#007465",
+         "#006a9c"
+        ],
+        "triadic": [
+         "#007833",
+         "#425ab8"
+        ],
+        "square": [
+         "#5c6c00",
+         "#00707e",
+         "#714aab"
+        ]
+       },
+       "turn75": "#6d6600"
+      },
+      "solid": {
+       "background": "#787f99",
+       "border": "#555c77",
+       "ink": "#fff4d6",
+       "muted": "#f6ecce",
+       "tonal": "#e6ecff",
+       "complementary": "#ffecab",
+       "accent": "#ffe7e2",
+       "harmony": {
+        "analogous": [
+         "#fde5ff",
+         "#cff2ff"
+        ],
+        "complementary": [
+         "#ffecab"
+        ],
+        "split": [
+         "#ffe8d4",
+         "#d5fa84"
+        ],
+        "triadic": [
+         "#ffe7e1",
+         "#a7ffc2"
+        ],
+        "square": [
+         "#ffe6eb",
+         "#ffecab",
+         "#8fffee"
+        ]
+       },
+       "turn75": "#ffe6f1"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#808080",
+      "css": "oklch(0.600 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#14213d",
+       "muted": "#617193",
+       "tonal": "#636363",
+       "complementary": "#00707e",
+       "accent": "#a8372b",
+       "harmony": {
+        "analogous": [
+         "#825b00",
+         "#97397e"
+        ],
+        "complementary": [
+         "#00707e"
+        ],
+        "split": [
+         "#007465",
+         "#006a9c"
+        ],
+        "triadic": [
+         "#007833",
+         "#425ab8"
+        ],
+        "square": [
+         "#5c6c00",
+         "#00707e",
+         "#714aab"
+        ]
+       },
+       "turn75": "#6d6600"
+      },
+      "solid": {
+       "background": "#808080",
+       "border": "#5d5d5d",
+       "ink": "#fff4d6",
+       "muted": "#f6ecce",
+       "tonal": "#ededed",
+       "complementary": "#bff6ff",
+       "accent": "#ffe7e2",
+       "harmony": {
+        "analogous": [
+         "#ffeac7",
+         "#ffe5f5"
+        ],
+        "complementary": [
+         "#bff6ff"
+        ],
+        "split": [
+         "#94ffe9",
+         "#daf0ff"
+        ],
+        "triadic": [
+         "#abffba",
+         "#e6ecff"
+        ],
+        "square": [
+         "#def87e",
+         "#bff6ff",
+         "#f0e9ff"
+        ]
+       },
+       "turn75": "#fbf06e"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#f00100",
+      "css": "oklch(0.600 0.246 29.3)",
+      "ink": "#bc0000",
+      "mark": "#fb0100",
+      "soft": {
+       "background": "#ffe0da",
+       "border": "#d9b8b2",
+       "ink": "#14213d",
+       "muted": "#5f7092",
+       "tonal": "#82564e",
+       "complementary": "#00707f",
+       "accent": "#a8372b",
+       "harmony": {
+        "analogous": [
+         "#815c00",
+         "#98397d"
+        ],
+        "complementary": [
+         "#00707f"
+        ],
+        "split": [
+         "#007466",
+         "#006a9e"
+        ],
+        "triadic": [
+         "#007837",
+         "#4559b7"
+        ],
+        "square": [
+         "#5a6d00",
+         "#00707f",
+         "#7349aa"
+        ]
+       },
+       "turn75": "#6c6600"
+      },
+      "solid": {
+       "background": "#f00100",
+       "border": "#b20000",
+       "ink": "#fff4d6",
+       "muted": "#f5eacd",
+       "tonal": "#ffe5e0",
+       "complementary": "#b8f5ff",
+       "accent": "#ffe5e0",
+       "harmony": {
+        "analogous": [
+         "#ffe8c2",
+         "#ffe3f5"
+        ],
+        "complementary": [
+         "#b8f5ff"
+        ],
+        "split": [
+         "#87ffe7",
+         "#d6eeff"
+        ],
+        "triadic": [
+         "#a2ffb4",
+         "#e3ebff"
+        ],
+        "square": [
+         "#dcf67c",
+         "#b8f5ff",
+         "#eee8ff"
+        ]
+       },
+       "turn75": "#faee6d"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -286597,6 +292297,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6665fd",
+      "css": "oklch(0.595 0.220 277.7)",
+      "ink": "#4f45db",
+      "mark": "#6d70ff",
+      "soft": {
+       "background": "#e2e6ff",
+       "border": "#bbbfd9",
+       "ink": "#1f1f1f",
+       "muted": "#4d4d4d",
+       "tonal": "#464a6f",
+       "complementary": "#594c00",
+       "accent": "#005556",
+       "harmony": {
+        "analogous": [
+         "#7a2878",
+         "#00526d"
+        ],
+        "complementary": [
+         "#594c00"
+        ],
+        "split": [
+         "#6e4200",
+         "#385400"
+        ],
+        "triadic": [
+         "#892800",
+         "#005735"
+        ],
+        "square": [
+         "#8c1a3e",
+         "#594c00",
+         "#005551"
+        ]
+       },
+       "turn75": "#881e56"
+      },
+      "solid": {
+       "background": "#6665fd",
+       "border": "#4933de",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#ffffff",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#cb3ba8",
+      "css": "oklch(0.599 0.212 339.3)",
+      "ink": "#a90c89",
+      "mark": "#d242af",
+      "soft": {
+       "background": "#ffdcf3",
+       "border": "#d9b4cd",
+       "ink": "#1f1f1f",
+       "muted": "#4b4b4b",
+       "tonal": "#643f58",
+       "complementary": "#005534",
+       "accent": "#005253",
+       "harmony": {
+        "analogous": [
+         "#8b1a13",
+         "#4e3899"
+        ],
+        "complementary": [
+         "#005534"
+        ],
+        "split": [
+         "#365200",
+         "#00534f"
+        ],
+        "triadic": [
+         "#564a00",
+         "#005163"
+        ],
+        "square": [
+         "#6b4000",
+         "#005534",
+         "#004b82"
+        ]
+       },
+       "turn75": "#763900"
+      },
+      "solid": {
+       "background": "#cb3ba8",
+       "border": "#a10082",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#feffff",
+       "accent": "#feffff",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#feffff"
+        ],
+        "split": [
+         "#fffffe",
+         "#feffff"
+        ],
+        "triadic": [
+         "#fffffc",
+         "#feffff"
+        ],
+        "square": [
+         "#fffffe",
+         "#feffff",
+         "#feffff"
+        ]
+       },
+       "turn75": "#fffffe"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#0084a3",
+      "css": "oklch(0.569 0.105 222.0)",
+      "ink": "#006e89",
+      "mark": "#0095b8",
+      "soft": {
+       "background": "#c6f0ff",
+       "border": "#9cc9d9",
+       "ink": "#1f1f1f",
+       "muted": "#505050",
+       "tonal": "#205566",
+       "complementary": "#8a3000",
+       "accent": "#005859",
+       "harmony": {
+        "analogous": [
+         "#3646a3",
+         "#005946"
+        ],
+        "complementary": [
+         "#8a3000"
+        ],
+        "split": [
+         "#911f3c",
+         "#704600"
+        ],
+        "triadic": [
+         "#86266b",
+         "#5a5000"
+        ],
+        "square": [
+         "#6e348e",
+         "#8a3000",
+         "#345900"
+        ]
+       },
+       "turn75": "#5d3a9b"
+      },
+      "solid": {
+       "background": "#0084a3",
+       "border": "#005f76",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#ffffff",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#657d91",
+      "css": "oklch(0.578 0.042 243.7)",
+      "ink": "#4f6679",
+      "mark": "#718a9d",
+      "soft": {
+       "background": "#deeaf3",
+       "border": "#b6c3cd",
+       "ink": "#1f1f1f",
+       "muted": "#4e4e4e",
+       "tonal": "#465058",
+       "complementary": "#901c35",
+       "accent": "#005657",
+       "harmony": {
+        "analogous": [
+         "#005081",
+         "#005a13"
+        ],
+        "complementary": [
+         "#901c35"
+        ],
+        "split": [
+         "#862364",
+         "#843300"
+        ],
+        "triadic": [
+         "#70308a",
+         "#6c4600"
+        ],
+        "square": [
+         "#4c3e9f",
+         "#901c35",
+         "#554f00"
+        ]
+       },
+       "turn75": "#3245a1"
+      },
+      "solid": {
+       "background": "#657d91",
+       "border": "#415b6f",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#feffff",
+       "complementary": "#fffffe",
+       "accent": "#feffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#feffff"
+        ],
+        "complementary": [
+         "#fffffe"
+        ],
+        "split": [
+         "#fffffe",
+         "#fffffd"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#fffffe"
+        ],
+        "square": [
+         "#ffffff",
+         "#fffffe",
+         "#feffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#7a7a7a",
+      "css": "oklch(0.580 0.000 0.0)",
+      "ink": "#636363",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e8e8e8",
+       "border": "#c1c1c1",
+       "ink": "#1f1f1f",
+       "muted": "#4e4e4e",
+       "tonal": "#4e4e4e",
+       "complementary": "#8f1c35",
+       "accent": "#005657",
+       "harmony": {
+        "analogous": [
+         "#005081",
+         "#005a13"
+        ],
+        "complementary": [
+         "#8f1c35"
+        ],
+        "split": [
+         "#852364",
+         "#843300"
+        ],
+        "triadic": [
+         "#703089",
+         "#6b4600"
+        ],
+        "square": [
+         "#4c3e9f",
+         "#8f1c35",
+         "#554f00"
+        ]
+       },
+       "turn75": "#3145a0"
+      },
+      "solid": {
+       "background": "#7a7a7a",
+       "border": "#585858",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#feffff",
+       "harmony": {
+        "analogous": [
+         "#feffff",
+         "#fefffe"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#fffffe"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#fffffe"
+        ],
+        "square": [
+         "#feffff",
+         "#ffffff",
+         "#fffffb"
+        ]
+       },
+       "turn75": "#feffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#cc5200",
+      "css": "oklch(0.591 0.171 44.3)",
+      "ink": "#a34000",
+      "mark": "#da5800",
+      "soft": {
+       "background": "#ffe1d4",
+       "border": "#d9b9ac",
+       "ink": "#1f1f1f",
+       "muted": "#4c4c4c",
+       "tonal": "#6a4332",
+       "complementary": "#00526a",
+       "accent": "#005455",
+       "harmony": {
+        "analogous": [
+         "#5b4b00",
+         "#881d53"
+        ],
+        "complementary": [
+         "#00526a"
+        ],
+        "split": [
+         "#005455",
+         "#004a93"
+        ],
+        "triadic": [
+         "#00563d",
+         "#4b3c9d"
+        ],
+        "square": [
+         "#2a5600",
+         "#00526a",
+         "#6e2e88"
+        ]
+       },
+       "turn75": "#455200"
+      },
+      "solid": {
+       "background": "#cc5200",
+       "border": "#963a00",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#fffffe",
+       "complementary": "#ffffff",
+       "accent": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#fffffe",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#fffffe"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -308837,6 +315017,486 @@
       }
      ],
      "out": "#b98dae"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#a44fe3",
+      "css": "oklch(0.601 0.219 307.4)",
+      "ink": "#e1c2ff",
+      "mark": "#b762f7",
+      "soft": {
+       "background": "#441b61",
+       "border": "#6b3e8f",
+       "ink": "#ffffff",
+       "muted": "#d4d4d4",
+       "tonal": "#e5caff",
+       "complementary": "#b4e372",
+       "accent": "#ffcb84",
+       "harmony": {
+        "analogous": [
+         "#ffc5d7",
+         "#bad6ff"
+        ],
+        "complementary": [
+         "#b4e372"
+        ],
+        "split": [
+         "#eed450",
+         "#6beca8"
+        ],
+        "triadic": [
+         "#ffcb93",
+         "#00ecdf"
+        ],
+        "square": [
+         "#ffc8b6",
+         "#b4e372",
+         "#77e2ff"
+        ]
+       },
+       "turn75": "#ffc7c3"
+      },
+      "solid": {
+       "background": "#a44fe3",
+       "border": "#c580ff",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#fffffe",
+       "accent": "#fffffe",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#fffffe"
+        ],
+        "split": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "square": [
+         "#fffffe",
+         "#fffffe",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#fffffe"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#de2d63",
+      "css": "oklch(0.595 0.211 9.4)",
+      "ink": "#ffbdc6",
+      "mark": "#f64776",
+      "soft": {
+       "background": "#600b26",
+       "border": "#8e2f46",
+       "ink": "#ffffff",
+       "muted": "#d5d5d5",
+       "tonal": "#ffc7ce",
+       "complementary": "#00ede2",
+       "accent": "#ffcd89",
+       "harmony": {
+        "analogous": [
+         "#ffcba2",
+         "#f3c6ff"
+        ],
+        "complementary": [
+         "#00ede2"
+        ],
+        "split": [
+         "#68edab",
+         "#80e2ff"
+        ],
+        "triadic": [
+         "#b2e576",
+         "#b3d9ff"
+        ],
+        "square": [
+         "#ecd652",
+         "#00ede2",
+         "#cdd3ff"
+        ]
+       },
+       "turn75": "#ffce63"
+      },
+      "solid": {
+       "background": "#de2d63",
+       "border": "#ff688a",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#fffffe",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "square": [
+         "#fffffd",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#fffffd"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#0084a3",
+      "css": "oklch(0.569 0.105 222.0)",
+      "ink": "#6fdbff",
+      "mark": "#00a2c8",
+      "soft": {
+       "background": "#003949",
+       "border": "#225a6d",
+       "ink": "#ffffff",
+       "muted": "#d6d6d6",
+       "tonal": "#9ae0f9",
+       "complementary": "#ffcbb5",
+       "accent": "#ffce8b",
+       "harmony": {
+        "analogous": [
+         "#c9d5ff",
+         "#3eefc6"
+        ],
+        "complementary": [
+         "#ffcbb5"
+        ],
+        "split": [
+         "#ffc8cc",
+         "#ffcd8d"
+        ],
+        "triadic": [
+         "#ffc5e6",
+         "#e6d955"
+        ],
+        "square": [
+         "#eccaff",
+         "#ffcbb5",
+         "#a9e77d"
+        ]
+       },
+       "turn75": "#ddcfff"
+      },
+      "solid": {
+       "background": "#0084a3",
+       "border": "#2eaace",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#ffffff",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#727a93",
+      "css": "oklch(0.582 0.040 271.2)",
+      "ink": "#c5ceea",
+      "mark": "#8991ac",
+      "soft": {
+       "background": "#2f333f",
+       "border": "#4e5361",
+       "ink": "#ffffff",
+       "muted": "#d5d5d5",
+       "tonal": "#c7d4fe",
+       "complementary": "#fad150",
+       "accent": "#ffcc88",
+       "harmony": {
+        "analogous": [
+         "#f5c5ff",
+         "#85e2ff"
+        ],
+        "complementary": [
+         "#fad150"
+        ],
+        "split": [
+         "#ffcba0",
+         "#c4e168"
+        ],
+        "triadic": [
+         "#ffc8bd",
+         "#7feb9b"
+        ],
+        "square": [
+         "#ffc6d5",
+         "#fad150",
+         "#1fedd3"
+        ]
+       },
+       "turn75": "#ffc4e3"
+      },
+      "solid": {
+       "background": "#727a93",
+       "border": "#959ebb",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "accent": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#ffffff",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#7a7a7a",
+      "css": "oklch(0.580 0.000 0.0)",
+      "ink": "#cecece",
+      "mark": "#929292",
+      "soft": {
+       "background": "#363232",
+       "border": "#585353",
+       "ink": "#ffffff",
+       "muted": "#d5d5d5",
+       "tonal": "#d9d4d3",
+       "complementary": "#b8d8ff",
+       "accent": "#ffcc86",
+       "harmony": {
+        "analogous": [
+         "#bde26d",
+         "#ffc8c3"
+        ],
+        "complementary": [
+         "#b8d8ff"
+        ],
+        "split": [
+         "#8ce0ff",
+         "#d0d1ff"
+        ],
+        "triadic": [
+         "#00ebea",
+         "#ecc8ff"
+        ],
+        "square": [
+         "#5aedb3",
+         "#b8d8ff",
+         "#ffc4e5"
+        ]
+       },
+       "turn75": "#83eb98"
+      },
+      "solid": {
+       "background": "#7a7a7a",
+       "border": "#9e9e9e",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#feffff",
+       "accent": "#fffffe",
+       "harmony": {
+        "analogous": [
+         "#fefffe",
+         "#fffffe"
+        ],
+        "complementary": [
+         "#feffff"
+        ],
+        "split": [
+         "#feffff",
+         "#feffff"
+        ],
+        "triadic": [
+         "#feffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#fefffe",
+         "#feffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#fefffe"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#cc5200",
+      "css": "oklch(0.591 0.171 44.3)",
+      "ink": "#ffc0a4",
+      "mark": "#ed6000",
+      "soft": {
+       "background": "#581f00",
+       "border": "#823f1f",
+       "ink": "#ffffff",
+       "muted": "#d5d5d5",
+       "tonal": "#ffc9b1",
+       "complementary": "#8de0ff",
+       "accent": "#ffcc86",
+       "harmony": {
+        "analogous": [
+         "#f5d350",
+         "#ffc5da"
+        ],
+        "complementary": [
+         "#8de0ff"
+        ],
+        "split": [
+         "#00ebeb",
+         "#b8d8ff"
+        ],
+        "triadic": [
+         "#59edb4",
+         "#d1d1ff"
+        ],
+        "square": [
+         "#a6e67d",
+         "#8de0ff",
+         "#ecc8ff"
+        ]
+       },
+       "turn75": "#c7e066"
+      },
+      "solid": {
+       "background": "#cc5200",
+       "border": "#fd7228",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#fffffe",
+       "complementary": "#ffffff",
+       "accent": "#fffffe",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#fffffe",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#fffffe"
+      },
+      "replay": null
+     }
     }
    ]
   },
@@ -330573,6 +337233,474 @@
       }
      ],
      "out": "#b7976c"
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#8b5cf6",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#6b34cd",
+      "css": "oklch(0.490 0.218 292.9)",
+      "ink": "#6328c3",
+      "mark": "#8f61fb",
+      "soft": {
+       "background": "#e0daff",
+       "border": "#b9b3da",
+       "ink": "#1f1f1f",
+       "muted": "#464646",
+       "tonal": "#494068",
+       "complementary": "#464900",
+       "harmony": {
+        "analogous": [
+         "#7e1c61",
+         "#004a74"
+        ],
+        "complementary": [
+         "#464900"
+        ],
+        "split": [
+         "#5c4200",
+         "#005202"
+        ],
+        "triadic": [
+         "#723500",
+         "#005040"
+        ],
+        "square": [
+         "#8b1621",
+         "#464900",
+         "#004e54"
+        ]
+       },
+       "turn75": "#88153c"
+      },
+      "solid": {
+       "background": "#6b34cd",
+       "border": "#4b009f",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#fffffe",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#fffffe"
+        ],
+        "split": [
+         "#fffffe",
+         "#fffffe"
+        ],
+        "triadic": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "square": [
+         "#fffffe",
+         "#fffffe",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ec4899",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#ae0068",
+      "css": "oklch(0.491 0.202 354.2)",
+      "ink": "#9e005e",
+      "mark": "#df3b8e",
+      "soft": {
+       "background": "#ffd1e2",
+       "border": "#daa9bb",
+       "ink": "#1f1f1f",
+       "muted": "#454545",
+       "tonal": "#66364b",
+       "complementary": "#004f40",
+       "harmony": {
+        "analogous": [
+         "#7a2d00",
+         "#5d2d8a"
+        ],
+        "complementary": [
+         "#004f40"
+        ],
+        "split": [
+         "#00510c",
+         "#004d54"
+        ],
+        "triadic": [
+         "#454900",
+         "#004a69"
+        ],
+        "square": [
+         "#5a4100",
+         "#004f40",
+         "#1c3f97"
+        ]
+       },
+       "turn75": "#643d00"
+      },
+      "solid": {
+       "background": "#ae0068",
+       "border": "#770045",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#ffffff",
+       "complementary": "#ffffff",
+       "harmony": {
+        "analogous": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#ffffff"
+        ],
+        "split": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "triadic": [
+         "#ffffff",
+         "#ffffff"
+        ],
+        "square": [
+         "#ffffff",
+         "#ffffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#ffffff"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#0ea5e9",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#2db4f8",
+      "css": "oklch(0.731 0.147 236.9)",
+      "ink": "#00567c",
+      "mark": "#0090cd",
+      "soft": {
+       "background": "#bfe6ff",
+       "border": "#96c0da",
+       "ink": "#1f1f1f",
+       "muted": "#474747",
+       "tonal": "#1b4c67",
+       "complementary": "#713800",
+       "harmony": {
+        "analogous": [
+         "#493797",
+         "#00514b"
+        ],
+        "complementary": [
+         "#713800"
+        ],
+        "split": [
+         "#8c1a1b",
+         "#5c4400"
+        ],
+        "triadic": [
+         "#861a4f",
+         "#444c00"
+        ],
+        "square": [
+         "#742577",
+         "#713800",
+         "#005418"
+        ]
+       },
+       "turn75": "#662c87"
+      },
+      "solid": {
+       "background": "#2db4f8",
+       "border": "#008dc9",
+       "ink": "#1f1f1f",
+       "muted": "#1f1f1f",
+       "tonal": "#002235",
+       "complementary": "#351800",
+       "harmony": {
+        "analogous": [
+         "#260167",
+         "#002422"
+        ],
+        "complementary": [
+         "#351800"
+        ],
+        "split": [
+         "#490003",
+         "#2a1e00"
+        ],
+        "triadic": [
+         "#450024",
+         "#1e2200"
+        ],
+        "square": [
+         "#3e0040",
+         "#351800",
+         "#002607"
+        ]
+       },
+       "turn75": "#380050"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#64748b",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#99abc3",
+      "css": "oklch(0.735 0.040 255.6)",
+      "ink": "#425167",
+      "mark": "#77879f",
+      "soft": {
+       "background": "#d8e0ec",
+       "border": "#b1b9c6",
+       "ink": "#1f1f1f",
+       "muted": "#464646",
+       "tonal": "#414751",
+       "complementary": "#005046",
+       "harmony": {
+        "analogous": [
+         "#753400",
+         "#642c87"
+        ],
+        "complementary": [
+         "#005046"
+        ],
+        "split": [
+         "#005222",
+         "#004e59"
+        ],
+        "triadic": [
+         "#404c00",
+         "#004b72"
+        ],
+        "square": [
+         "#584400",
+         "#005046",
+         "#2c3e99"
+        ]
+       },
+       "turn75": "#624000"
+      },
+      "solid": {
+       "background": "#99abc3",
+       "border": "#7386a0",
+       "ink": "#1f1f1f",
+       "muted": "#1f1f1f",
+       "tonal": "#0a1f3b",
+       "complementary": "#2d1c00",
+       "harmony": {
+        "analogous": [
+         "#340056",
+         "#002327"
+        ],
+        "complementary": [
+         "#2d1c00"
+        ],
+        "split": [
+         "#3b1300",
+         "#232000"
+        ],
+        "triadic": [
+         "#470011",
+         "#0d2400"
+        ],
+        "square": [
+         "#43002e",
+         "#2d1c00",
+         "#002519"
+        ]
+       },
+       "turn75": "#3f003c"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#777777",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#a9a9a9",
+      "css": "oklch(0.735 0.000 0.0)",
+      "ink": "#515050",
+      "mark": "#868686",
+      "soft": {
+       "background": "#e5d8dc",
+       "border": "#bfb1b5",
+       "ink": "#1f1f1f",
+       "muted": "#444444",
+       "tonal": "#4c4145",
+       "complementary": "#004d43",
+       "harmony": {
+        "analogous": [
+         "#713200",
+         "#622884"
+        ],
+        "complementary": [
+         "#004d43"
+        ],
+        "split": [
+         "#005021",
+         "#004c56"
+        ],
+        "triadic": [
+         "#3d4900",
+         "#00486e"
+        ],
+        "square": [
+         "#554200",
+         "#004d43",
+         "#2a3b96"
+        ]
+       },
+       "turn75": "#5f3d00"
+      },
+      "solid": {
+       "background": "#a9a9a9",
+       "border": "#848484",
+       "ink": "#1f1f1f",
+       "muted": "#1f1f1f",
+       "tonal": "#1f1f1f",
+       "complementary": "#00241f",
+       "harmony": {
+        "analogous": [
+         "#381500",
+         "#360051"
+        ],
+        "complementary": [
+         "#00241f"
+        ],
+        "split": [
+         "#00250b",
+         "#002329"
+        ],
+        "triadic": [
+         "#1b2200",
+         "#002136"
+        ],
+        "square": [
+         "#281e00",
+         "#00241f",
+         "#0f0b69"
+        ]
+       },
+       "turn75": "#2e1b00"
+      },
+      "replay": null
+     }
+    },
+    {
+     "call": "adapt",
+     "args": [
+      "#ff0000",
+      {
+       "keep": true
+      }
+     ],
+     "out": {
+      "hex": "#b60000",
+      "css": "oklch(0.487 0.200 29.2)",
+      "ink": "#a60000",
+      "mark": "#fb0000",
+      "soft": {
+       "background": "#ffd4cd",
+       "border": "#daaca5",
+       "ink": "#1f1f1f",
+       "muted": "#454545",
+       "tonal": "#663a34",
+       "complementary": "#004d57",
+       "harmony": {
+        "analogous": [
+         "#5e4000",
+         "#7b1e66"
+        ],
+        "complementary": [
+         "#004d57"
+        ],
+        "split": [
+         "#004f44",
+         "#004a6f"
+        ],
+        "triadic": [
+         "#00511f",
+         "#293d98"
+        ],
+        "square": [
+         "#404a00",
+         "#004d57",
+         "#572f8f"
+        ]
+       },
+       "turn75": "#4d4700"
+      },
+      "solid": {
+       "background": "#b60000",
+       "border": "#7c0000",
+       "ink": "#ffffff",
+       "muted": "#ffffff",
+       "tonal": "#fffffe",
+       "complementary": "#fdffff",
+       "harmony": {
+        "analogous": [
+         "#fffffe",
+         "#ffffff"
+        ],
+        "complementary": [
+         "#fdffff"
+        ],
+        "split": [
+         "#fdffff",
+         "#feffff"
+        ],
+        "triadic": [
+         "#fefffe",
+         "#feffff"
+        ],
+        "square": [
+         "#fefffc",
+         "#fdffff",
+         "#ffffff"
+        ]
+       },
+       "turn75": "#fffff9"
+      },
+      "replay": null
+     }
     }
    ]
   }

@@ -115,6 +115,7 @@ type callOpts struct {
 	Shuffle     bool              `json:"shuffle"`
 	Radiant     bool              `json:"radiant"`
 	Soft        bool              `json:"soft"`
+	Keep        bool              `json:"keep"`
 }
 
 func mustArg(raw json.RawMessage, v any) {
@@ -148,7 +149,7 @@ func call(g *Env, c vecCall) any {
 		mustArg(c.Args[0], &list)
 		return colourOut(g.Next(list))
 	case "adapt":
-		return colourOut(g.Adapt(str(0)))
+		return colourOut(g.Adapt(str(0), AdaptOptions{Keep: o.Keep}))
 	case "hue":
 		var h float64
 		mustArg(c.Args[0], &h)
@@ -478,6 +479,30 @@ func TestSwatchReads(t *testing.T) {
 	}
 	if v := s.Vars(""); v["--gulal-accent"] != s.Accent || len(v) != 7 {
 		t.Errorf("vars %v", v)
+	}
+}
+
+// A colour adapted with Keep has its own strength, where its lightness can hold it: a brand
+// colour is not dulled, a near-grey is not coloured, and both read.
+func TestAdaptKeep(t *testing.T) {
+	for _, scheme := range []string{"light", "dark"} {
+		g := New(Options{Seed: "api", Scheme: scheme, Accent: "#0faaaa"})
+		page := map[string]string{"light": "#ffffff", "dark": "#1c1d20"}[scheme]
+		chroma := func(hex string) float64 { v, _ := parse(hex); _, c, _ := lch(v); return c }
+		grey, brand := g.Adapt("#64748b", AdaptOptions{Keep: true}), g.Adapt("#8b5cf6", AdaptOptions{Keep: true})
+		for _, x := range []string{grey.Hex(), grey.Ink(), grey.Mark()} {
+			if c := chroma(x); math.Abs(c-chroma("#64748b")) > 0.005 {
+				t.Errorf("%s: near-grey became %s, chroma %.3f", scheme, x, c)
+			}
+		}
+		if chroma(brand.Hex()) < chroma(g.Adapt("#8b5cf6").Hex())+0.05 {
+			t.Errorf("%s: a vivid colour was dulled to %s", scheme, brand.Hex())
+		}
+		for _, c := range []*Colour{grey, brand} {
+			if g.Contrast(c.Ink(), page) < 60 || g.Contrast(c.Solid().Ink, c.Hex()) < 60 {
+				t.Errorf("%s: %s or its ink %s does not read", scheme, c.Hex(), c.Ink())
+			}
+		}
 	}
 }
 
